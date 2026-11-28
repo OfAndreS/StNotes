@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import streamlit as st
 
-from pystslides import HighlightLevel, HighlightSpan, Presentation, SlideSection
+from stnotes import HighlightLevel, HighlightSpan, Presentation, SlideSection
 
 
 class PiiDetectionSection(SlideSection):

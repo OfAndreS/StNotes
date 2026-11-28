@@ -46,7 +46,7 @@ class _FakeSidebar:
 
 
 class FakeStreamlit:
-    """Implementa o subconjunto da API do Streamlit utilizado pelo PyStSlides."""
+    """Implementa o subconjunto da API do Streamlit utilizado pelo StNotes."""
 
     def __init__(self) -> None:
         self.calls: list[RecordedCall] = []

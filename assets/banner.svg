@@ -9,11 +9,11 @@
       <line x1="3.7" y1="3.7" x2="14.3" y2="14.3"/>
       <line x1="14.3" y1="3.7" x2="3.7" y2="14.3"/>
     </g>
-    <text x="28" y="13.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="400" fill="#000000" letter-spacing="-0.2">PyStSlides</text>
+    <text x="28" y="13.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="15" font-weight="400" fill="#000000" letter-spacing="-0.2">StNotes</text>
   </g>
 
   <!-- Título e subtítulo editoriais -->
-  <text x="56" y="146" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="68" font-weight="400" fill="#000000" letter-spacing="-2.4">PyStSlides</text>
+  <text x="56" y="146" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="68" font-weight="400" fill="#000000" letter-spacing="-2.4">StNotes</text>
   <text x="58" y="190" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="400" fill="#52525b" letter-spacing="-0.2">Apresentações técnicas em código com Python, POO e Streamlit</text>
 
   <!-- Ilustração geométrica flat à direita -->

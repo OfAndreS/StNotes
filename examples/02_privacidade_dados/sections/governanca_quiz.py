@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pystslides import Presentation, SlideSection
+from stnotes import Presentation, SlideSection
 
 
 class GovernanceQuizSection(SlideSection):

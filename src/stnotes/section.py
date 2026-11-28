@@ -6,7 +6,7 @@ from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from pystslides.presentation import Presentation
+    from stnotes.presentation import Presentation
 
 
 class SlideSection(ABC):

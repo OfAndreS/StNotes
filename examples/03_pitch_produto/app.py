@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from pystslides import Presentation
+from stnotes import Presentation
 
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"

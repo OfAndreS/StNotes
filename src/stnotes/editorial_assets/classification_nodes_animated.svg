@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <style>
+    .edge { stroke-dasharray: 6 6; animation: edgeFlow 1.8s linear infinite; }
+    .hub-core { animation: hubPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .sat { animation: satBreath 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .n1 { animation-delay: 0s; }
+    .n2 { animation-delay: 0.4s; }
+    .n3 { animation-delay: 0.8s; }
+    .n4 { animation-delay: 1.2s; }
+    @keyframes edgeFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes hubPulse {
+      0%, 100% { transform: scale(0.92); }
+      50% { transform: scale(1.16); }
+    }
+    @keyframes satBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- Arestas exatas do hub central aos 4 nós -->
+  <line class="edge" x1="240" y1="180" x2="122" y2="96" stroke="#000000" stroke-width="2.2"/>
+  <line class="edge" x1="240" y1="180" x2="358" y2="96" stroke="#000000" stroke-width="2.2"/>
+  <line class="edge" x1="240" y1="180" x2="122" y2="264" stroke="#000000" stroke-width="2.2"/>
+  <line class="edge" x1="240" y1="180" x2="358" y2="264" stroke="#000000" stroke-width="2.2"/>
+
+  <!-- Hub central de classificação -->
+  <circle cx="240" cy="180" r="30" fill="#8461f0" stroke="#000000" stroke-width="2"/>
+  <circle class="hub-core" cx="240" cy="180" r="10" fill="#ffffff"/>
+
+  <!-- Nó superior esquerdo: Identidade / Pessoa -->
+  <g class="sat n1">
+    <circle cx="122" cy="96" r="34" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <circle cx="122" cy="86" r="8.5" fill="#3f7bde"/>
+    <path d="M107 113 C107 103 114 98 122 98 C130 98 137 103 137 113 Z" fill="#3f7bde"/>
+  </g>
+
+  <!-- Nó superior direito: Distribuição / Score -->
+  <g class="sat n2">
+    <circle cx="358" cy="96" r="34" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+    <circle cx="358" cy="96" r="20" fill="#3f7bde"/>
+    <path d="M358 96 V76 A20 20 0 0 1 378 96 Z" fill="#579568"/>
+    <path d="M358 96 H378 A20 20 0 0 1 368 113.3 Z" fill="#e19b4d"/>
+  </g>
+
+  <!-- Nó inferior esquerdo: Validação -->
+  <g class="sat n3">
+    <circle cx="122" cy="264" r="34" fill="#579568" stroke="#000000" stroke-width="2"/>
+    <path d="M108 264 L118 274 L137 254" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Nó inferior direito: Regras / Categorias -->
+  <g class="sat n4">
+    <circle cx="358" cy="264" r="34" fill="#e19b4d" stroke="#000000" stroke-width="2"/>
+    <rect x="342" y="253" width="32" height="6" rx="3" fill="#ffffff"/>
+    <rect x="342" y="264" width="24" height="6" rx="3" fill="#ffffff"/>
+    <rect x="342" y="275" width="16" height="6" rx="3" fill="#ffffff"/>
+  </g>
+</svg>

@@ -7,19 +7,19 @@ from contextlib import ExitStack, contextmanager, nullcontext
 from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Literal, Mapping, Sequence
 
-from pystslides.assets import AssetManager
-from pystslides.components.base import create_columns, create_container
-from pystslides.components.code import CodeRenderer
-from pystslides.components.data import DataRenderer, HighlightSpan
-from pystslides.components.interactive import ContentBlock, InteractiveRenderer
-from pystslides.components.media import ImageItem, MediaRenderer
-from pystslides.components.typography import (
+from stnotes.assets import AssetManager
+from stnotes.components.base import create_columns, create_container
+from stnotes.components.code import CodeRenderer
+from stnotes.components.data import DataRenderer, HighlightSpan
+from stnotes.components.interactive import ContentBlock, InteractiveRenderer
+from stnotes.components.media import ImageItem, MediaRenderer
+from stnotes.components.typography import (
     BulletMarker,
     CalloutVariant,
     TocLocation,
     TypographyRenderer,
 )
-from pystslides.config import (
+from stnotes.config import (
     BorderStyle,
     PageLayout,
     PresentationConfig,
@@ -27,9 +27,9 @@ from pystslides.config import (
     TextAlign,
     VerticalAlign,
 )
-from pystslides.numbering import SectionEntry, SectionTracker
-from pystslides.section import SlideSection
-from pystslides.styles import StyleInjector
+from stnotes.numbering import SectionEntry, SectionTracker
+from stnotes.section import SlideSection
+from stnotes.styles import StyleInjector
 
 
 def _load_streamlit() -> Any:
@@ -273,7 +273,7 @@ class Presentation:
     def __enter__(self) -> Presentation:
         self.setup()
         if self._config.paginated and hasattr(self._st, "session_state"):
-            self._active_slide = int(self._st.session_state.get("pyst_slide_index", 0))
+            self._active_slide = int(self._st.session_state.get("stnotes_slide_index", 0))
         stack = ExitStack()
         _, center_col, _ = self._st.columns(list(self._config.theme.column_ratios))
         stack.enter_context(center_col)
@@ -297,8 +297,8 @@ class Presentation:
         self._active_slide = min(max(self._active_slide, 0), total_slides - 1)
         with create_container(self._st, border=False):
             self._st.markdown(
-                '<span class="pyst-pagination-marker" aria-hidden="true"></span>'
-                '<hr class="pyst-divider">',
+                '<span class="stnotes-pagination-marker" aria-hidden="true"></span>'
+                '<hr class="stnotes-divider">',
                 unsafe_allow_html=True,
             )
             prev_col, info_col, next_col = self._st.columns([1.0, 2.0, 1.0])
@@ -306,25 +306,25 @@ class Presentation:
                 if self._st.button(
                     "← Anterior",
                     disabled=self._active_slide <= 0,
-                    key="pyst_slide_prev",
+                    key="stnotes_slide_prev",
                     use_container_width=True,
                 ):
-                    self._st.session_state["pyst_slide_index"] = self._active_slide - 1
+                    self._st.session_state["stnotes_slide_index"] = self._active_slide - 1
                     if hasattr(self._st, "rerun"):
                         self._st.rerun()
             with info_col:
                 self._st.markdown(
-                    f'<div class="pyst-nav-indicator">{self._active_slide + 1} / {total_slides}</div>',
+                    f'<div class="stnotes-nav-indicator">{self._active_slide + 1} / {total_slides}</div>',
                     unsafe_allow_html=True,
                 )
             with next_col:
                 if self._st.button(
                     "Próximo →",
                     disabled=self._active_slide >= total_slides - 1,
-                    key="pyst_slide_next",
+                    key="stnotes_slide_next",
                     use_container_width=True,
                 ):
-                    self._st.session_state["pyst_slide_index"] = self._active_slide + 1
+                    self._st.session_state["stnotes_slide_index"] = self._active_slide + 1
                     if hasattr(self._st, "rerun"):
                         self._st.rerun()
 

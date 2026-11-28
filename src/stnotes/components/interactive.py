@@ -5,21 +5,21 @@ from __future__ import annotations
 import html
 from typing import Any, Callable, Literal, Sequence
 
-from pystslides.components.base import (
+from stnotes.components.base import (
     BaseComponent,
     create_columns,
     create_container,
     resolve_border_style,
 )
-from pystslides.components.typography import _build_asterisk_svg
-from pystslides.config import BorderStyle
+from stnotes.components.typography import _build_asterisk_svg
+from stnotes.config import BorderStyle
 
 
 ContentBlock = str | Sequence[str] | Callable[[], None]
 
 
 class InteractiveRenderer(BaseComponent):
-    """Renderiza blocos interativos mantendo o sistema visual editorial do PyStSlides."""
+    """Renderiza blocos interativos mantendo o sistema visual editorial do StNotes."""
 
     def __init__(self, st_module: Any, config: Any) -> None:
         super().__init__(st_module, config)
@@ -41,25 +41,25 @@ class InteractiveRenderer(BaseComponent):
         escape_html: bool = False,
         border_style: BorderStyle | None = None,
     ) -> str:
-        full_marker = f"{marker_class} pyst-border-{border_style}" if border_style else marker_class
+        full_marker = f"{marker_class} stnotes-border-{border_style}" if border_style else marker_class
         parts = [f'<span class="{full_marker}" aria-hidden="true"></span>']
         header_text = title or kicker
         if header_text:
             icon_svg = _build_asterisk_svg(accent_color, size=15)
             kicker_badge = (
-                f'<span class="pyst-reveal-kicker">{html.escape(kicker)}</span>'
+                f'<span class="stnotes-reveal-kicker">{html.escape(kicker)}</span>'
                 if (kicker and title)
                 else ""
             )
             parts.append(
-                f'<div class="pyst-reveal-header">'
-                f'<span class="pyst-callout-icon">{icon_svg}</span>'
+                f'<div class="stnotes-reveal-header">'
+                f'<span class="stnotes-callout-icon">{icon_svg}</span>'
                 f"<span>{html.escape(header_text)}</span>"
                 f"{kicker_badge}</div>"
             )
         if prompt:
             prompt_content = html.escape(prompt) if escape_html else prompt
-            parts.append(f'<p class="pyst-reveal-prompt">{prompt_content}</p>')
+            parts.append(f'<p class="stnotes-reveal-prompt">{prompt_content}</p>')
         return "".join(parts)
 
     def _render_content(
@@ -81,12 +81,12 @@ class InteractiveRenderer(BaseComponent):
             )
         if boxed:
             self._st.markdown(
-                f'<div class="pyst-reveal-answer" style="border-left-color: {accent_color};">'
+                f'<div class="stnotes-reveal-answer" style="border-left-color: {accent_color};">'
                 f"{body}</div>",
                 unsafe_allow_html=True,
             )
         else:
-            self._st.markdown(f'<div class="pyst-interactive-body">{body}</div>', unsafe_allow_html=True)
+            self._st.markdown(f'<div class="stnotes-interactive-body">{body}</div>', unsafe_allow_html=True)
 
     def _button(self, label: str, *, key: str, button_type: str = "secondary", full_width: bool = False) -> bool:
         kwargs: dict[str, Any] = {"key": key}
@@ -133,7 +133,7 @@ class InteractiveRenderer(BaseComponent):
     ) -> bool:
         """Renderiza um cartão de revelação (flashcard) com estado persistente em `session_state`."""
         self._reveal_counter += 1
-        state_key = f"pyst_reveal_{key}" if key else f"pyst_reveal_{self._reveal_counter}"
+        state_key = f"stnotes_reveal_{key}" if key else f"stnotes_reveal_{self._reveal_counter}"
         chosen_accent = accent_color or self._next_accent_color()
         resolved_border = resolve_border_style(border, theme=self.theme)
 
@@ -149,7 +149,7 @@ class InteractiveRenderer(BaseComponent):
 
         with create_container(self._st, border=(resolved_border != "none")):
             markup = self._build_header_markup(
-                "pyst-reveal-marker",
+                "stnotes-reveal-marker",
                 accent_color=chosen_accent,
                 title=title,
                 kicker=kicker,
@@ -169,7 +169,7 @@ class InteractiveRenderer(BaseComponent):
                 return new_state
 
             if is_revealed:
-                self._st.markdown('<hr class="pyst-divider">', unsafe_allow_html=True)
+                self._st.markdown('<hr class="stnotes-divider">', unsafe_allow_html=True)
                 self._render_content(answer, accent_color=chosen_accent, escape_html=escape_html)
 
         return is_revealed
@@ -196,7 +196,7 @@ class InteractiveRenderer(BaseComponent):
             raise IndexError("`answer_index` está fora do intervalo de opções fornecido.")
 
         self._quiz_counter += 1
-        state_key = f"pyst_quiz_{key}" if key else f"pyst_quiz_{self._quiz_counter}"
+        state_key = f"stnotes_quiz_{key}" if key else f"stnotes_quiz_{self._quiz_counter}"
         chosen_accent = accent_color or self._next_accent_color()
         resolved_border = resolve_border_style(border, theme=self.theme)
 
@@ -210,7 +210,7 @@ class InteractiveRenderer(BaseComponent):
 
         with create_container(self._st, border=(resolved_border != "none")):
             markup = self._build_header_markup(
-                "pyst-quiz-marker",
+                "stnotes-quiz-marker",
                 accent_color=chosen_accent,
                 title=title,
                 kicker=kicker,
@@ -251,12 +251,12 @@ class InteractiveRenderer(BaseComponent):
             explanation_html = ""
             if explanation:
                 exp_content = html.escape(explanation) if escape_html else explanation
-                explanation_html = f'<div class="pyst-quiz-explanation">{exp_content}</div>'
+                explanation_html = f'<div class="stnotes-quiz-explanation">{exp_content}</div>'
 
             self._st.markdown(
-                f'<div class="pyst-quiz-feedback" '
+                f'<div class="stnotes-quiz-feedback" '
                 f'style="background-color: {status_bg}; color: {status_text}; border-left-color: {status_color};">'
-                f'<div class="pyst-quiz-feedback-title">{_build_asterisk_svg(status_color, size=14)}'
+                f'<div class="stnotes-quiz-feedback-title">{_build_asterisk_svg(status_color, size=14)}'
                 f"<span>{heading}</span></div>"
                 f"{explanation_html}</div>",
                 unsafe_allow_html=True,
@@ -294,17 +294,17 @@ class InteractiveRenderer(BaseComponent):
             else:
                 dot_color, status_label = "#71717a", "Pendente"
             rows_html.append(
-                '<div class="pyst-summary-row">'
-                f'<span class="pyst-summary-q">{_build_asterisk_svg(dot_color, size=13)}'
+                '<div class="stnotes-summary-row">'
+                f'<span class="stnotes-summary-q">{_build_asterisk_svg(dot_color, size=13)}'
                 f"<span>{idx:02d}. {html.escape(question)}</span></span>"
-                f'<span class="pyst-summary-badge" style="color: {dot_color};">{status_label}</span>'
+                f'<span class="stnotes-summary-badge" style="color: {dot_color};">{status_label}</span>'
                 "</div>"
             )
 
         pct = int(round((correct_count / total) * 100)) if total else 0
         with create_container(self._st, border=(resolved_border != "none")):
             header = self._build_header_markup(
-                "pyst-reveal-marker",
+                "stnotes-reveal-marker",
                 accent_color=chosen_accent,
                 title=title,
                 kicker=kicker,
@@ -312,21 +312,21 @@ class InteractiveRenderer(BaseComponent):
             )
             if total == 0:
                 self._st.markdown(
-                    f'{header}<p class="pyst-reveal-prompt">{html.escape(empty_message)}</p>',
+                    f'{header}<p class="stnotes-reveal-prompt">{html.escape(empty_message)}</p>',
                     unsafe_allow_html=True,
                 )
                 return 0, 0
 
             self._st.markdown(
                 f"{header}"
-                f'<div class="pyst-summary-score">'
+                f'<div class="stnotes-summary-score">'
                 f"<span><strong>{correct_count}</strong> de <strong>{total}</strong> acertos ({pct}%)</span>"
-                f'<span class="pyst-summary-answered">{answered_count}/{total} respondidos</span>'
+                f'<span class="stnotes-summary-answered">{answered_count}/{total} respondidos</span>'
                 f"</div>"
-                f'<div class="pyst-progress-track">'
-                f'<div class="pyst-progress-fill" style="width: {pct}%; background-color: #579568;"></div>'
+                f'<div class="stnotes-progress-track">'
+                f'<div class="stnotes-progress-fill" style="width: {pct}%; background-color: #579568;"></div>'
                 f"</div>"
-                f'<div class="pyst-summary-list">{"".join(rows_html)}</div>',
+                f'<div class="stnotes-summary-list">{"".join(rows_html)}</div>',
                 unsafe_allow_html=True,
             )
         return correct_count, total
@@ -347,7 +347,7 @@ class InteractiveRenderer(BaseComponent):
             raise ValueError("`step_tabs` exige ao menos uma etapa.")
 
         self._stepper_counter += 1
-        state_key = f"pyst_stepper_{key}" if key else f"pyst_stepper_{self._stepper_counter}"
+        state_key = f"stnotes_stepper_{key}" if key else f"stnotes_stepper_{self._stepper_counter}"
         chosen_accent = accent_color or self._next_accent_color()
         resolved_border = resolve_border_style(border, theme=self.theme)
 
@@ -362,7 +362,7 @@ class InteractiveRenderer(BaseComponent):
 
         with create_container(self._st, border=(resolved_border != "none")):
             header = self._build_header_markup(
-                "pyst-stepper-marker",
+                "stnotes-stepper-marker",
                 accent_color=chosen_accent,
                 title=title,
                 kicker=kicker,
@@ -386,7 +386,7 @@ class InteractiveRenderer(BaseComponent):
                             self._st.rerun()
                         active_idx = idx
 
-            self._st.markdown('<hr class="pyst-divider">', unsafe_allow_html=True)
+            self._st.markdown('<hr class="stnotes-divider">', unsafe_allow_html=True)
             _, content = steps[active_idx]
             self._render_content(
                 content,
@@ -414,7 +414,7 @@ class InteractiveRenderer(BaseComponent):
     ) -> Literal["left", "right"]:
         """Alterna dinamicamente entre dois cenários (ex.: Antes vs Depois) no mesmo card."""
         self._compare_counter += 1
-        state_key = f"pyst_compare_{key}" if key else f"pyst_compare_{self._compare_counter}"
+        state_key = f"stnotes_compare_{key}" if key else f"stnotes_compare_{self._compare_counter}"
         chosen_accent = accent_color or self._next_accent_color()
         resolved_border = resolve_border_style(border, theme=self.theme)
 
@@ -430,7 +430,7 @@ class InteractiveRenderer(BaseComponent):
 
         with create_container(self._st, border=(resolved_border != "none")):
             header = self._build_header_markup(
-                "pyst-compare-marker",
+                "stnotes-compare-marker",
                 accent_color=chosen_accent,
                 title=title,
                 kicker=kicker,
@@ -464,7 +464,7 @@ class InteractiveRenderer(BaseComponent):
                         self._st.rerun()
                     active_side = "right"
 
-            self._st.markdown('<hr class="pyst-divider">', unsafe_allow_html=True)
+            self._st.markdown('<hr class="stnotes-divider">', unsafe_allow_html=True)
             chosen_content = left_content if active_side == "left" else right_content
             self._render_content(
                 chosen_content,
@@ -491,13 +491,13 @@ class InteractiveRenderer(BaseComponent):
             raise ValueError("`checklist` precisa de pelo menos um item.")
 
         self._checklist_counter += 1
-        state_key = f"pyst_check_{key}" if key else f"pyst_check_{self._checklist_counter}"
+        state_key = f"stnotes_check_{key}" if key else f"stnotes_check_{self._checklist_counter}"
         chosen_accent = accent_color or self._next_accent_color()
         resolved_border = resolve_border_style(border, theme=self.theme)
 
         with create_container(self._st, border=(resolved_border != "none")):
             header = self._build_header_markup(
-                "pyst-checklist-marker",
+                "stnotes-checklist-marker",
                 accent_color=chosen_accent,
                 title=title,
                 kicker=kicker,
@@ -514,10 +514,10 @@ class InteractiveRenderer(BaseComponent):
             total = len(items)
             pct = int(round((done_count / total) * 100))
             self._st.markdown(
-                f'<div class="pyst-checklist-footer">'
+                f'<div class="stnotes-checklist-footer">'
                 f"<span><strong>{done_count}</strong> de <strong>{total}</strong> itens concluídos ({pct}%)</span>"
-                f'<div class="pyst-progress-track">'
-                f'<div class="pyst-progress-fill" style="width: {pct}%; background-color: {chosen_accent};"></div>'
+                f'<div class="stnotes-progress-track">'
+                f'<div class="stnotes-progress-fill" style="width: {pct}%; background-color: {chosen_accent};"></div>'
                 f"</div></div>",
                 unsafe_allow_html=True,
             )

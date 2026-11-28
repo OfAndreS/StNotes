@@ -9,7 +9,7 @@ from __future__ import annotations
 from sections.deteccao_pii import PiiDetectionSection
 from sections.governanca_quiz import GovernanceQuizSection
 
-from pystslides import Presentation, get_editorial_assets_dir
+from stnotes import Presentation, get_editorial_assets_dir
 
 
 ASSETS_DIR = get_editorial_assets_dir()

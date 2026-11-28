@@ -1,6 +1,6 @@
-# Exemplos Completos de Sites de Slides — PyStSlides
+# Exemplos Completos de Sites de Slides — StNotes
 
-Esta pasta reúne implementações completas de apresentações criadas com o **PyStSlides**, utilizando as ilustrações editoriais incluídas no pacote (`pystslides-assets`).
+Esta pasta reúne implementações completas de apresentações criadas com o **StNotes**, utilizando as ilustrações editoriais incluídas no pacote (`stnotes-assets`).
 
 ## Como executar qualquer exemplo
 

@@ -3,8 +3,8 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pystslides"
-version = "1.5.0"
+name = "stnotes"
+version = "2.0.0"
 description = "Pacote orientado a objetos sobre Streamlit para automatizar apresentações técnicas em código."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["streamlit", "slides", "presentation", "python", "oop", "documentation"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
@@ -35,18 +35,18 @@ dev = [
 ]
 
 [project.scripts]
-pystslides-assets = "pystslides.assets:cli_export_assets"
+stnotes-assets = "stnotes.assets:cli_export_assets"
 
 [project.urls]
-Homepage = "https://github.com/OfAndreS/PyStSlides"
-Repository = "https://github.com/OfAndreS/PyStSlides"
-Issues = "https://github.com/OfAndreS/PyStSlides/issues"
+Homepage = "https://github.com/OfAndreS/StNotes"
+Repository = "https://github.com/OfAndreS/StNotes"
+Issues = "https://github.com/OfAndreS/StNotes/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-pystslides = ["editorial_assets/*.png", "editorial_assets/*.svg"]
+stnotes = ["editorial_assets/*.png", "editorial_assets/*.svg"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pystslides import HighlightSpan, Presentation, SlideSection
+from stnotes import HighlightSpan, Presentation, SlideSection
 
 
 class InteractiveFlowSection(SlideSection):

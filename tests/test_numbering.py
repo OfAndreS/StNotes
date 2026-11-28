@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import unittest
 
-from pystslides.exceptions import InvalidSectionLevelError
-from pystslides.numbering import SectionTracker
+from stnotes.exceptions import InvalidSectionLevelError
+from stnotes.numbering import SectionTracker
 
 
 class TestSectionTracker(unittest.TestCase):
@@ -34,8 +34,8 @@ class TestSectionTracker(unittest.TestCase):
         second = tracker.register_topic("Atenção")
 
         self.assertEqual(first.formatted_title, "Atenção")
-        self.assertEqual(first.anchor, "pyst-atencao")
-        self.assertEqual(second.anchor, "pyst-atencao-2")
+        self.assertEqual(first.anchor, "stnotes-atencao")
+        self.assertEqual(second.anchor, "stnotes-atencao-2")
 
     def test_invalid_subtopic_level_raises(self) -> None:
         tracker = SectionTracker()

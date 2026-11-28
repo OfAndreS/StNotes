@@ -7,7 +7,7 @@ import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-from pystslides.assets import (
+from stnotes.assets import (
     AssetManager,
     cli_export_assets,
     export_editorial_assets,
@@ -15,7 +15,7 @@ from pystslides.assets import (
     is_animated_svg,
     list_editorial_assets,
 )
-from pystslides.exceptions import AssetNotFoundError
+from stnotes.exceptions import AssetNotFoundError
 
 
 class TestAssetManager(unittest.TestCase):
@@ -67,12 +67,12 @@ class TestAssetManager(unittest.TestCase):
         editorial_dir = get_editorial_assets_dir()
         self.assertTrue(editorial_dir.is_dir())
         available = AssetManager(editorial_dir).list_images()
-        self.assertEqual(len(available), 49)
+        self.assertEqual(len(available), 61)
 
         static_svgs = list_editorial_assets(kind="svg_static")
         animated_svgs = list_editorial_assets(kind="svg_animated")
-        self.assertEqual(len(static_svgs), 19)
-        self.assertEqual(len(animated_svgs), 19)
+        self.assertEqual(len(static_svgs), 25)
+        self.assertEqual(len(animated_svgs), 25)
         self.assertEqual(
             {f"{p.stem}_animated.svg" for p in static_svgs},
             {p.name for p in animated_svgs},
@@ -97,14 +97,14 @@ class TestAssetManager(unittest.TestCase):
 
             animated_dir = Path(tmp) / "animated_only"
             animated_exported = export_editorial_assets(animated_dir, kind="svg_animated")
-            self.assertEqual(len(animated_exported), 19)
+            self.assertEqual(len(animated_exported), 25)
             self.assertTrue(all(is_animated_svg(p) for p in animated_exported))
 
             cli_dest = Path(tmp) / "cli_out"
             exit_code = cli_export_assets([str(cli_dest), "--format", "svg"])
             self.assertEqual(exit_code, 0)
             svg_files = list(cli_dest.glob("*.svg"))
-            self.assertEqual(len(svg_files), 38)
+            self.assertEqual(len(svg_files), 50)
 
 
 if __name__ == "__main__":

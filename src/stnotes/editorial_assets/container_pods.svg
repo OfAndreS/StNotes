@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <!-- Linhas de orquestração -->
+  <path d="M240 116 V142 Q240 150 232 150 H102 Q94 150 94 158 V184" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="240" y1="116" x2="240" y2="184" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M240 116 V142 Q240 150 248 150 H378 Q386 150 386 158 V184" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="240" cy="150" r="5" fill="#000000"/>
+
+  <!-- Orquestrador superior -->
+  <rect x="140" y="56" width="200" height="60" rx="12" fill="#3f7bde" stroke="#000000" stroke-width="2"/>
+  <circle cx="172" cy="86" r="6" fill="#ffffff"/>
+  <circle cx="192" cy="86" r="6" fill="#ffffff"/>
+  <rect x="212" y="81" width="104" height="10" rx="5" fill="#ffffff"/>
+
+  <!-- Pod 1 -->
+  <rect x="42" y="184" width="104" height="110" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="62" y="202" width="64" height="10" rx="5" fill="#579568"/>
+  <rect x="62" y="226" width="64" height="22" rx="6" fill="#e5e7eb"/>
+  <rect x="62" y="256" width="64" height="22" rx="6" fill="#e5e7eb"/>
+  <circle cx="74" cy="237" r="4" fill="#579568"/>
+  <circle cx="74" cy="267" r="4" fill="#579568"/>
+
+  <!-- Pod 2 -->
+  <rect x="188" y="184" width="104" height="110" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="208" y="202" width="64" height="10" rx="5" fill="#8461f0"/>
+  <rect x="208" y="226" width="64" height="22" rx="6" fill="#e5e7eb"/>
+  <rect x="208" y="256" width="64" height="22" rx="6" fill="#e5e7eb"/>
+  <circle cx="220" cy="237" r="4" fill="#8461f0"/>
+  <circle cx="220" cy="267" r="4" fill="#8461f0"/>
+
+  <!-- Pod 3 -->
+  <rect x="334" y="184" width="104" height="110" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="354" y="202" width="64" height="10" rx="5" fill="#e19b4d"/>
+  <rect x="354" y="226" width="64" height="22" rx="6" fill="#e5e7eb"/>
+  <rect x="354" y="256" width="64" height="22" rx="6" fill="#e5e7eb"/>
+  <circle cx="366" cy="237" r="4" fill="#e19b4d"/>
+  <circle cx="366" cy="267" r="4" fill="#e19b4d"/>
+</svg>

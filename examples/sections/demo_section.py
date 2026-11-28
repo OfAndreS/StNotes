@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from pystslides import HighlightLevel, HighlightSpan, Presentation, SlideSection
+from stnotes import HighlightLevel, HighlightSpan, Presentation, SlideSection
 
 
 class ArchitectureDemoSection(SlideSection):
@@ -25,7 +25,7 @@ class ArchitectureDemoSection(SlideSection):
                 B --> E[CodeRenderer]
                 B --> F[DataRenderer]
             """,
-            caption="Fluxo simplificado da fachada PyStSlides",
+            caption="Fluxo simplificado da fachada StNotes",
         )
 
         presentation.subtopic("Texto com marcações e tabela estilizada")

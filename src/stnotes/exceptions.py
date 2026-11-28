@@ -1,15 +1,15 @@
-"""Exceções customizadas do pacote PyStSlides."""
+"""Exceções customizadas do pacote StNotes."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 
-class PyStSlidesError(Exception):
-    """Exceção base para erros internos do PyStSlides."""
+class StNotesError(Exception):
+    """Exceção base para erros internos do StNotes."""
 
 
-class AssetNotFoundError(PyStSlidesError, FileNotFoundError):
+class AssetNotFoundError(StNotesError, FileNotFoundError):
     """Levantada quando um arquivo de mídia ou asset não é encontrado."""
 
     def __init__(self, filename: str | Path, resolved_path: Path, base_dir: Path) -> None:
@@ -23,7 +23,7 @@ class AssetNotFoundError(PyStSlidesError, FileNotFoundError):
         super().__init__(message)
 
 
-class InvalidSectionLevelError(PyStSlidesError, ValueError):
+class InvalidSectionLevelError(StNotesError, ValueError):
     """Levantada quando um nível hierárquico de sub-tópico é inválido."""
 
     def __init__(self, level: int) -> None:

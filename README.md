@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="1024" height="256" alt="PyStSlides" src="./assets/banner.svg" />
+  <img width="1024" height="256" alt="StNotes" src="./assets/banner.svg" />
 </div>
 
 <br>
@@ -13,10 +13,10 @@
 <br>
 
 <div align="center">
-  <img src="https://img.shields.io/github/license/OfAndreS/PyStSlides?style=for-the-badge" alt="Licença">
-  <img src="https://img.shields.io/github/stars/OfAndreS/PyStSlides?style=for-the-badge" alt="Stars">
-  <img src="https://img.shields.io/github/forks/OfAndreS/PyStSlides?style=for-the-badge" alt="Forks">
-  <img src="https://img.shields.io/github/last-commit/OfAndreS/PyStSlides?style=for-the-badge" alt="Último Commit">
+  <img src="https://img.shields.io/github/license/OfAndreS/StNotes?style=for-the-badge" alt="Licença">
+  <img src="https://img.shields.io/github/stars/OfAndreS/StNotes?style=for-the-badge" alt="Stars">
+  <img src="https://img.shields.io/github/forks/OfAndreS/StNotes?style=for-the-badge" alt="Forks">
+  <img src="https://img.shields.io/github/last-commit/OfAndreS/StNotes?style=for-the-badge" alt="Último Commit">
 </div>
 
 <br>
@@ -35,12 +35,12 @@
 
 |**Sobre o Projeto**|
 |-|
-|O PyStSlides é um pacote Python construído em cima do Streamlit para padronizar e acelerar a criação de apresentações técnicas em código. Projetado com Programação Orientada a Objetos (POO) e composição de componentes, ele centraliza temas tipográficos, numeração hierárquica automática de tópicos e sub-tópicos, gerenciamento de assets, diagramas Mermaid, blocos de código e componentes visuais de dados, servindo como base genérica e reutilizável para futuras apresentações.|
+|O StNotes é um pacote Python construído em cima do Streamlit para padronizar e acelerar a criação de apresentações técnicas em código. Projetado com Programação Orientada a Objetos (POO) e composição de componentes, ele centraliza temas tipográficos, numeração hierárquica automática de tópicos e sub-tópicos, gerenciamento de assets, diagramas Mermaid, blocos de código e componentes visuais de dados, servindo como base genérica e reutilizável para futuras apresentações.|
 
 <br>
 
 <div align="center">
-  <img width="1200" alt="Arquitetura PyStSlides" src="./assets/architecture.svg" />
+  <img width="1200" alt="Arquitetura StNotes" src="./assets/architecture.svg" />
 </div>
 
 <br>
@@ -69,10 +69,12 @@
 <br>
 
 ```bash
-PyStSlides/
+StNotes/
 ├── .github/
 │   └── workflows/
 │       └── tests.yml                # CI automatizado (unittest + compileall).
+├── .streamlit/
+│   └── config.toml                  # Tema claro padrão do Streamlit.
 ├── assets/
 │   ├── tutorial/                    # Screenshots de cada módulo do TUTORIAL.md.
 │   ├── architecture.svg             # Diagrama visual da arquitetura POO do pacote.
@@ -89,11 +91,11 @@ PyStSlides/
 │   ├── demo_app.py                  # Apresentação mínima de demonstração.
 │   └── README.md                    # Guia e galeria de prints dos exemplos completos.
 ├── src/
-│   └── pystslides/
+│   └── stnotes/
 │       ├── __init__.py              # Exporta a API pública e a versão do pacote.
 │       ├── assets.py                # AssetManager + exportação/CLI dos assets editoriais.
 │       ├── config.py                # Dataclasses PresentationTheme e PresentationConfig.
-│       ├── editorial_assets/        # Pacote de 49 ilustrações (PNG, SVG estáticos e SVG animados).
+│       ├── editorial_assets/        # Pacote de 61 ilustrações (PNG, SVG estáticos e SVG animados).
 │       ├── exceptions.py            # Exceções customizadas do pacote.
 │       ├── numbering.py             # SectionTracker e SectionEntry (numeração + âncoras).
 │       ├── presentation.py          # Fachada Presentation (context manager e API unificada).
@@ -114,6 +116,7 @@ PyStSlides/
 │   ├── test_numbering.py            # Testes da numeração hierárquica e âncoras únicas.
 │   └── test_presentation.py         # Testes integrados da fachada Presentation e SlideSection.
 ├── .gitignore
+├── ASSETS.md                        # Catálogo visual dos 61 assets editoriais.
 ├── LICENSE
 ├── pyproject.toml                   # Configuração PEP 621 para empacotamento e instalação.
 ├── README.md
@@ -159,13 +162,13 @@ Para instalar o pacote localmente, executar a apresentação de demonstração o
 1 ) **Clone o repositório:**
 
 ```bash
-git clone https://github.com/OfAndreS/PyStSlides.git
+git clone https://github.com/OfAndreS/StNotes.git
 ```
 
 2 ) **Acesse o diretório do projeto:**
 
 ```bash
-cd PyStSlides
+cd StNotes
 ```
 
 3 ) **Crie e ative um ambiente virtual:**
@@ -204,7 +207,7 @@ streamlit run examples/04_workshop_interativo/app.py
 
 <br>
 
-Mantenha o `PyStSlides` isolado no próprio repositório como uma biblioteca reutilizável e crie cada apresentação em uma pasta/repositório separado.
+Mantenha o `StNotes` isolado no próprio repositório como uma biblioteca reutilizável e crie cada apresentação em uma pasta/repositório separado.
 
 1 ) **Estrutura recomendada para uma apresentação que consome o pacote:**
 
@@ -216,30 +219,30 @@ MinhaApresentacao/
 │   └── sections/               # Tópicos modularizados usando SlideSection.
 │       ├── __init__.py
 │       └── introducao.py
-├── requirements.txt            # Lista o PyStSlides e demais dependências.
+├── requirements.txt            # Lista o StNotes e demais dependências.
 └── README.md
 ```
 
-2 ) **Instale o `PyStSlides` no ambiente virtual da apresentação:**
+2 ) **Instale o `StNotes` no ambiente virtual da apresentação:**
 
 ```bash
 # Via GitHub (recomendado para produção e Streamlit Cloud)
-pip install git+https://github.com/OfAndreS/PyStSlides.git
+pip install git+https://github.com/OfAndreS/StNotes.git
 
 # Ou em modo editável local (quando estiver evoluindo o pacote em paralelo)
-pip install -e ../PyStSlides
+pip install -e ../StNotes
 ```
 
 Você também pode declarar diretamente no `requirements.txt` da apresentação:
 
 ```txt
-git+https://github.com/OfAndreS/PyStSlides.git
+git+https://github.com/OfAndreS/StNotes.git
 ```
 
 3 ) **Crie o ponto de entrada em `src/app.py`:**
 
 ```python
-from pystslides import HighlightSpan, Presentation, get_editorial_assets_dir
+from stnotes import HighlightSpan, Presentation, get_editorial_assets_dir
 
 with Presentation(
     title="Data Discovery",
@@ -292,23 +295,23 @@ streamlit run src/app.py
 
 ```bash
 conda activate Streamlit   # ou ative seu venv
-pip install --upgrade --force-reinstall --no-deps git+https://github.com/OfAndreS/PyStSlides.git
+pip install --upgrade --force-reinstall --no-deps git+https://github.com/OfAndreS/StNotes.git
 ```
 
 2 ) **Atualizar direto do repositório local (sem esperar push no GitHub):**
 
 ```bash
 # Modo editável (recomendado durante desenvolvimento)
-pip install -e /caminho/para/PyStSlides --no-deps
+pip install -e /caminho/para/StNotes --no-deps
 
 # Ou reinstalação normal a partir da pasta local
-pip install --upgrade --force-reinstall --no-deps /caminho/para/PyStSlides
+pip install --upgrade --force-reinstall --no-deps /caminho/para/StNotes
 ```
 
 3 ) **Confirmar a versão e o local carregado pelo Python:**
 
 ```bash
-python -c "import pystslides; print(pystslides.__file__, pystslides.__version__)"
+python -c "import stnotes; print(stnotes.__file__, stnotes.__version__)"
 ```
 
 </details>
@@ -318,22 +321,22 @@ python -c "import pystslides; print(pystslides.__file__, pystslides.__version__)
 
 <br>
 
-O pacote já inclui **49 ilustrações editoriais** (`11 PNG`, `19 SVG` estáticos e `19 SVG` animados com sufixo `_animated.svg`) prontas para montar apresentações no mesmo estilo dos exemplos — veja a prévia completa em [ASSETS.md](./ASSETS.md).
+O pacote já inclui **61 ilustrações editoriais** (`11 PNG`, `25 SVG` estáticos e `25 SVG` animados com sufixo `_animated.svg`) prontas para montar apresentações no mesmo estilo dos exemplos — veja a prévia completa em [ASSETS.md](./ASSETS.md).
 
-1 ) **Exportar para a pasta do seu projeto após instalar o `PyStSlides` (recomendado):**
+1 ) **Exportar para a pasta do seu projeto após instalar o `StNotes` (recomendado):**
 
 ```bash
 # Copia todos os PNGs e SVGs (estáticos e animados) para ./assets
-pystslides-assets ./assets
+stnotes-assets ./assets
 
 # Ou usando o módulo Python diretamente (all, png, svg, svg_static ou svg_animated)
-python -m pystslides.assets ./assets --format svg_animated
+python -m stnotes.assets ./assets --format svg_animated
 ```
 
 2 ) **Usar direto em código Python sem copiar arquivos manualmente:**
 
 ```python
-from pystslides import Presentation, export_editorial_assets, get_editorial_assets_dir
+from stnotes import Presentation, export_editorial_assets, get_editorial_assets_dir
 
 # Opção A: usar direto do pacote instalado
 with Presentation(title="Minha Palestra", assets_dir=get_editorial_assets_dir()) as deck:
@@ -346,8 +349,8 @@ export_editorial_assets("./assets", kind="all")
 3 ) **Baixar apenas a pasta de assets do GitHub (sem instalar o pacote):**
 
 ```bash
-git clone --filter=blob:none --no-checkout https://github.com/OfAndreS/PyStSlides.git temp-assets
-cd temp-assets && git sparse-checkout set src/pystslides/editorial_assets && git checkout
+git clone --filter=blob:none --no-checkout https://github.com/OfAndreS/StNotes.git temp-assets
+cd temp-assets && git sparse-checkout set src/stnotes/editorial_assets && git checkout
 ```
 
 </details>

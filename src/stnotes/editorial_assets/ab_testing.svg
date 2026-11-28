@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <!-- Divisão de tráfego A/B -->
+  <path d="M128 180 H156 Q164 180 164 172 V120 Q164 112 172 112 H200" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M128 180 H156 Q164 180 164 188 V240 Q164 248 172 248 H200" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="164" cy="180" r="5" fill="#8461f0"/>
+
+  <!-- Origem de tráfego -->
+  <rect x="44" y="140" width="84" height="80" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <circle cx="86" cy="168" r="9" fill="#3f7bde"/>
+  <path d="M70 198 C70 187 77 182 86 182 C95 182 102 187 102 198 Z" fill="#3f7bde"/>
+
+  <!-- Variante A -->
+  <rect x="200" y="64" width="236" height="96" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <circle cx="234" cy="112" r="18" fill="#3f7bde"/>
+  <path d="M227 120 L234 103 L241 120 M230 115 H238" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="268" y="98" width="144" height="12" rx="6" fill="#e5e7eb"/>
+  <rect x="268" y="98" width="76" height="12" rx="6" fill="#3f7bde"/>
+  <rect x="268" y="120" width="96" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Variante B (vencedora) -->
+  <rect x="200" y="200" width="236" height="96" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <circle cx="234" cy="248" r="18" fill="#579568"/>
+  <path d="M227 239 V257 H236 C239.5 257 241.5 255 241.5 252.2 C241.5 249.6 239.5 248 236 248 H227 M227 239 H235 C238.2 239 240.2 240.6 240.2 243.4 C240.2 246 238.2 248 235 248" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="268" y="234" width="144" height="12" rx="6" fill="#e5e7eb"/>
+  <rect x="268" y="234" width="122" height="12" rx="6" fill="#579568"/>
+  <rect x="268" y="256" width="110" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Selo vencedor âmbar -->
+  <circle cx="426" cy="206" r="14" fill="#e19b4d" stroke="#000000" stroke-width="2"/>
+  <path d="M420 206 L424.5 210.5 L432.5 201.5" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -6,15 +6,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pystslides.assets import AssetManager
-from pystslides.components.code import CodeRenderer
-from pystslides.components.data import DataRenderer, HighlightLevel, HighlightSpan, apply_highlights
-from pystslides.components.interactive import InteractiveRenderer
-from pystslides.components.media import MediaRenderer
-from pystslides.components.typography import TypographyRenderer
-from pystslides.config import PresentationConfig, PresentationTheme
-from pystslides.numbering import SectionTracker
-from pystslides.styles import StyleInjector
+from stnotes.assets import AssetManager
+from stnotes.components.code import CodeRenderer
+from stnotes.components.data import DataRenderer, HighlightLevel, HighlightSpan, apply_highlights
+from stnotes.components.interactive import InteractiveRenderer
+from stnotes.components.media import MediaRenderer
+from stnotes.components.typography import TypographyRenderer
+from stnotes.config import PresentationConfig, PresentationTheme
+from stnotes.numbering import SectionTracker
+from stnotes.styles import StyleInjector
 
 from tests.fakes import FakeStreamlit
 
@@ -32,7 +32,7 @@ class TestStyleInjector(unittest.TestCase):
         css = injector.build_css()
         self.assertIn("Poppins", css)
         self.assertIn("#123456", css)
-        self.assertIn(".pyst-table", css)
+        self.assertIn(".stnotes-table", css)
         self.assertIn('[data-testid="stCode"] code', css)
         # card_font_size=None herda paragraph_font_size por padrão (24px)
         self.assertIn("font-size: 24px !important;", css)
@@ -63,12 +63,12 @@ class TestStyleInjector(unittest.TestCase):
         self.assertIn("border: 1.5px solid #000000 !important;", css)
         self.assertIn("border-bottom: 1.5px solid #000000 !important;", css)
         self.assertIn("font-size: 18px !important;", css)
-        self.assertIn(".pyst-mark {", css)
-        self.assertIn(".pyst-reveal-marker", css)
-        self.assertIn(".pyst-reveal-answer", css)
-        self.assertIn(".pyst-bullets", css)
-        self.assertIn(".pyst-metrics-grid", css)
-        self.assertIn(".pyst-pagination-marker", css)
+        self.assertIn(".stnotes-mark {", css)
+        self.assertIn(".stnotes-reveal-marker", css)
+        self.assertIn(".stnotes-reveal-answer", css)
+        self.assertIn(".stnotes-bullets", css)
+        self.assertIn(".stnotes-metrics-grid", css)
+        self.assertIn(".stnotes-pagination-marker", css)
 
     def test_theme_presets(self) -> None:
         editorial = PresentationTheme.editorial()
@@ -85,17 +85,17 @@ class TestStyleInjector(unittest.TestCase):
     def test_border_styles_css_and_theme_default_border(self) -> None:
         default_css = StyleInjector(PresentationTheme()).build_css()
         self.assertIn('[data-testid="stCode"]', default_css)
-        self.assertIn(".pyst-table.pyst-border-grey", default_css)
-        self.assertIn(".pyst-table.pyst-border-none", default_css)
-        self.assertIn(".pyst-code-marker.pyst-border-grey", default_css)
-        self.assertIn(".pyst-container-marker.pyst-border-black", default_css)
+        self.assertIn(".stnotes-table.stnotes-border-grey", default_css)
+        self.assertIn(".stnotes-table.stnotes-border-none", default_css)
+        self.assertIn(".stnotes-code-marker.stnotes-border-grey", default_css)
+        self.assertIn(".stnotes-container-marker.stnotes-border-black", default_css)
         self.assertIn("1px solid #d6d6d9 !important;", default_css)
 
         grey_css = StyleInjector(PresentationTheme(default_border="grey")).build_css()
         self.assertIn("border: 1px solid #d6d6d9 !important;", grey_css)
 
         none_css = StyleInjector(PresentationTheme(default_border="none")).build_css()
-        self.assertIn("table.pyst-table {\n    width: 100% !important;", none_css)
+        self.assertIn("table.stnotes-table {\n    width: 100% !important;", none_css)
         self.assertIn("border: none !important;", none_css)
 
 
@@ -181,8 +181,8 @@ class TestMediaAndCodeComponents(unittest.TestCase):
         self.assertIn("element-container", short_doc)
 
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
-        self.assertTrue(any("pyst-container-marker pyst-border-grey" in m for m in markdowns))
-        self.assertFalse(any("pyst-border-none" in m for m in markdowns))
+        self.assertTrue(any("stnotes-container-marker stnotes-border-grey" in m for m in markdowns))
+        self.assertFalse(any("stnotes-border-none" in m for m in markdowns))
 
     def test_code_block_dedents_and_renders_output(self) -> None:
         fake_st = FakeStreamlit()
@@ -199,8 +199,8 @@ class TestMediaAndCodeComponents(unittest.TestCase):
         self.assertEqual(fake_st.calls_named("code")[0].args[0], "x = 1 + 1\nprint(x)")
         self.assertEqual(fake_st.calls_named("write")[0].args[0], 2)
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
-        self.assertTrue(any("pyst-code-marker pyst-border-black" in m for m in markdowns))
-        self.assertTrue(any("pyst-container-marker pyst-border-black" in m for m in markdowns))
+        self.assertTrue(any("stnotes-code-marker stnotes-border-black" in m for m in markdowns))
+        self.assertTrue(any("stnotes-container-marker stnotes-border-black" in m for m in markdowns))
 
     def test_code_and_data_border_variants_and_validation(self) -> None:
         fake_st = FakeStreamlit()
@@ -215,14 +215,14 @@ class TestMediaAndCodeComponents(unittest.TestCase):
         card_none = data_renderer.highlighted_text("Texto", border="none")
         metrics_grey = data_renderer.metrics([("KPI", "10")], border="grey")
 
-        self.assertIn('class="pyst-table pyst-border-grey"', table_grey)
-        self.assertIn('class="pyst-table pyst-border-none"', table_none)
-        self.assertIn('class="pyst-card pyst-border-none"', card_none)
-        self.assertIn('class="pyst-metric-card pyst-border-grey"', metrics_grey)
+        self.assertIn('class="stnotes-table stnotes-border-grey"', table_grey)
+        self.assertIn('class="stnotes-table stnotes-border-none"', table_none)
+        self.assertIn('class="stnotes-card stnotes-border-none"', card_none)
+        self.assertIn('class="stnotes-metric-card stnotes-border-grey"', metrics_grey)
 
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
-        self.assertTrue(any("pyst-code-marker pyst-border-grey" in m for m in markdowns))
-        self.assertTrue(any("pyst-container-marker pyst-border-grey" in m for m in markdowns))
+        self.assertTrue(any("stnotes-code-marker stnotes-border-grey" in m for m in markdowns))
+        self.assertTrue(any("stnotes-container-marker stnotes-border-grey" in m for m in markdowns))
 
         with self.assertRaises(ValueError):
             data_renderer.styled_table({"A": [1]}, border="red")  # type: ignore[arg-type]
@@ -247,10 +247,10 @@ class TestDataComponent(unittest.TestCase):
         ]
         rendered = apply_highlights(text, spans)
 
-        self.assertIn('&lt;admin@site.com&gt;<span class="pyst-mark-badge">EMAIL · 0.90</span>', rendered)
+        self.assertIn('&lt;admin@site.com&gt;<span class="stnotes-mark-badge">EMAIL · 0.90</span>', rendered)
         self.assertNotIn("OVERLAP", rendered)
-        self.assertIn('123<span class="pyst-mark-badge">DOC</span>', rendered)
-        self.assertIn('class="pyst-mark"', rendered)
+        self.assertIn('123<span class="stnotes-mark-badge">DOC</span>', rendered)
+        self.assertIn('class="stnotes-mark"', rendered)
 
     def test_highlighted_text_supports_custom_font_size(self) -> None:
         fake_st = FakeStreamlit()
@@ -266,9 +266,9 @@ class TestDataComponent(unittest.TestCase):
             [{"Nome": "Ana", "Papel": "Engenheira"}],
             highlights={("Nome", 0): [HighlightSpan(0, 3, "PERSON", level=HighlightLevel.HIGH)]},
         )
-        self.assertIn('<table class="pyst-table">', html_table)
+        self.assertIn('<table class="stnotes-table">', html_table)
         self.assertIn("<th>Nome</th>", html_table)
-        self.assertIn('Ana<span class="pyst-mark-badge">PERSON</span>', html_table)
+        self.assertIn('Ana<span class="stnotes-mark-badge">PERSON</span>', html_table)
 
     def test_styled_table_accepts_dataframe_like_object(self) -> None:
         class FakeDataFrame:
@@ -290,7 +290,7 @@ class TestDataComponent(unittest.TestCase):
                 ("SLA", "99.99%"),
             ]
         )
-        self.assertIn('class="pyst-metrics-grid"', grid_html)
+        self.assertIn('class="stnotes-metrics-grid"', grid_html)
         self.assertIn("MTTR", grid_html)
         self.assertIn("&lt; 7 min", grid_html)
         self.assertIn("Piloto", grid_html)
@@ -308,8 +308,8 @@ class TestTypographyComponent(unittest.TestCase):
         toc = renderer.render_toc(location="sidebar")
 
         self.assertIn("### Índice", toc)
-        self.assertIn("- [01 ) - Fundamentos](#pyst-01-fundamentos)", toc)
-        self.assertIn("  - [1.1 ) Conceitos](#pyst-1-1-conceitos)", toc)
+        self.assertIn("- [01 ) - Fundamentos](#stnotes-01-fundamentos)", toc)
+        self.assertIn("  - [1.1 ) Conceitos](#stnotes-1-1-conceitos)", toc)
         self.assertEqual(len(fake_st.calls_named("sidebar.markdown")), 1)
 
     def test_kicker_rotates_accent_colors_and_topic_renders_clean_heading(self) -> None:
@@ -329,9 +329,9 @@ class TestTypographyComponent(unittest.TestCase):
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
         self.assertTrue(any("#3f7bde" in m and "Data Discovery" in m for m in markdowns))
         self.assertTrue(any("#579568" in m and "Data Discovery" in m for m in markdowns))
-        self.assertTrue(any('<h1 class="pyst-topic-title">Amplitude de cobertura</h1>' == m for m in markdowns))
-        self.assertTrue(any('class="pyst-callout-icon"' in m and "<svg" in m for m in markdowns))
-        self.assertFalse(any('<hr class="pyst-divider">' in m for m in markdowns))
+        self.assertTrue(any('<h1 class="stnotes-topic-title">Amplitude de cobertura</h1>' == m for m in markdowns))
+        self.assertTrue(any('class="stnotes-callout-icon"' in m and "<svg" in m for m in markdowns))
+        self.assertFalse(any('<hr class="stnotes-divider">' in m for m in markdowns))
 
     def test_bullets_and_callout_escape_html(self) -> None:
         fake_st = FakeStreamlit()
@@ -340,8 +340,8 @@ class TestTypographyComponent(unittest.TestCase):
         renderer.callout("Use <code>reveal_card</code>", escape_html=False)
 
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
-        self.assertTrue(any('class="pyst-bullets"' in m and "Primeiro <b>item</b>" in m for m in markdowns))
-        self.assertTrue(any('class="pyst-bullet-dot"' in m for m in markdowns))
+        self.assertTrue(any('class="stnotes-bullets"' in m and "Primeiro <b>item</b>" in m for m in markdowns))
+        self.assertTrue(any('class="stnotes-bullet-dot"' in m for m in markdowns))
         self.assertTrue(any("<code>reveal_card</code>" in m for m in markdowns))
 
 
@@ -359,20 +359,20 @@ class TestInteractiveComponent(unittest.TestCase):
         )
 
         self.assertFalse(opened)
-        self.assertFalse(fake_st.session_state["pyst_reveal_card_1"])
+        self.assertFalse(fake_st.session_state["stnotes_reveal_card_1"])
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
-        self.assertTrue(any("Pergunta inicial" in m and "pyst-reveal-marker" in m for m in markdowns))
+        self.assertTrue(any("Pergunta inicial" in m and "stnotes-reveal-marker" in m for m in markdowns))
         self.assertFalse(any("Resposta secreta" in m for m in markdowns))
         self.assertEqual(fake_st.calls_named("button")[0].args[0], "Revelar resposta")
 
-        fake_st.button_clicks.add("pyst_reveal_card_1_btn")
+        fake_st.button_clicks.add("stnotes_reveal_card_1_btn")
         toggled = renderer.reveal_card(
             "Pergunta inicial",
             "Resposta secreta",
             key="card_1",
         )
         self.assertTrue(toggled)
-        self.assertTrue(fake_st.session_state["pyst_reveal_card_1"])
+        self.assertTrue(fake_st.session_state["stnotes_reveal_card_1"])
         self.assertEqual(len(fake_st.calls_named("rerun")), 1)
 
     def test_reveal_card_renders_sequence_callable_and_escapes_html(self) -> None:
@@ -415,8 +415,8 @@ class TestInteractiveComponent(unittest.TestCase):
         )
         self.assertIsNone(pending)
 
-        fake_st.radio_values["pyst_quiz_q1_choice"] = "80"
-        fake_st.button_clicks.add("pyst_quiz_q1_submit")
+        fake_st.radio_values["stnotes_quiz_q1_choice"] = "80"
+        fake_st.button_clicks.add("stnotes_quiz_q1_submit")
         correct = renderer.quiz(
             "Qual porta padrão do HTTP?",
             ["80", "443"],
@@ -427,8 +427,8 @@ class TestInteractiveComponent(unittest.TestCase):
         self.assertTrue(correct)
 
         fake_st.button_clicks.clear()
-        fake_st.radio_values["pyst_quiz_q2_choice"] = "Errada"
-        fake_st.button_clicks.add("pyst_quiz_q2_submit")
+        fake_st.radio_values["stnotes_quiz_q2_choice"] = "Errada"
+        fake_st.button_clicks.add("stnotes_quiz_q2_submit")
         wrong = renderer.quiz(
             "Segunda pergunta?",
             ["Certa", "Errada"],
@@ -447,23 +447,23 @@ class TestInteractiveComponent(unittest.TestCase):
         fake_st = FakeStreamlit()
         renderer = InteractiveRenderer(fake_st, PresentationConfig())
 
-        fake_st.button_clicks.add("pyst_stepper_s1_tab_1")
+        fake_st.button_clicks.add("stnotes_stepper_s1_tab_1")
         active = renderer.step_tabs(
             [("Coleta", "Passo 1"), ("Análise", "Passo 2")],
             title="Pipeline",
             key="s1",
         )
         self.assertEqual(active, 1)
-        self.assertEqual(fake_st.session_state["pyst_stepper_s1"], 1)
+        self.assertEqual(fake_st.session_state["stnotes_stepper_s1"], 1)
 
         fake_st.button_clicks.clear()
-        fake_st.button_clicks.add("pyst_compare_c1_right")
+        fake_st.button_clicks.add("stnotes_compare_c1_right")
         side = renderer.compare_toggle("Antes", "Texto A", "Depois", "Texto B", key="c1")
         self.assertEqual(side, "right")
-        self.assertEqual(fake_st.session_state["pyst_compare_c1"], "right")
+        self.assertEqual(fake_st.session_state["stnotes_compare_c1"], "right")
 
-        fake_st.checkbox_values["pyst_check_chk_item_0"] = True
-        fake_st.checkbox_values["pyst_check_chk_item_1"] = False
+        fake_st.checkbox_values["stnotes_check_chk_item_0"] = True
+        fake_st.checkbox_values["stnotes_check_chk_item_1"] = False
         states = renderer.checklist(["Item 1", "Item 2"], key="chk")
         self.assertEqual(states, [True, False])
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <!-- Linhas de replicação (primário -> réplicas) -->
+  <path d="M240 154 V174 Q240 182 232 182 H132 Q124 182 124 190 V210" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M240 154 V174 Q240 182 248 182 H348 Q356 182 356 190 V210" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="180" y1="264" x2="300" y2="264" stroke="#e19b4d" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>
+  <circle cx="240" cy="182" r="5" fill="#e19b4d"/>
+
+  <!-- Banco primário no topo (cilindro geométrico real) -->
+  <path d="M178 68 V138 A62 16 0 0 0 302 138 V68" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M179 110 A61 15.5 0 0 0 301 110" stroke="#e5e7eb" stroke-width="2"/>
+  <ellipse cx="240" cy="68" rx="62" ry="16" fill="#3f7bde" stroke="#000000" stroke-width="2"/>
+  <circle cx="206" cy="101" r="4.5" fill="#579568"/>
+  <rect x="218" y="97" width="56" height="8" rx="4" fill="#000000"/>
+  <rect x="206" y="131" width="68" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Réplica esquerda -->
+  <path d="M68 224 V286 A56 14 0 0 0 180 286 V224" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M69 258 A55 13.5 0 0 0 179 258" stroke="#e5e7eb" stroke-width="2"/>
+  <ellipse cx="124" cy="224" rx="56" ry="14" fill="#579568" stroke="#000000" stroke-width="2"/>
+  <circle cx="94" cy="251" r="4" fill="#579568"/>
+  <rect x="106" y="247" width="48" height="8" rx="4" fill="#000000"/>
+  <rect x="94" y="279" width="60" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Réplica direita -->
+  <path d="M300 224 V286 A56 14 0 0 0 412 286 V224" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M301 258 A55 13.5 0 0 0 411 258" stroke="#e5e7eb" stroke-width="2"/>
+  <ellipse cx="356" cy="224" rx="56" ry="14" fill="#8461f0" stroke="#000000" stroke-width="2"/>
+  <circle cx="326" cy="251" r="4" fill="#8461f0"/>
+  <rect x="338" y="247" width="48" height="8" rx="4" fill="#000000"/>
+  <rect x="326" y="279" width="60" height="8" rx="4" fill="#e5e7eb"/>
+</svg>

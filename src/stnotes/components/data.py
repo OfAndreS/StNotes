@@ -7,12 +7,12 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Any, Mapping, Sequence
 
-from pystslides.components.base import BaseComponent, resolve_border_style
-from pystslides.config import BorderStyle
+from stnotes.components.base import BaseComponent, resolve_border_style
+from stnotes.config import BorderStyle
 
 
 class HighlightLevel(Enum):
-    """Níveis semânticos de destaque alinhados à paleta editorial do PyStSlides."""
+    """Níveis semânticos de destaque alinhados à paleta editorial do StNotes."""
 
     LOW = ("#fdf0ef", "#8c2623", "#d9534f")
     MEDIUM = ("#fdf6ec", "#734612", "#e19b4d")
@@ -116,9 +116,9 @@ def apply_highlights(text: str, spans: Sequence[HighlightSpan]) -> str:
         accent = span.resolve_accent_color()
         snippet = html.escape(text[span.start : span.end])
         badge_text = html.escape(span.format_badge().strip())
-        badge_html = f'<span class="pyst-mark-badge">{badge_text}</span>' if badge_text else ""
+        badge_html = f'<span class="stnotes-mark-badge">{badge_text}</span>' if badge_text else ""
         chunks.append(
-            f'<mark class="pyst-mark" style="background-color: {bg}; color: {fg}; '
+            f'<mark class="stnotes-mark" style="background-color: {bg}; color: {fg}; '
             f'border-bottom: 2px solid {accent};">'
             f"{snippet}{badge_html}</mark>"
         )
@@ -176,12 +176,12 @@ class DataRenderer(BaseComponent):
         """Renderiza um texto com trechos destacados dentro de um card estilizado."""
         rendered_inner = apply_highlights(text, spans)
         border_cls = (
-            f" pyst-border-{resolve_border_style(border, theme=self.theme)}"
+            f" stnotes-border-{resolve_border_style(border, theme=self.theme)}"
             if border is not None
             else ""
         )
         style_attr = f' style="font-size: {font_size} !important;"' if font_size else ""
-        card_html = f'<div class="pyst-card{border_cls}"{style_attr}>{rendered_inner}</div>'
+        card_html = f'<div class="stnotes-card{border_cls}"{style_attr}>{rendered_inner}</div>'
         self._st.markdown(card_html, unsafe_allow_html=True)
         return card_html
 
@@ -196,7 +196,7 @@ class DataRenderer(BaseComponent):
         columns, rows = _normalize_table_data(data)
         highlight_map = highlights or {}
         border_cls = (
-            f" pyst-border-{resolve_border_style(border, theme=self.theme)}"
+            f" stnotes-border-{resolve_border_style(border, theme=self.theme)}"
             if border is not None
             else ""
         )
@@ -213,7 +213,7 @@ class DataRenderer(BaseComponent):
             body_rows.append(f"<tr>{''.join(cells_html)}</tr>")
 
         table_html = (
-            f'<table class="pyst-table{border_cls}">'
+            f'<table class="stnotes-table{border_cls}">'
             f"<thead><tr>{header_cells}</tr></thead>"
             f"<tbody>{''.join(body_rows)}</tbody>"
             "</table>"
@@ -234,7 +234,7 @@ class DataRenderer(BaseComponent):
         col_count = max(1, columns or min(len(items), 3))
         palette = self.theme.accent_colors or (self.theme.primary_color,)
         border_cls = (
-            f" pyst-border-{resolve_border_style(border, theme=self.theme)}"
+            f" stnotes-border-{resolve_border_style(border, theme=self.theme)}"
             if border is not None
             else ""
         )
@@ -244,17 +244,17 @@ class DataRenderer(BaseComponent):
             value = str(item[1])
             note = str(item[2]) if len(item) >= 3 else ""
             accent = palette[idx % len(palette)]
-            note_html = f'<div class="pyst-metric-note">{html.escape(note)}</div>' if note else ""
+            note_html = f'<div class="stnotes-metric-note">{html.escape(note)}</div>' if note else ""
             cards_html.append(
-                f'<div class="pyst-metric-card{border_cls}">'
-                f'<div class="pyst-metric-accent" style="background-color: {accent};"></div>'
-                f'<div class="pyst-metric-label">{html.escape(label)}</div>'
-                f'<div class="pyst-metric-value">{html.escape(value)}</div>'
+                f'<div class="stnotes-metric-card{border_cls}">'
+                f'<div class="stnotes-metric-accent" style="background-color: {accent};"></div>'
+                f'<div class="stnotes-metric-label">{html.escape(label)}</div>'
+                f'<div class="stnotes-metric-value">{html.escape(value)}</div>'
                 f"{note_html}"
                 "</div>"
             )
         grid_html = (
-            f'<div class="pyst-metrics-grid" '
+            f'<div class="stnotes-metrics-grid" '
             f'style="grid-template-columns: repeat({col_count}, minmax(0, 1fr));">'
             f"{''.join(cards_html)}</div>"
         )

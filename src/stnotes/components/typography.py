@@ -5,9 +5,9 @@ from __future__ import annotations
 import html
 from typing import Any, Literal, Sequence
 
-from pystslides.components.base import BaseComponent, resolve_border_style
-from pystslides.config import BorderStyle, PresentationConfig, TextAlign
-from pystslides.numbering import SectionEntry, SectionTracker
+from stnotes.components.base import BaseComponent, resolve_border_style
+from stnotes.config import BorderStyle, PresentationConfig, TextAlign
+from stnotes.numbering import SectionEntry, SectionTracker
 
 
 CalloutVariant = Literal["info", "success", "warning", "danger", "neutral"]
@@ -56,8 +56,8 @@ class TypographyRenderer(BaseComponent):
         color = accent_color or self._next_accent_color()
         icon_svg = _build_asterisk_svg(color)
         markup = (
-            f'<div class="pyst-kicker">'
-            f'<span class="pyst-kicker-icon">{icon_svg}</span>'
+            f'<div class="stnotes-kicker">'
+            f'<span class="stnotes-kicker-icon">{icon_svg}</span>'
             f"<span>{html.escape(label)}</span>"
             f"</div>"
         )
@@ -71,12 +71,12 @@ class TypographyRenderer(BaseComponent):
     ) -> None:
         """Renderiza uma linha divisória horizontal estilizada."""
         if color is None and thickness is None:
-            markup = '<hr class="pyst-divider">'
+            markup = '<hr class="stnotes-divider">'
         else:
             final_color = color or self.theme.divider_color
             final_thickness = thickness or self.theme.divider_thickness
             markup = (
-                f'<hr class="pyst-divider" '
+                f'<hr class="stnotes-divider" '
                 f'style="border-top: {final_thickness} solid {final_color};">'
             )
         self._st.markdown(markup, unsafe_allow_html=True)
@@ -113,17 +113,17 @@ class TypographyRenderer(BaseComponent):
 
         parts: list[str] = []
         if title:
-            parts.append(f'<h1 class="pyst-cover-title">{html.escape(title)}</h1>')
+            parts.append(f'<h1 class="stnotes-cover-title">{html.escape(title)}</h1>')
         if subtitle:
-            parts.append(f'<div class="pyst-cover-subtitle">{html.escape(subtitle)}</div>')
+            parts.append(f'<div class="stnotes-cover-subtitle">{html.escape(subtitle)}</div>')
 
         meta_items = [html.escape(item) for item in (author, date) if item]
         if meta_items:
-            parts.append(f'<div class="pyst-cover-meta">{" • ".join(meta_items)}</div>')
+            parts.append(f'<div class="stnotes-cover-meta">{" • ".join(meta_items)}</div>')
 
         if parts:
             self._st.markdown(
-                f'<div class="pyst-cover">{"".join(parts)}</div>',
+                f'<div class="stnotes-cover">{"".join(parts)}</div>',
                 unsafe_allow_html=True,
             )
 
@@ -155,7 +155,7 @@ class TypographyRenderer(BaseComponent):
         if self.theme.topic_dividers:
             self.divider()
         self._st.markdown(
-            f'<h1 class="pyst-topic-title">{html.escape(entry.formatted_title)}</h1>',
+            f'<h1 class="stnotes-topic-title">{html.escape(entry.formatted_title)}</h1>',
             unsafe_allow_html=True,
         )
         if self.theme.topic_dividers:
@@ -189,7 +189,7 @@ class TypographyRenderer(BaseComponent):
         self._st.markdown(f'<div id="{entry.anchor}"></div>', unsafe_allow_html=True)
         tag_level = min(max(level, 2), 6)
         self._st.markdown(
-            f'<h{tag_level} class="pyst-subtopic-title pyst-subtopic-level-{tag_level}">'
+            f'<h{tag_level} class="stnotes-subtopic-title stnotes-subtopic-level-{tag_level}">'
             f"{html.escape(entry.formatted_title)}</h{tag_level}>",
             unsafe_allow_html=True,
         )
@@ -213,7 +213,7 @@ class TypographyRenderer(BaseComponent):
 
         style_attr = f' style="{" ".join(inline_styles)}"' if inline_styles else ""
         self._st.markdown(
-            f'<p class="pyst-paragraph"{style_attr}>{content}</p>',
+            f'<p class="stnotes-paragraph"{style_attr}>{content}</p>',
             unsafe_allow_html=True,
         )
 
@@ -238,20 +238,20 @@ class TypographyRenderer(BaseComponent):
                 marker_html = _build_asterisk_svg(color, size=14)
             elif marker == "dot":
                 marker_html = (
-                    f'<span class="pyst-bullet-dot" style="background-color: {color};"></span>'
+                    f'<span class="stnotes-bullet-dot" style="background-color: {color};"></span>'
                 )
             else:
                 marker_html = (
-                    f'<span class="pyst-bullet-dash" style="background-color: {color};"></span>'
+                    f'<span class="stnotes-bullet-dash" style="background-color: {color};"></span>'
                 )
             content = html.escape(item) if escape_html else item
             rows.append(
-                f'<li class="pyst-bullet-item">'
-                f'<span class="pyst-bullet-marker" aria-hidden="true">{marker_html}</span>'
+                f'<li class="stnotes-bullet-item">'
+                f'<span class="stnotes-bullet-marker" aria-hidden="true">{marker_html}</span>'
                 f'<span>{content}</span></li>'
             )
         self._st.markdown(
-            f'<ul class="pyst-bullets"{list_style}>{"".join(rows)}</ul>',
+            f'<ul class="stnotes-bullets"{list_style}>{"".join(rows)}</ul>',
             unsafe_allow_html=True,
         )
 
@@ -269,11 +269,11 @@ class TypographyRenderer(BaseComponent):
         icon_svg = _build_asterisk_svg(accent_color, size=15)
         body_text = html.escape(message) if escape_html else message
         resolved_border = resolve_border_style(border, theme=self.theme)
-        border_cls = f" pyst-border-{resolved_border}" if border is not None else ""
+        border_cls = f" stnotes-border-{resolved_border}" if border is not None else ""
         if self.theme.callout_minimal:
             header_html = (
-                f'<div class="pyst-callout-header">'
-                f'<span class="pyst-callout-icon">{icon_svg}</span>'
+                f'<div class="stnotes-callout-header">'
+                f'<span class="stnotes-callout-icon">{icon_svg}</span>'
                 f"<span>{html.escape(title)}</span></div>"
                 if title
                 else ""
@@ -283,15 +283,15 @@ class TypographyRenderer(BaseComponent):
                 if title
                 else (
                     f'<div style="display:flex;align-items:flex-start;gap:10px;">'
-                    f'<span class="pyst-callout-icon" style="margin-top:4px;">{icon_svg}</span>'
+                    f'<span class="stnotes-callout-icon" style="margin-top:4px;">{icon_svg}</span>'
                     f"<span>{body_text}</span></div>"
                 )
             )
-            markup = f'<div class="pyst-callout{border_cls}">{header_html}{body_html}</div>'
+            markup = f'<div class="stnotes-callout{border_cls}">{header_html}{body_html}</div>'
         else:
             title_html = (
-                f'<div class="pyst-callout-header" style="color: {text_color};">'
-                f'<span class="pyst-callout-icon">{icon_svg}</span>'
+                f'<div class="stnotes-callout-header" style="color: {text_color};">'
+                f'<span class="stnotes-callout-icon">{icon_svg}</span>'
                 f"<span>{html.escape(title)}</span></div>"
                 if title
                 else ""
@@ -307,7 +307,7 @@ class TypographyRenderer(BaseComponent):
             else:
                 inline_border = f"border: none; border-left: 4px solid {accent_color};"
             markup = (
-                f'<div class="pyst-callout" '
+                f'<div class="stnotes-callout" '
                 f'style="background-color: {bg_color}; color: {text_color}; '
                 f"{inline_border} "
                 f'border-radius: 0 {radius} {radius} 0;">'
@@ -340,9 +340,9 @@ class TypographyRenderer(BaseComponent):
             and hasattr(self._st.sidebar, "button")
             and hasattr(self._st, "session_state")
         ):
-            active_slide = int(self._st.session_state.get("pyst_slide_index", 0))
+            active_slide = int(self._st.session_state.get("stnotes_slide_index", 0))
             self._st.sidebar.markdown(
-                f'<span class="pyst-toc-nav-marker" aria-hidden="true"></span>### {heading}',
+                f'<span class="stnotes-toc-nav-marker" aria-hidden="true"></span>### {heading}',
                 unsafe_allow_html=True,
             )
             for idx, entry in enumerate(entries):
@@ -353,10 +353,10 @@ class TypographyRenderer(BaseComponent):
                 label = f"{prefix}{'• ' if is_current else ''}{entry.formatted_title}"
                 if self._st.sidebar.button(
                     label,
-                    key=f"pyst_toc_btn_{idx}_{entry.anchor}",
+                    key=f"stnotes_toc_btn_{idx}_{entry.anchor}",
                     use_container_width=True,
                 ):
-                    self._st.session_state["pyst_slide_index"] = entry.slide_index
+                    self._st.session_state["stnotes_slide_index"] = entry.slide_index
                     if hasattr(self._st, "rerun"):
                         self._st.rerun()
             return toc_markdown

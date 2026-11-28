@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <style>
+    .flow { stroke-dasharray: 6 6; animation: ragFlow 1.6s linear infinite; }
+    .spark { animation: sparkPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .chunk { animation: chunkGlow 2.4s ease-in-out infinite; }
+    .c1 { animation-delay: 0s; }
+    .c2 { animation-delay: 0.35s; }
+    .c3 { animation-delay: 0.7s; }
+    .cite { animation: citePulse 2.4s ease-in-out infinite; }
+    @keyframes ragFlow {
+      to { stroke-dashoffset: -24; }
+    }
+    @keyframes sparkPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @keyframes chunkGlow {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes citePulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- Conexões: Query + Base Vetorial -> Hub IA -> Resposta -->
+  <path class="flow" d="M164 116 H184 Q194 116 194 126 V170 Q194 180 204 180 H212" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <path class="flow" d="M164 244 H184 Q194 244 194 234 V190 Q194 180 204 180 H212" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <line class="flow" x1="276" y1="180" x2="316" y2="180" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Card superior esquerdo: Query -->
+  <rect x="46" y="76" width="118" height="80" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <circle cx="76" cy="113" r="11" stroke="#3f7bde" stroke-width="3"/>
+  <line x1="84" y1="121" x2="92" y2="129" stroke="#3f7bde" stroke-width="3" stroke-linecap="round"/>
+  <rect x="102" y="104" width="44" height="8" rx="4" fill="#000000"/>
+  <rect x="102" y="120" width="32" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Card inferior esquerdo: Chunks / Vetores -->
+  <rect x="46" y="204" width="118" height="80" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect class="chunk c1" x="64" y="224" width="82" height="8" rx="4" fill="#3f7bde"/>
+  <rect class="chunk c2" x="64" y="240" width="66" height="8" rx="4" fill="#579568"/>
+  <rect class="chunk c3" x="64" y="256" width="74" height="8" rx="4" fill="#e19b4d"/>
+
+  <!-- Hub central de geração IA -->
+  <circle cx="244" cy="180" r="32" fill="#8461f0" stroke="#000000" stroke-width="2"/>
+  <path class="spark" d="M244 162 Q244 180 262 180 Q244 180 244 198 Q244 180 226 180 Q244 180 244 162 Z" fill="#ffffff"/>
+
+  <!-- Card direito: Resposta fundamentada -->
+  <rect x="316" y="114" width="118" height="132" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <circle cx="340" cy="140" r="10" fill="#579568"/>
+  <path d="M335 140 L339 144 L346 136" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="358" y="136" width="56" height="8" rx="4" fill="#000000"/>
+  <rect x="332" y="166" width="84" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="332" y="182" width="72" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="332" y="198" width="60" height="8" rx="4" fill="#e5e7eb"/>
+  <rect class="cite" x="332" y="218" width="48" height="10" rx="5" fill="#e19b4d"/>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <!-- Conexões entre workspace e canais monitorados -->
+  <path d="M210 180 H242 Q250 180 250 172 V96 Q250 88 258 88 H286" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="210" y1="180" x2="286" y2="180" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M210 180 H242 Q250 180 250 188 V264 Q250 272 258 272 H286" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="250" cy="180" r="5" fill="#3f7bde"/>
+
+  <!-- Laptop frontal minimalista -->
+  <rect x="58" y="114" width="152" height="106" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <circle cx="134" cy="126" r="3" fill="#e5e7eb"/>
+  <rect x="76" y="138" width="64" height="10" rx="5" fill="#3f7bde"/>
+  <rect x="76" y="158" width="116" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="76" y="174" width="92" height="8" rx="4" fill="#e5e7eb"/>
+  <circle cx="82" cy="198" r="5.5" fill="#579568"/>
+  <rect x="96" y="194" width="48" height="8" rx="4" fill="#579568"/>
+  <path d="M44 228 H224 L214 244 Q212 248 206 248 H62 Q56 248 54 244 Z" fill="#3f7bde" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="116" y="236" width="36" height="4" rx="2" fill="#ffffff"/>
+
+  <!-- Canal 1: Mensagens / Chat -->
+  <rect x="286" y="56" width="150" height="64" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="302" y="72" width="32" height="32" rx="8" fill="#8461f0"/>
+  <path d="M311 85 H325 M311 92 H320" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="346" y="77" width="70" height="8" rx="4" fill="#000000"/>
+  <rect x="346" y="93" width="48" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Canal 2: E-mail -->
+  <rect x="286" y="148" width="150" height="64" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="302" y="166" width="36" height="28" rx="5" fill="#3f7bde"/>
+  <path d="M304 168 L320 181 L336 168" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="350" y="169" width="66" height="8" rx="4" fill="#000000"/>
+  <rect x="350" y="185" width="42" height="8" rx="4" fill="#579568"/>
+
+  <!-- Canal 3: Credencial mascarada -->
+  <rect x="286" y="240" width="150" height="64" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="304" y="258" width="114" height="28" rx="14" fill="#e19b4d"/>
+  <circle cx="325" cy="272" r="3.5" fill="#ffffff"/>
+  <circle cx="343" cy="272" r="3.5" fill="#ffffff"/>
+  <circle cx="361" cy="272" r="3.5" fill="#ffffff"/>
+  <circle cx="379" cy="272" r="3.5" fill="#ffffff"/>
+  <circle cx="397" cy="272" r="3.5" fill="#ffffff"/>
+</svg>

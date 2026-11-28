@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 from typing import Iterable, Literal, Sequence
 
-from pystslides.exceptions import AssetNotFoundError
+from stnotes.exceptions import AssetNotFoundError
 
 
 AssetKind = Literal["all", "png", "svg", "svg_static", "svg_animated"]
@@ -81,7 +81,7 @@ class AssetManager:
 
 
 def get_editorial_assets_dir() -> Path:
-    """Retorna o diretório empacotado com os assets editoriais padrão do PyStSlides."""
+    """Retorna o diretório empacotado com os assets editoriais padrão do StNotes."""
     return Path(__file__).resolve().parent / "editorial_assets"
 
 
@@ -147,8 +147,8 @@ def export_editorial_assets(
 def cli_export_assets(argv: Sequence[str] | None = None) -> int:
     """CLI para exportar rapidamente os assets editoriais para uma pasta local."""
     parser = argparse.ArgumentParser(
-        prog="pystslides-assets",
-        description="Copia o pacote de ilustrações editoriais do PyStSlides para uma pasta.",
+        prog="stnotes-assets",
+        description="Copia o pacote de ilustrações editoriais do StNotes para uma pasta.",
     )
     parser.add_argument(
         "destination",

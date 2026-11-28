@@ -11,7 +11,7 @@
     </g>
     <text x="24" y="12.5" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="14" font-weight="400" fill="#52525b">Arquitetura do Pacote</text>
   </g>
-  <text x="56" y="84" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="400" fill="#000000" letter-spacing="-0.9">Arquitetura Orientada a Objetos — PyStSlides</text>
+  <text x="56" y="84" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="30" font-weight="400" fill="#000000" letter-spacing="-0.9">Arquitetura Orientada a Objetos — StNotes</text>
 
   <!-- Fachada Presentation -->
   <rect x="330" y="108" width="540" height="86" rx="12" fill="#ffffff" stroke="#000000" stroke-width="1.8"/>
@@ -72,7 +72,7 @@
 
   <rect x="341" y="404" width="242" height="84" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
   <text x="361" y="438" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#000000">AssetManager</text>
-  <text x="361" y="464" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#52525b">Resolução e 30 assets editoriais</text>
+  <text x="361" y="464" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="13" fill="#52525b">Resolução e 61 assets editoriais</text>
 
   <rect x="617" y="404" width="242" height="84" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
   <text x="637" y="438" font-family="'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif" font-size="16" font-weight="500" fill="#000000">StyleInjector</text>

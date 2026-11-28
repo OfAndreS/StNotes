@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from pystslides.config import BorderStyle, PresentationTheme
+from stnotes.config import BorderStyle, PresentationTheme
 
 
 class StyleInjector:
@@ -29,9 +29,9 @@ class StyleInjector:
         return "none", "0"
 
     def _table_border_override_css(self, style: BorderStyle) -> str:
-        """Gera regras de sobrescrita de borda para `.pyst-table.pyst-border-<style>`."""
+        """Gera regras de sobrescrita de borda para `.stnotes-table.stnotes-border-<style>`."""
         t = self._theme
-        cls = f".pyst-border-{style}"
+        cls = f".stnotes-border-{style}"
         border_val, radius_val = self._border_tokens(style)
         if t.table_rounded:
             if style == "black":
@@ -41,64 +41,64 @@ class StyleInjector:
             else:
                 th_bottom = f"1px solid {t.table_border_color}"
             return f"""
-.stMarkdown table.pyst-table{cls},
-table.pyst-table{cls} {{
+.stMarkdown table.stnotes-table{cls},
+table.stnotes-table{cls} {{
     border: {border_val} !important;
     border-radius: {radius_val} !important;
 }}
 
-.stMarkdown table.pyst-table{cls} th,
-table.pyst-table{cls} th {{
+.stMarkdown table.stnotes-table{cls} th,
+table.stnotes-table{cls} th {{
     border-bottom: {th_bottom} !important;
 }}"""
         if style == "black":
             return f"""
-.stMarkdown table.pyst-table{cls},
-table.pyst-table{cls} {{
+.stMarkdown table.stnotes-table{cls},
+table.stnotes-table{cls} {{
     border: none !important;
 }}
 
-.stMarkdown table.pyst-table{cls} th,
-table.pyst-table{cls} th {{
+.stMarkdown table.stnotes-table{cls} th,
+table.stnotes-table{cls} th {{
     border-top: 1.5px solid {t.table_rule_color} !important;
     border-bottom: 1.5px solid {t.table_rule_color} !important;
 }}
 
-.stMarkdown table.pyst-table{cls} tr:last-child td,
-table.pyst-table{cls} tr:last-child td {{
+.stMarkdown table.stnotes-table{cls} tr:last-child td,
+table.stnotes-table{cls} tr:last-child td {{
     border-bottom: 1.5px solid {t.table_rule_color} !important;
 }}"""
         if style == "grey":
             return f"""
-.stMarkdown table.pyst-table{cls},
-table.pyst-table{cls} {{
+.stMarkdown table.stnotes-table{cls},
+table.stnotes-table{cls} {{
     border: {border_val} !important;
 }}
 
-.stMarkdown table.pyst-table{cls} th,
-table.pyst-table{cls} th {{
+.stMarkdown table.stnotes-table{cls} th,
+table.stnotes-table{cls} th {{
     border-top: 1px solid {t.grey_border_color} !important;
     border-bottom: 1px solid {t.grey_border_color} !important;
 }}
 
-.stMarkdown table.pyst-table{cls} tr:last-child td,
-table.pyst-table{cls} tr:last-child td {{
+.stMarkdown table.stnotes-table{cls} tr:last-child td,
+table.stnotes-table{cls} tr:last-child td {{
     border-bottom: 1px solid {t.grey_border_color} !important;
 }}"""
         return f"""
-.stMarkdown table.pyst-table{cls},
-table.pyst-table{cls} {{
+.stMarkdown table.stnotes-table{cls},
+table.stnotes-table{cls} {{
     border: none !important;
 }}
 
-.stMarkdown table.pyst-table{cls} th,
-table.pyst-table{cls} th {{
+.stMarkdown table.stnotes-table{cls} th,
+table.stnotes-table{cls} th {{
     border-top: none !important;
     border-bottom: 1px solid {t.table_border_color} !important;
 }}
 
-.stMarkdown table.pyst-table{cls} tr:last-child td,
-table.pyst-table{cls} tr:last-child td {{
+.stMarkdown table.stnotes-table{cls} tr:last-child td,
+table.stnotes-table{cls} tr:last-child td {{
     border-bottom: none !important;
 }}"""
 
@@ -135,8 +135,8 @@ footer {
         )
         table_css = (
             f"""
-.stMarkdown table.pyst-table,
-table.pyst-table {{
+.stMarkdown table.stnotes-table,
+table.stnotes-table {{
     width: 100% !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
@@ -152,14 +152,14 @@ table.pyst-table {{
     overflow: hidden;
 }}
 
-.stMarkdown table.pyst-table tr,
-table.pyst-table tr {{
+.stMarkdown table.stnotes-table tr,
+table.stnotes-table tr {{
     border: none !important;
     background-color: transparent !important;
 }}
 
-.stMarkdown table.pyst-table th,
-table.pyst-table th {{
+.stMarkdown table.stnotes-table th,
+table.stnotes-table th {{
     background-color: {t.table_header_bg} !important;
     color: {t.table_header_color} !important;
     padding: 15px 16px !important;
@@ -169,18 +169,18 @@ table.pyst-table th {{
     text-align: left !important;
 }}
 
-.stMarkdown table.pyst-table th:first-child,
-table.pyst-table th:first-child {{
+.stMarkdown table.stnotes-table th:first-child,
+table.stnotes-table th:first-child {{
     border-top-left-radius: 10px;
 }}
 
-.stMarkdown table.pyst-table th:last-child,
-table.pyst-table th:last-child {{
+.stMarkdown table.stnotes-table th:last-child,
+table.stnotes-table th:last-child {{
     border-top-right-radius: 10px;
 }}
 
-.stMarkdown table.pyst-table td,
-table.pyst-table td {{
+.stMarkdown table.stnotes-table td,
+table.stnotes-table td {{
     padding: 16px !important;
     border: none !important;
     border-bottom: 1px solid {t.table_border_color} !important;
@@ -188,29 +188,29 @@ table.pyst-table td {{
     vertical-align: middle !important;
 }}
 
-.stMarkdown table.pyst-table tr:last-child td,
-table.pyst-table tr:last-child td {{
+.stMarkdown table.stnotes-table tr:last-child td,
+table.stnotes-table tr:last-child td {{
     border-bottom: none !important;
 }}
 
-.stMarkdown table.pyst-table tr:last-child td:first-child,
-table.pyst-table tr:last-child td:first-child {{
+.stMarkdown table.stnotes-table tr:last-child td:first-child,
+table.stnotes-table tr:last-child td:first-child {{
     border-bottom-left-radius: 10px;
 }}
 
-.stMarkdown table.pyst-table tr:last-child td:last-child,
-table.pyst-table tr:last-child td:last-child {{
+.stMarkdown table.stnotes-table tr:last-child td:last-child,
+table.stnotes-table tr:last-child td:last-child {{
     border-bottom-right-radius: 10px;
 }}
 
-.stMarkdown table.pyst-table tr:hover td,
-table.pyst-table tr:hover td {{
+.stMarkdown table.stnotes-table tr:hover td,
+table.stnotes-table tr:hover td {{
     background-color: {t.table_hover_bg} !important;
 }}"""
             if t.table_rounded
             else f"""
-.stMarkdown table.pyst-table,
-table.pyst-table {{
+.stMarkdown table.stnotes-table,
+table.stnotes-table {{
     width: 100% !important;
     border-collapse: collapse !important;
     font-family: {font_stack} !important;
@@ -223,14 +223,14 @@ table.pyst-table {{
     margin: 0 0 24px 0 !important;
 }}
 
-.stMarkdown table.pyst-table tr,
-table.pyst-table tr {{
+.stMarkdown table.stnotes-table tr,
+table.stnotes-table tr {{
     border: none !important;
     background-color: transparent !important;
 }}
 
-.stMarkdown table.pyst-table th,
-table.pyst-table th {{
+.stMarkdown table.stnotes-table th,
+table.stnotes-table th {{
     background-color: {t.table_header_bg} !important;
     color: {t.table_header_color} !important;
     padding: 14px 16px !important;
@@ -241,8 +241,8 @@ table.pyst-table th {{
     text-align: left !important;
 }}
 
-.stMarkdown table.pyst-table td,
-table.pyst-table td {{
+.stMarkdown table.stnotes-table td,
+table.stnotes-table td {{
     padding: 16px !important;
     border: none !important;
     border-bottom: 1px solid {t.table_border_color} !important;
@@ -250,13 +250,13 @@ table.pyst-table td {{
     vertical-align: middle !important;
 }}
 
-.stMarkdown table.pyst-table tr:last-child td,
-table.pyst-table tr:last-child td {{
+.stMarkdown table.stnotes-table tr:last-child td,
+table.stnotes-table tr:last-child td {{
     border-bottom: {"none" if t.default_border == "none" else (f"1px solid {t.grey_border_color}" if t.default_border == "grey" else f"1.5px solid {t.table_rule_color}")} !important;
 }}
 
-.stMarkdown table.pyst-table tr:hover td,
-table.pyst-table tr:hover td {{
+.stMarkdown table.stnotes-table tr:hover td,
+table.stnotes-table tr:hover td {{
     background-color: {t.table_hover_bg} !important;
 }}"""
         )
@@ -305,7 +305,7 @@ html, body, [class*="st-"], h1, h2, h3, h4, p, li {{
     letter-spacing: {t.topic_letter_spacing} !important;
 }}
 
-.pyst-kicker {{
+.stnotes-kicker {{
     display: inline-flex;
     align-items: center;
     gap: 10px;
@@ -316,15 +316,15 @@ html, body, [class*="st-"], h1, h2, h3, h4, p, li {{
     margin-bottom: 1.75rem;
 }}
 
-.pyst-kicker-icon {{
+.stnotes-kicker-icon {{
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }}
 
-.stMarkdown hr.pyst-divider,
-hr.pyst-divider {{
+.stMarkdown hr.stnotes-divider,
+hr.stnotes-divider {{
     border: none !important;
     border-top: {t.divider_thickness} solid {t.divider_color} !important;
     height: 0 !important;
@@ -332,8 +332,8 @@ hr.pyst-divider {{
     margin: 1rem 0 !important;
 }}
 
-.stMarkdown p.pyst-paragraph,
-p.pyst-paragraph {{
+.stMarkdown p.stnotes-paragraph,
+p.stnotes-paragraph {{
     font-size: {t.paragraph_font_size} !important;
     font-weight: 400 !important;
     line-height: {t.paragraph_line_height} !important;
@@ -344,14 +344,14 @@ p.pyst-paragraph {{
     margin-bottom: 1.25rem !important;
 }}
 
-.pyst-cover {{
+.stnotes-cover {{
     text-align: left;
     padding: 2.5rem 0 1.5rem 0;
 }}
 
-.stMarkdown h1.pyst-cover-title,
-h1.pyst-cover-title,
-.pyst-cover-title {{
+.stMarkdown h1.stnotes-cover-title,
+h1.stnotes-cover-title,
+.stnotes-cover-title {{
     font-size: {t.cover_title_font_size} !important;
     font-weight: {t.cover_title_font_weight} !important;
     line-height: {t.cover_title_line_height} !important;
@@ -362,12 +362,12 @@ h1.pyst-cover-title,
     word-break: normal !important;
 }}
 
-[data-testid="stHorizontalBlock"] .stMarkdown h1.pyst-cover-title,
-[data-testid="stHorizontalBlock"] h1.pyst-cover-title {{
+[data-testid="stHorizontalBlock"] .stMarkdown h1.stnotes-cover-title,
+[data-testid="stHorizontalBlock"] h1.stnotes-cover-title {{
     font-size: clamp(44px, 4.3vw, 64px) !important;
 }}
 
-.pyst-cover-subtitle {{
+.stnotes-cover-subtitle {{
     font-size: {t.cover_subtitle_font_size};
     font-weight: 400;
     line-height: 1.45;
@@ -376,15 +376,15 @@ h1.pyst-cover-title,
     margin-bottom: 1rem;
 }}
 
-.pyst-cover-meta {{
+.stnotes-cover-meta {{
     font-size: {t.cover_meta_font_size};
     font-weight: 400;
     color: {t.muted_text_color};
     margin-top: 1.5rem;
 }}
 
-.stMarkdown h1.pyst-topic-title,
-h1.pyst-topic-title {{
+.stMarkdown h1.stnotes-topic-title,
+h1.stnotes-topic-title {{
     font-size: {t.topic_font_size} !important;
     font-weight: {t.topic_font_weight} !important;
     line-height: {t.topic_line_height} !important;
@@ -395,8 +395,8 @@ h1.pyst-topic-title {{
     padding: 0 !important;
 }}
 
-.stMarkdown .pyst-subtopic-title,
-.pyst-subtopic-title {{
+.stMarkdown .stnotes-subtopic-title,
+.stnotes-subtopic-title {{
     font-size: {t.subtopic_font_size} !important;
     font-weight: {t.subtopic_font_weight} !important;
     line-height: 1.15 !important;
@@ -407,22 +407,22 @@ h1.pyst-topic-title {{
     padding: 0 !important;
 }}
 
-.stMarkdown .pyst-subtopic-level-3,
-.pyst-subtopic-level-3 {{
+.stMarkdown .stnotes-subtopic-level-3,
+.stnotes-subtopic-level-3 {{
     font-size: 28px !important;
 }}
 
-.stMarkdown .pyst-subtopic-level-4,
-.pyst-subtopic-level-4,
-.stMarkdown .pyst-subtopic-level-5,
-.pyst-subtopic-level-5,
-.stMarkdown .pyst-subtopic-level-6,
-.pyst-subtopic-level-6 {{
+.stMarkdown .stnotes-subtopic-level-4,
+.stnotes-subtopic-level-4,
+.stMarkdown .stnotes-subtopic-level-5,
+.stnotes-subtopic-level-5,
+.stMarkdown .stnotes-subtopic-level-6,
+.stnotes-subtopic-level-6 {{
     font-size: 24px !important;
 }}
 
-.stMarkdown .pyst-card,
-.pyst-card {{
+.stMarkdown .stnotes-card,
+.stnotes-card {{
     font-size: {card_font_size} !important;
     line-height: 1.85 !important;
     letter-spacing: {t.paragraph_letter_spacing} !important;
@@ -435,20 +435,20 @@ h1.pyst-topic-title {{
     margin-bottom: 22px;
 }}
 
-.stMarkdown .pyst-card.pyst-border-black,
-.pyst-card.pyst-border-black {{
+.stMarkdown .stnotes-card.stnotes-border-black,
+.stnotes-card.stnotes-border-black {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-.stMarkdown .pyst-card.pyst-border-grey,
-.pyst-card.pyst-border-grey {{
+.stMarkdown .stnotes-card.stnotes-border-grey,
+.stnotes-card.stnotes-border-grey {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-.stMarkdown .pyst-card.pyst-border-none,
-.pyst-card.pyst-border-none {{
+.stMarkdown .stnotes-card.stnotes-border-none,
+.stnotes-card.stnotes-border-none {{
     border: none !important;
 }}
 
@@ -466,20 +466,20 @@ h1.pyst-topic-title {{
     border-radius: 0 !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-code-marker.pyst-border-black) [data-testid="stCode"],
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-code-marker.pyst-border-black) .stCode {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-code-marker.stnotes-border-black) [data-testid="stCode"],
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-code-marker.stnotes-border-black) .stCode {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-code-marker.pyst-border-grey) [data-testid="stCode"],
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-code-marker.pyst-border-grey) .stCode {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-code-marker.stnotes-border-grey) [data-testid="stCode"],
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-code-marker.stnotes-border-grey) .stCode {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-code-marker.pyst-border-none) [data-testid="stCode"],
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-code-marker.pyst-border-none) .stCode {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-code-marker.stnotes-border-none) [data-testid="stCode"],
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-code-marker.stnotes-border-none) .stCode {{
     border: none !important;
     border-radius: 0.5rem !important;
 }}
@@ -492,7 +492,7 @@ h1.pyst-topic-title {{
     line-height: {t.code_line_height} !important;
 }}
 
-.pyst-callout {{
+.stnotes-callout {{
     padding: 20px 24px;
     border-radius: {default_radius_val};
     border: {default_border_val};
@@ -506,21 +506,21 @@ h1.pyst-topic-title {{
     max-width: {t.paragraph_max_width};
 }}
 
-.pyst-callout.pyst-border-black {{
+.stnotes-callout.stnotes-border-black {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-.pyst-callout.pyst-border-grey {{
+.stnotes-callout.stnotes-border-grey {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-.pyst-callout.pyst-border-none {{
+.stnotes-callout.stnotes-border-none {{
     border: none !important;
 }}
 
-.pyst-callout-header {{
+.stnotes-callout-header {{
     display: flex;
     align-items: center;
     gap: 9px;
@@ -531,14 +531,14 @@ h1.pyst-topic-title {{
     margin-bottom: 8px;
 }}
 
-.pyst-callout-icon {{
+.stnotes-callout-icon {{
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
 }}
 
-.pyst-mark {{
+.stnotes-mark {{
     display: inline;
     padding: 2px 8px;
     border-radius: 6px;
@@ -547,7 +547,7 @@ h1.pyst-topic-title {{
     -webkit-box-decoration-break: clone;
 }}
 
-.pyst-mark-badge {{
+.stnotes-mark-badge {{
     font-size: 0.56em;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -558,7 +558,7 @@ h1.pyst-topic-title {{
     white-space: nowrap;
 }}
 
-.pyst-nav-indicator {{
+.stnotes-nav-indicator {{
     text-align: center;
     font-size: 14px;
     color: {t.muted_text_color};
@@ -566,42 +566,42 @@ h1.pyst-topic-title {{
 }}
 {table_css}
 {table_border_overrides}
-.pyst-table td .pyst-mark {{
+.stnotes-table td .stnotes-mark {{
     font-size: 0.88em;
     padding: 1px 6px;
     line-height: 1.75;
     white-space: nowrap;
 }}
 
-.pyst-reveal-marker,
-.pyst-quiz-marker,
-.pyst-stepper-marker,
-.pyst-compare-marker,
-.pyst-checklist-marker,
-.pyst-code-marker,
-.pyst-container-marker {{
+.stnotes-reveal-marker,
+.stnotes-quiz-marker,
+.stnotes-stepper-marker,
+.stnotes-compare-marker,
+.stnotes-checklist-marker,
+.stnotes-code-marker,
+.stnotes-container-marker {{
     display: none;
 }}
 
-[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] :is(.pyst-code-marker, .pyst-container-marker)),
-[data-testid="stElementContainer"]:has(> .stMarkdown :is(.pyst-code-marker, .pyst-container-marker)) {{
+[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker)),
+[data-testid="stElementContainer"]:has(> .stMarkdown :is(.stnotes-code-marker, .stnotes-container-marker)) {{
     display: none !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-container-marker.pyst-border-black),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .pyst-container-marker.pyst-border-black) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-black),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-black) {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-container-marker.pyst-border-grey),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .pyst-container-marker.pyst-border-grey) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-grey),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-grey) {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker)),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker)) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) {{
     background-color: {t.card_background} !important;
     border: {default_border_val} !important;
     border-radius: {default_radius_val} !important;
@@ -609,25 +609,25 @@ h1.pyst-topic-title {{
     margin: 20px 0 24px 0 !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker).pyst-border-black),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker).pyst-border-black) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-black),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-black) {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker).pyst-border-grey),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker).pyst-border-grey) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-grey),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-grey) {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker).pyst-border-none),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker).pyst-border-none) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-none),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-none) {{
     border: none !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker)) [data-testid="stButton"] button,
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker)) [data-testid="stButton"] button {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) [data-testid="stButton"] button,
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) [data-testid="stButton"] button {{
     background-color: #ffffff !important;
     color: #000000 !important;
     border: 1.5px solid #000000 !important;
@@ -640,22 +640,22 @@ h1.pyst-topic-title {{
     transition: background-color 0.15s ease, color 0.15s ease !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker)) [data-testid="stButton"] button:hover,
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.pyst-stepper-marker, .pyst-compare-marker)) [data-testid="stButton"] button[data-testid="stBaseButton-primary"],
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.pyst-reveal-marker, .pyst-quiz-marker, .pyst-stepper-marker, .pyst-compare-marker, .pyst-checklist-marker)) [data-testid="stButton"] button:hover {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) [data-testid="stButton"] button:hover,
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-stepper-marker, .stnotes-compare-marker)) [data-testid="stButton"] button[data-testid="stBaseButton-primary"],
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) [data-testid="stButton"] button:hover {{
     background-color: #000000 !important;
     color: #ffffff !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-quiz-marker) [data-testid="stRadio"] label p,
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-checklist-marker) [data-testid="stCheckbox"] label p {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-quiz-marker) [data-testid="stRadio"] label p,
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-checklist-marker) [data-testid="stCheckbox"] label p {{
     font-size: 18px !important;
     font-weight: 400 !important;
     line-height: 1.5 !important;
     color: {t.text_color} !important;
 }}
 
-.pyst-quiz-feedback {{
+.stnotes-quiz-feedback {{
     border-left: 4px solid #579568;
     border-radius: 0 10px 10px 0;
     padding: 14px 18px;
@@ -664,7 +664,7 @@ h1.pyst-topic-title {{
     line-height: 1.5;
 }}
 
-.pyst-quiz-feedback-title {{
+.stnotes-quiz-feedback-title {{
     display: flex;
     align-items: center;
     gap: 8px;
@@ -672,13 +672,13 @@ h1.pyst-topic-title {{
     font-size: 15px;
 }}
 
-.pyst-quiz-explanation {{
+.stnotes-quiz-explanation {{
     margin-top: 6px;
     font-size: 16px;
     opacity: 0.92;
 }}
 
-.pyst-summary-score {{
+.stnotes-summary-score {{
     display: flex;
     justify-content: space-between;
     align-items: baseline;
@@ -687,12 +687,12 @@ h1.pyst-topic-title {{
     margin: 6px 0 10px 0;
 }}
 
-.pyst-summary-answered {{
+.stnotes-summary-answered {{
     font-size: 14px;
     color: {t.muted_text_color};
 }}
 
-.pyst-progress-track {{
+.stnotes-progress-track {{
     width: 100%;
     height: 8px;
     background-color: #e5e7eb;
@@ -701,20 +701,20 @@ h1.pyst-topic-title {{
     margin: 8px 0 14px 0;
 }}
 
-.pyst-progress-fill {{
+.stnotes-progress-fill {{
     height: 100%;
     border-radius: 999px;
     transition: width 0.25s ease;
 }}
 
-.pyst-summary-list {{
+.stnotes-summary-list {{
     display: flex;
     flex-direction: column;
     gap: 8px;
     margin-top: 6px;
 }}
 
-.pyst-summary-row {{
+.stnotes-summary-row {{
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -724,43 +724,43 @@ h1.pyst-topic-title {{
     font-size: 16px;
 }}
 
-.pyst-summary-row:last-child {{
+.stnotes-summary-row:last-child {{
     border-bottom: none;
 }}
 
-.pyst-summary-q {{
+.stnotes-summary-q {{
     display: inline-flex;
     align-items: center;
     gap: 8px;
     color: {t.text_color};
 }}
 
-.pyst-summary-badge {{
+.stnotes-summary-badge {{
     font-size: 13px;
     font-weight: 500;
     white-space: nowrap;
 }}
 
-.pyst-interactive-body {{
+.stnotes-interactive-body {{
     font-size: 19px;
     line-height: 1.55;
     color: {t.text_color};
     padding: 4px 0;
 }}
 
-.pyst-interactive-body p {{
+.stnotes-interactive-body p {{
     font-size: 19px !important;
     line-height: 1.55 !important;
     margin: 0 0 10px 0 !important;
 }}
 
-.pyst-checklist-footer {{
+.stnotes-checklist-footer {{
     margin-top: 10px;
     font-size: 15px;
     color: {t.muted_text_color};
 }}
 
-.pyst-reveal-header {{
+.stnotes-reveal-header {{
     display: flex;
     align-items: center;
     gap: 9px;
@@ -771,15 +771,15 @@ h1.pyst-topic-title {{
     margin-bottom: 10px;
 }}
 
-.pyst-reveal-kicker {{
+.stnotes-reveal-kicker {{
     font-size: 13px;
     font-weight: 400;
     color: {t.muted_text_color};
     margin-left: auto;
 }}
 
-.stMarkdown p.pyst-reveal-prompt,
-p.pyst-reveal-prompt {{
+.stMarkdown p.stnotes-reveal-prompt,
+p.stnotes-reveal-prompt {{
     font-size: 22px !important;
     font-weight: 400 !important;
     line-height: 1.48 !important;
@@ -789,7 +789,7 @@ p.pyst-reveal-prompt {{
     margin: 0 0 12px 0 !important;
 }}
 
-.pyst-reveal-answer {{
+.stnotes-reveal-answer {{
     font-size: 19px;
     font-weight: 400;
     line-height: 1.55;
@@ -802,18 +802,18 @@ p.pyst-reveal-prompt {{
     margin-top: 6px;
 }}
 
-.pyst-reveal-answer p {{
+.stnotes-reveal-answer p {{
     font-size: 19px !important;
     line-height: 1.55 !important;
     margin: 0 0 10px 0 !important;
 }}
 
-.pyst-reveal-answer p:last-child {{
+.stnotes-reveal-answer p:last-child {{
     margin-bottom: 0 !important;
 }}
 
-.stMarkdown ul.pyst-bullets,
-ul.pyst-bullets {{
+.stMarkdown ul.stnotes-bullets,
+ul.stnotes-bullets {{
     list-style: none !important;
     padding: 0 !important;
     margin: 0 0 1.4rem 0 !important;
@@ -824,18 +824,18 @@ ul.pyst-bullets {{
     color: {t.text_color} !important;
 }}
 
-.pyst-bullet-item {{
+.stnotes-bullet-item {{
     display: flex;
     align-items: flex-start;
     gap: 14px;
     margin-bottom: 0.75rem;
 }}
 
-.pyst-bullet-item:last-child {{
+.stnotes-bullet-item:last-child {{
     margin-bottom: 0;
 }}
 
-.pyst-bullet-marker {{
+.stnotes-bullet-marker {{
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -844,55 +844,55 @@ ul.pyst-bullets {{
     min-width: 16px;
 }}
 
-.pyst-bullet-dot {{
+.stnotes-bullet-dot {{
     width: 8px;
     height: 8px;
     border-radius: 999px;
     display: inline-block;
 }}
 
-.pyst-bullet-dash {{
+.stnotes-bullet-dash {{
     width: 14px;
     height: 2.5px;
     border-radius: 2px;
     display: inline-block;
 }}
 
-.pyst-metrics-grid {{
+.stnotes-metrics-grid {{
     display: grid;
     gap: 16px;
     margin: 16px 0 24px 0;
 }}
 
-.pyst-metric-card {{
+.stnotes-metric-card {{
     background-color: {t.card_background};
     border: {default_border_val};
     border-radius: {default_radius_val};
     padding: 18px 20px;
 }}
 
-.pyst-metric-card.pyst-border-black {{
+.stnotes-metric-card.stnotes-border-black {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-.pyst-metric-card.pyst-border-grey {{
+.stnotes-metric-card.stnotes-border-grey {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-.pyst-metric-card.pyst-border-none {{
+.stnotes-metric-card.stnotes-border-none {{
     border: none !important;
 }}
 
-.pyst-metric-accent {{
+.stnotes-metric-accent {{
     width: 28px;
     height: 3.5px;
     border-radius: 999px;
     margin-bottom: 12px;
 }}
 
-.pyst-metric-label {{
+.stnotes-metric-label {{
     font-size: 14px;
     font-weight: 500;
     color: {t.muted_text_color};
@@ -900,7 +900,7 @@ ul.pyst-bullets {{
     margin-bottom: 6px;
 }}
 
-.pyst-metric-value {{
+.stnotes-metric-value {{
     font-size: 36px;
     font-weight: 400;
     line-height: 1.1;
@@ -908,19 +908,19 @@ ul.pyst-bullets {{
     color: {t.text_color};
 }}
 
-.pyst-metric-note {{
+.stnotes-metric-note {{
     font-size: 14px;
     color: {t.muted_text_color};
     margin-top: 8px;
 }}
 
-.pyst-pagination-marker,
-.pyst-toc-nav-marker {{
+.stnotes-pagination-marker,
+.stnotes-toc-nav-marker {{
     display: none;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-pagination-marker) [data-testid="stButton"] button,
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .pyst-pagination-marker) [data-testid="stButton"] button {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-pagination-marker) [data-testid="stButton"] button,
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-pagination-marker) [data-testid="stButton"] button {{
     background-color: #ffffff !important;
     color: #000000 !important;
     border: 1.5px solid #000000 !important;
@@ -932,18 +932,18 @@ ul.pyst-bullets {{
     transition: background-color 0.15s ease, color 0.15s ease !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-pagination-marker) [data-testid="stButton"] button:hover:not(:disabled),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .pyst-pagination-marker) [data-testid="stButton"] button:hover:not(:disabled) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-pagination-marker) [data-testid="stButton"] button:hover:not(:disabled),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-pagination-marker) [data-testid="stButton"] button:hover:not(:disabled) {{
     background-color: #000000 !important;
     color: #ffffff !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .pyst-pagination-marker) [data-testid="stButton"] button:disabled {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-pagination-marker) [data-testid="stButton"] button:disabled {{
     border-color: #d4d4d8 !important;
     color: #a1a1aa !important;
 }}
 
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(.pyst-toc-nav-marker) [data-testid="stButton"] button {{
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(.stnotes-toc-nav-marker) [data-testid="stButton"] button {{
     background: transparent !important;
     border: none !important;
     color: {t.muted_text_color} !important;
@@ -955,7 +955,7 @@ ul.pyst-bullets {{
     min-height: 0 !important;
 }}
 
-[data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(.pyst-toc-nav-marker) [data-testid="stButton"] button:hover {{
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"]:has(.stnotes-toc-nav-marker) [data-testid="stButton"] button:hover {{
     color: {t.text_color} !important;
     background-color: #f4f4f5 !important;
 }}

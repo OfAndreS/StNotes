@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="1024" height="256" alt="PyStSlides" src="./assets/banner.svg" />
+  <img width="1024" height="256" alt="StNotes" src="./assets/banner.svg" />
 </div>
 
 <br>
@@ -7,18 +7,18 @@
 -----
 
 <div align="center">
-  <strong>Tutorial passo a passo para criar apresentações editoriais e técnicas em Python com o PyStSlides.</strong>
+  <strong>Tutorial passo a passo para criar apresentações editoriais e técnicas em Python com o StNotes.</strong>
 </div>
 
 <br>
 
 <p align="center">
   <a href="#primeiros-passos">Primeiros Passos</a> •
-  <a href="#layout-editorial-e-paginacao">Layout Editorial</a> •
+  <a href="#layout-editorial-e-paginação">Layout Editorial</a> •
   <a href="#componentes-visuais">Componentes</a> •
   <a href="#componentes-interativos">Interatividade</a> •
-  <a href="#modularizacao-e-assets">Modularização</a> •
-  <a href="#personalizacao-de-tema">Tema</a> •
+  <a href="#modularização-e-assets">Modularização</a> •
+  <a href="#personalização-de-tema">Tema</a> •
   <a href="./ASSETS.md">Catálogo de Assets</a> •
   <a href="./README.md">README</a>
 </p>
@@ -29,7 +29,7 @@
 
 |**Sobre este Tutorial**|
 |-|
-|Este guia acompanha a criação de uma apresentação completa do zero usando o **PyStSlides** — desde a instalação e o primeiro slide até composições em duas colunas com ilustrações, modo paginado, destaques em texto/tabelas, modularização com `SlideSection` e personalização de `PresentationTheme`.|
+|Este guia acompanha a criação de uma apresentação completa do zero usando o **StNotes** — desde a instalação e o primeiro slide até composições em duas colunas com ilustrações, modo paginado, destaques em texto/tabelas, modularização com `SlideSection` e personalização de `PresentationTheme`.|
 
 <br>
 
@@ -50,14 +50,14 @@
 ```bash
 pip install -e .
 # ou diretamente do GitHub:
-# pip install git+https://github.com/OfAndreS/PyStSlides.git
+# pip install git+https://github.com/OfAndreS/StNotes.git
 ```
 
 2 ) **Organize uma pasta de projeto e baixe os assets editoriais do pacote:**
 
 ```bash
 mkdir -p MinhaApresentacao && cd MinhaApresentacao
-pystslides-assets ./assets
+stnotes-assets ./assets
 ```
 
 Estrutura gerada:
@@ -67,7 +67,7 @@ MinhaApresentacao/
 ├── assets/
 │   ├── discovery_cover.png
 │   ├── coverage_laptop.png
-│   └── ... (49 ilustrações PNG, SVG estáticos e SVG animados — veja ./ASSETS.md)
+│   └── ... (61 ilustrações PNG, SVG estáticos e SVG animados — veja ./ASSETS.md)
 └── app.py
 ```
 
@@ -75,7 +75,7 @@ MinhaApresentacao/
 
 ```python
 from pathlib import Path
-from pystslides import Presentation
+from stnotes import Presentation
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 
@@ -96,7 +96,7 @@ with Presentation(
 
     deck.topic("Visão Geral", kicker="Contexto")
     deck.paragraph(
-        "O PyStSlides centraliza tipografia, espaçamento, assets e componentes "
+        "O StNotes centraliza tipografia, espaçamento, assets e componentes "
         "para você escrever apresentações legíveis diretamente em Python."
     )
 ```
@@ -108,7 +108,7 @@ streamlit run app.py
 ```
 
 <div align="center">
-  <img width="880" alt="Resultado do primeiro exemplo no PyStSlides" src="./assets/tutorial/step_01_primeira_apresentacao.png" />
+  <img width="880" alt="Resultado do primeiro exemplo no StNotes" src="./assets/tutorial/step_01_primeira_apresentacao.png" />
 </div>
 
 </details>
@@ -271,7 +271,7 @@ deck.output_box(f"**Resultado:** `{protegido}`", as_markdown=True)
 4 ) **Texto destacado e tabelas estilizadas (`highlighted_text` e `styled_table`):**
 
 ```python
-from pystslides import HighlightLevel, HighlightSpan
+from stnotes import HighlightLevel, HighlightSpan
 
 texto = "Contato: ana@empresa.com — CPF 123.456.789-00"
 spans = [
@@ -385,7 +385,7 @@ deck.compare_toggle(
 ```
 
 <div align="center">
-  <img width="880" alt="Stepper interativo, quiz e placar no PyStSlides" src="./assets/tutorial/step_06_quiz_stepper.png" />
+  <img width="880" alt="Stepper interativo, quiz e placar no StNotes" src="./assets/tutorial/step_06_quiz_stepper.png" />
 </div>
 
 3 ) **Checklist interativa (`checklist`) e `reveal_card` com `callable`:**
@@ -414,7 +414,7 @@ deck.reveal_card(
 
 ```python
 import streamlit as st
-from pystslides import HighlightSpan, Presentation
+from stnotes import HighlightSpan, Presentation
 
 paginado = st.sidebar.toggle("Modo paginado", value=False)
 limiar = st.slider("Limiar mínimo para nível ALTO", 0.55, 0.98, 0.75, 0.05)
@@ -427,7 +427,7 @@ with Presentation(title="Demo Interativa", paginated=paginado, show_toc=True) as
 ```
 
 <div align="center">
-  <img width="880" alt="Comparador, checklist interativa e placar no PyStSlides" src="./assets/tutorial/step_06_compare_checklist.png" />
+  <img width="880" alt="Comparador, checklist interativa e placar no StNotes" src="./assets/tutorial/step_06_compare_checklist.png" />
 </div>
 
 </details>
@@ -462,7 +462,7 @@ MinhaApresentacao/
 2 ) **Encapsule cada tópico em `sections/deteccao_pii.py`:**
 
 ```python
-from pystslides import Presentation, SlideSection
+from stnotes import Presentation, SlideSection
 
 class PiiDetectionSection(SlideSection):
     title = "Detecção Visual em Textos e Tabelas"
@@ -508,7 +508,7 @@ Quando `assets_dir` é configurado em `Presentation`, você passa apenas o nome 
 Por padrão, o `PresentationTheme` utiliza **DM Sans**, fundo `#ffffff`, texto `#000000`, alinhamento à esquerda, títulos sem negrito (`400`) e limpeza da barra superior do Streamlit (`clean_chrome=True`). Você pode sobrescrever qualquer propriedade:
 
 ```python
-from pystslides import Presentation, PresentationTheme
+from stnotes import Presentation, PresentationTheme
 
 tema_customizado = PresentationTheme(
     font_family="Plus Jakarta Sans",

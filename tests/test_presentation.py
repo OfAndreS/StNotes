@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from pystslides import HighlightSpan, Presentation, PresentationTheme, SlideSection
+from stnotes import HighlightSpan, Presentation, PresentationTheme, SlideSection
 
 from tests.fakes import FakeStreamlit
 
@@ -98,7 +98,7 @@ class TestPresentationFacade(unittest.TestCase):
 
     def test_paginated_mode_renders_only_active_slide_and_keeps_full_toc(self) -> None:
         fake_st = FakeStreamlit()
-        fake_st.session_state["pyst_slide_index"] = 1
+        fake_st.session_state["stnotes_slide_index"] = 1
 
         with Presentation(
             title="Deck Paginado",
@@ -131,7 +131,7 @@ class TestPresentationFacade(unittest.TestCase):
             img_path = Path(tmp) / "capa.png"
             img_path.write_bytes(b"img")
             fake_st = FakeStreamlit()
-            fake_st.button_clicks.add("pyst_toc_btn_1_pyst-slide-extra")
+            fake_st.button_clicks.add("stnotes_toc_btn_1_stnotes-slide-extra")
 
             with Presentation(
                 title="Paginado TOC",
@@ -147,7 +147,7 @@ class TestPresentationFacade(unittest.TestCase):
                 deck.new_slide()
                 deck.subtopic("Slide Extra")
 
-            self.assertEqual(fake_st.session_state["pyst_slide_index"], 2)
+            self.assertEqual(fake_st.session_state["stnotes_slide_index"], 2)
             self.assertEqual(len(fake_st.calls_named("rerun")), 1)
             self.assertEqual(deck.sections[1].slide_index, 2)
 
@@ -209,8 +209,8 @@ class TestPresentationFacade(unittest.TestCase):
 
     def test_reveal_card_integration_and_paginated_mode(self) -> None:
         fake_st = FakeStreamlit()
-        fake_st.session_state["pyst_slide_index"] = 1
-        fake_st.session_state["pyst_reveal_card_slide_2"] = True
+        fake_st.session_state["stnotes_slide_index"] = 1
+        fake_st.session_state["stnotes_reveal_card_slide_2"] = True
 
         with Presentation(
             title="Interativo",
@@ -231,8 +231,8 @@ class TestPresentationFacade(unittest.TestCase):
 
     def test_interactive_suite_on_presentation_facade(self) -> None:
         fake_st = FakeStreamlit()
-        fake_st.session_state["pyst_quiz_q_fac_submitted"] = True
-        fake_st.session_state["pyst_quiz_q_fac_correct"] = True
+        fake_st.session_state["stnotes_quiz_q_fac_submitted"] = True
+        fake_st.session_state["stnotes_quiz_q_fac_correct"] = True
 
         with Presentation(title="Interativo Completo", auto_number=False, st_module=fake_st) as deck:
             res = deck.quiz("Pergunta?", ["A", "B"], answer_index=0, key="q_fac")
@@ -259,13 +259,13 @@ class TestPresentationFacade(unittest.TestCase):
             deck.reveal_card("Pergunta", "Resposta", border="none", key="b_rev")
 
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
-        self.assertTrue(any('class="pyst-callout pyst-border-grey"' in m for m in markdowns))
-        self.assertTrue(any("pyst-code-marker pyst-border-grey" in m for m in markdowns))
-        self.assertTrue(any('<table class="pyst-table pyst-border-none">' in m for m in markdowns))
-        self.assertTrue(any('class="pyst-card pyst-border-grey"' in m for m in markdowns))
-        self.assertTrue(any('class="pyst-metric-card pyst-border-none"' in m for m in markdowns))
-        self.assertTrue(any("pyst-container-marker pyst-border-grey" in m for m in markdowns))
-        self.assertTrue(any("pyst-reveal-marker pyst-border-none" in m for m in markdowns))
+        self.assertTrue(any('class="stnotes-callout stnotes-border-grey"' in m for m in markdowns))
+        self.assertTrue(any("stnotes-code-marker stnotes-border-grey" in m for m in markdowns))
+        self.assertTrue(any('<table class="stnotes-table stnotes-border-none">' in m for m in markdowns))
+        self.assertTrue(any('class="stnotes-card stnotes-border-grey"' in m for m in markdowns))
+        self.assertTrue(any('class="stnotes-metric-card stnotes-border-none"' in m for m in markdowns))
+        self.assertTrue(any("stnotes-container-marker stnotes-border-grey" in m for m in markdowns))
+        self.assertTrue(any("stnotes-reveal-marker stnotes-border-none" in m for m in markdowns))
 
     def test_native_light_theme_options_applied_when_enabled(self) -> None:
         class LightAwareFakeStreamlit(FakeStreamlit):

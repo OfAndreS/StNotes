@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <style>
+    .radar { animation: radarWave 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .flow { animation: flowInc 1.6s linear infinite; }
+    .bar { animation: triageScan 2.4s ease-in-out infinite; }
+    .b1 { animation-delay: 0s; }
+    .b2 { animation-delay: 0.3s; }
+    .b3 { animation-delay: 0.6s; }
+    .b4 { animation-delay: 0.9s; }
+    .ok { animation: okPulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes radarWave {
+      0% { transform: scale(0.85); opacity: 0.8; }
+      100% { transform: scale(1.22); opacity: 0.1; }
+    }
+    @keyframes flowInc {
+      to { stroke-dashoffset: -22; }
+    }
+    @keyframes triageScan {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+    @keyframes okPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- Conectores: Alerta -> Triagem -> Resolução -->
+  <line class="flow" x1="158" y1="180" x2="202" y2="180" stroke="#e19b4d" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <line class="flow" x1="298" y1="180" x2="350" y2="180" stroke="#579568" stroke-width="2.4" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+  <!-- Radar de alerta à esquerda -->
+  <circle cx="114" cy="180" r="54" stroke="#e5e7eb" stroke-width="2"/>
+  <circle class="radar" cx="114" cy="180" r="40" stroke="#e19b4d" stroke-width="2.2"/>
+  <circle cx="114" cy="180" r="26" fill="#e19b4d" stroke="#000000" stroke-width="2"/>
+  <line x1="114" y1="168" x2="114" y2="182" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/>
+  <circle cx="114" cy="191" r="2.5" fill="#ffffff"/>
+
+  <!-- Card central de triagem / diagnóstico -->
+  <rect x="202" y="130" width="96" height="100" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect class="bar b1" x="220" y="152" width="60" height="8" rx="4" fill="#3f7bde"/>
+  <rect class="bar b2" x="220" y="170" width="44" height="8" rx="4" fill="#8461f0"/>
+  <rect class="bar b3" x="220" y="188" width="54" height="8" rx="4" fill="#e19b4d"/>
+  <rect class="bar b4" x="220" y="206" width="38" height="8" rx="4" fill="#579568"/>
+
+  <!-- Resolução à direita -->
+  <g class="ok">
+    <circle cx="386" cy="180" r="36" fill="#579568" stroke="#000000" stroke-width="2"/>
+    <path d="M372 180 L382 190 L401 170" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

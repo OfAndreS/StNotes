@@ -6,7 +6,7 @@ import re
 import unicodedata
 from dataclasses import dataclass
 
-from pystslides.exceptions import InvalidSectionLevelError
+from stnotes.exceptions import InvalidSectionLevelError
 
 
 @dataclass(frozen=True)
@@ -127,7 +127,7 @@ class SectionTracker:
         base_slug = self._slugify(raw_text) or "secao"
         count = self._used_anchors.get(base_slug, 0) + 1
         self._used_anchors[base_slug] = count
-        return f"pyst-{base_slug}" if count == 1 else f"pyst-{base_slug}-{count}"
+        return f"stnotes-{base_slug}" if count == 1 else f"stnotes-{base_slug}-{count}"
 
     @staticmethod
     def _slugify(text: str) -> str:

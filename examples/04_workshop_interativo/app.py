@@ -12,7 +12,7 @@ import streamlit as st
 from sections.avaliacao_pratica import PracticeAssessmentSection
 from sections.fluxo_interativo import InteractiveFlowSection
 
-from pystslides import Presentation
+from stnotes import Presentation
 
 
 ASSETS_DIR = Path(__file__).resolve().parent / "assets"
@@ -24,7 +24,7 @@ def main() -> None:
         title="Workshop Interativo — Engenharia & IA Segura",
         assets_dir=ASSETS_DIR,
         auto_number=False,
-        brand_label="PyStSlides Interativo",
+        brand_label="StNotes Interativo",
         paginated=paginated_mode,
         show_toc=True,
         toc_title="Roteiro Interativo",

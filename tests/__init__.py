@@ -1,1 +1,1 @@
-"""Suíte de testes automatizados do pacote PyStSlides."""
+"""Suíte de testes automatizados do pacote StNotes."""

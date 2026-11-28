@@ -6,7 +6,7 @@ from abc import ABC
 from contextlib import contextmanager
 from typing import Any, Iterator
 
-from pystslides.config import BorderStyle, PresentationConfig, PresentationTheme
+from stnotes.config import BorderStyle, PresentationConfig, PresentationTheme
 
 
 def resolve_border_style(
@@ -58,7 +58,7 @@ def create_bordered_container(
     st_module: Any,
     *,
     border_style: BorderStyle,
-    marker_class: str = "pyst-container-marker",
+    marker_class: str = "stnotes-container-marker",
     center: bool = False,
 ) -> Iterator[Any]:
     """Abre um `st.container` aplicando marcador CSS para o estilo de borda escolhido."""
@@ -66,7 +66,7 @@ def create_bordered_container(
     with create_container(st_module, border=use_border, center=center) as container:
         if use_border:
             st_module.markdown(
-                f'<span class="{marker_class} pyst-border-{border_style}" aria-hidden="true"></span>',
+                f'<span class="{marker_class} stnotes-border-{border_style}" aria-hidden="true"></span>',
                 unsafe_allow_html=True,
             )
         yield container

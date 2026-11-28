@@ -9,13 +9,13 @@ import textwrap
 from pathlib import Path
 from typing import Any, Sequence
 
-from pystslides.assets import AssetManager
-from pystslides.components.base import (
+from stnotes.assets import AssetManager
+from stnotes.components.base import (
     BaseComponent,
     create_bordered_container,
     resolve_border_style,
 )
-from pystslides.config import BorderStyle, PresentationConfig
+from stnotes.config import BorderStyle, PresentationConfig
 
 
 ImageItem = str | Path | tuple[str | Path | Any, str] | Any
@@ -172,7 +172,7 @@ class MediaRenderer(BaseComponent):
     font-family: '{font}', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow: hidden;
   }}
-  #pyst-mermaid-wrap {{
+  #stnotes-mermaid-wrap {{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -180,7 +180,7 @@ class MediaRenderer(BaseComponent):
     width: 100%;
     box-sizing: border-box;
   }}
-  #pyst-mermaid-wrap svg {{
+  #stnotes-mermaid-wrap svg {{
     display: block;
     max-width: 100%;
     height: auto !important;{fixed_svg_css}
@@ -198,11 +198,11 @@ class MediaRenderer(BaseComponent):
 </style>
 </head>
 <body>
-  <div id="pyst-mermaid-wrap"><pre class="fallback">{escaped_src}</pre></div>
+  <div id="stnotes-mermaid-wrap"><pre class="fallback">{escaped_src}</pre></div>
   <script type="module">
     const source = {src_json};
     const autoHeight = {auto_height_js};
-    const wrap = document.getElementById('pyst-mermaid-wrap');
+    const wrap = document.getElementById('stnotes-mermaid-wrap');
     let applyingResize = false;
     let lastAppliedHeight = 0;
     let mo = null;
@@ -347,7 +347,7 @@ class MediaRenderer(BaseComponent):
         flowchart: {{ useMaxWidth: true }},
         fontFamily: '{font}, -apple-system, BlinkMacSystemFont, sans-serif'
       }});
-      const id = 'pyst_m_' + Math.random().toString(36).slice(2, 10);
+      const id = 'stnotes_m_' + Math.random().toString(36).slice(2, 10);
       const {{ svg }} = await mermaid.render(id, source);
       wrap.innerHTML = svg;
 

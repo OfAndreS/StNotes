@@ -6,13 +6,13 @@ import textwrap
 from contextlib import contextmanager
 from typing import Any, Iterator, Literal
 
-from pystslides.components.base import (
+from stnotes.components.base import (
     BaseComponent,
     create_bordered_container,
     create_container,
     resolve_border_style,
 )
-from pystslides.config import BorderStyle
+from stnotes.config import BorderStyle
 
 
 class CodeRenderer(BaseComponent):
@@ -40,7 +40,7 @@ class CodeRenderer(BaseComponent):
         code_border = resolve_border_style(border, theme=self.theme)
         with create_container(self._st, border=False):
             self._st.markdown(
-                f'<span class="pyst-code-marker pyst-border-{code_border}" aria-hidden="true"></span>',
+                f'<span class="stnotes-code-marker stnotes-border-{code_border}" aria-hidden="true"></span>',
                 unsafe_allow_html=True,
             )
             try:

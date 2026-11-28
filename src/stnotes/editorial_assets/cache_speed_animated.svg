@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360" fill="none">
+  <style>
+    .fast { stroke-dasharray: 8 6; animation: fastFlow 1.1s linear infinite; }
+    .fallback { animation: slowFade 3s ease-in-out infinite; }
+    .bolt { animation: boltPulse 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .hit { animation: hitPulse 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes fastFlow {
+      to { stroke-dashoffset: -28; }
+    }
+    @keyframes slowFade {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.85; }
+    }
+    @keyframes boltPulse {
+      0%, 100% { transform: scale(0.95); }
+      50% { transform: scale(1.1); }
+    }
+    @keyframes hitPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- Caminho rápido (Cache Hit) -->
+  <path class="fast" d="M136 168 H160 Q168 168 168 160 V128 Q168 120 176 120 H196" stroke="#579568" stroke-width="2.6" stroke-linecap="round"/>
+  <line class="fast" x1="304" y1="120" x2="356" y2="120" stroke="#579568" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Caminho secundário (Origin DB fallback) -->
+  <line class="fallback" x1="250" y1="164" x2="250" y2="226" stroke="#000000" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round"/>
+
+  <!-- Cliente à esquerda -->
+  <rect x="44" y="134" width="92" height="92" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <rect x="62" y="158" width="56" height="10" rx="5" fill="#3f7bde"/>
+  <rect x="62" y="180" width="42" height="8" rx="4" fill="#e5e7eb"/>
+  <rect x="62" y="198" width="50" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Camada de Cache (rápida) -->
+  <rect x="196" y="76" width="108" height="88" rx="12" fill="#ffffff" stroke="#000000" stroke-width="2"/>
+  <path class="bolt" d="M254 94 L236 122 H249 L245 146 L264 118 H251 Z" fill="#e19b4d"/>
+
+  <!-- Banco de origem (cilindro geométrico) -->
+  <path d="M200 238 V286 A50 12 0 0 0 300 286 V238" fill="#ffffff" stroke="#000000" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="250" cy="238" rx="50" ry="12" fill="#3f7bde" stroke="#000000" stroke-width="2"/>
+  <rect x="224" y="266" width="52" height="8" rx="4" fill="#e5e7eb"/>
+
+  <!-- Resposta rápida (Cache Hit) -->
+  <g class="hit">
+    <circle cx="392" cy="120" r="36" fill="#579568" stroke="#000000" stroke-width="2"/>
+    <path d="M378 120 L388 130 L407 110" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

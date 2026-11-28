@@ -1,4 +1,4 @@
-"""Aplicação de exemplo demonstrando os recursos do pacote PyStSlides.
+"""Aplicação de exemplo demonstrando os recursos do pacote StNotes.
 
 Execute com:
     streamlit run examples/demo_app.py
@@ -9,7 +9,7 @@ from __future__ import annotations
 import streamlit as st
 from sections.demo_section import ArchitectureDemoSection
 
-from pystslides import Presentation, get_editorial_assets_dir
+from stnotes import Presentation, get_editorial_assets_dir
 
 
 ASSETS_DIR = get_editorial_assets_dir()
@@ -18,15 +18,15 @@ ASSETS_DIR = get_editorial_assets_dir()
 def main() -> None:
     paginated_mode = st.sidebar.toggle("Modo paginado", value=False)
     with Presentation(
-        title="PyStSlides — Apresentação de Exemplo",
+        title="StNotes — Apresentação de Exemplo",
         assets_dir=ASSETS_DIR,
         auto_number=False,
-        brand_label="PyStSlides",
+        brand_label="StNotes",
         paginated=paginated_mode,
         show_toc=True,
     ) as deck:
         deck.cover(
-            title="PyStSlides",
+            title="StNotes",
             subtitle="Apresentações em código organizadas com POO sobre Streamlit",
             author="André",
             date="2026",
@@ -36,7 +36,7 @@ def main() -> None:
 
         deck.split_slide(
             "Visão Geral do Pacote",
-            "O PyStSlides elimina a repetição de HTML, CSS inline, controle manual de "
+            "O StNotes elimina a repetição de HTML, CSS inline, controle manual de "
             "numeração e manipulação de caminhos de imagem em apresentações criadas "
             "com Streamlit.",
             media="coverage_workspace.svg",
