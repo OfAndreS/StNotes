@@ -13,6 +13,12 @@ from stnotes.cli import ProjectTemplateConfig, init_project
 from stnotes.components.audio import AudioRenderer, AudioTrack, detect_audio_mime
 from stnotes.components.data import HighlightLevel, HighlightSpan, apply_highlights
 from stnotes.config import BorderStyle, PresentationConfig, PresentationTheme
+from stnotes.context import (
+    DEFAULT_CONTEXT_DIR,
+    DEFAULT_CONTEXT_FILENAME,
+    render_llm_context,
+    write_llm_context,
+)
 from stnotes.exceptions import AssetNotFoundError, InvalidSectionLevelError, StNotesError
 from stnotes.numbering import SectionEntry, SectionTracker
 from stnotes.presentation import Presentation
@@ -28,6 +34,8 @@ __all__ = [
     "AudioTrack",
     "BorderStyle",
     "DEFAULT_AUDIO_EXTENSIONS",
+    "DEFAULT_CONTEXT_DIR",
+    "DEFAULT_CONTEXT_FILENAME",
     "DEFAULT_IMAGE_EXTENSIONS",
     "HighlightLevel",
     "HighlightSpan",
@@ -49,4 +57,6 @@ __all__ = [
     "init_project",
     "is_animated_svg",
     "list_editorial_assets",
+    "render_llm_context",
+    "write_llm_context",
 ]

@@ -171,6 +171,74 @@ class TestAudioModule(unittest.TestCase):
             with self.assertRaises(ValueError):
                 deck2.audio_playlist([])
 
+    def test_audio_playlist_track_accent_caption_speed_and_lazy_inactive_load(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            active_wav = root / "ativo.wav"
+            inactive_wav = root / "inativo.wav"
+            active_wav.write_bytes(_minimal_wav_bytes())
+            inactive_wav.write_bytes(_minimal_wav_bytes())
+
+            st = FakeStreamlit()
+            with Presentation(
+                title="Áudio Avançado",
+                assets_dir=root,
+                paginated=True,
+                st_module=st,
+            ) as deck:
+                deck.topic("Slide 1")
+                html_active = deck.audio_playlist(
+                    [
+                        AudioTrack(
+                            source="ativo.wav",
+                            title="Faixa 1",
+                            caption="Legenda faixa 1",
+                            accent_color="#579568",
+                        ),
+                        AudioTrack(
+                            source="ativo.wav",
+                            title="Faixa 2",
+                            caption="Legenda faixa 2",
+                            accent_color="#8461f0",
+                        ),
+                    ],
+                    title="Podcast Técnico",
+                )
+
+                deck.topic("Slide 2")
+                html_inactive = deck.audio("inativo.wav", title="Slide Inativo")
+
+            self.assertIn("--stnotes-accent: #579568", html_active)
+            self.assertIn("#8461f0", html_active)
+            self.assertIn("Legenda faixa 1", html_active)
+            self.assertIn("Legenda faixa 2", html_active)
+            self.assertIn("audio.defaultPlaybackRate = rate;", html_active)
+            self.assertIn(
+                '<p id="stnotes-subtitle" class="stnotes-audio-subtitle">Faixa 1</p>',
+                html_active,
+            )
+            # Slide inativo não codifica o binário em base64
+            self.assertNotIn("data:audio/wav;base64,", html_inactive)
+
+    def test_audio_data_uri_fallback_and_exhausted_stream_rewind(self) -> None:
+        import base64
+
+        wav_bytes = _minimal_wav_bytes()
+        data_uri = "data:audio/wav;base64," + base64.b64encode(wav_bytes).decode("ascii")
+        st = FakeStreamlit()
+        renderer = AudioRenderer(st, PresentationConfig())
+
+        renderer.audio(data_uri, title="Via Data URI")
+        audio_calls = st.calls_named("audio")
+        self.assertEqual(audio_calls[0].args[0], wav_bytes)
+        self.assertEqual(audio_calls[0].kwargs["format"], "audio/wav")
+
+        # Stream já lido até o fim é rebobinado automaticamente
+        stream = io.BytesIO(wav_bytes)
+        stream.read()
+        html_stream = renderer.audio(stream, title="Rebobinado")
+        self.assertIn("data:audio/wav;base64,", html_stream)
+
 
 if __name__ == "__main__":
     unittest.main()

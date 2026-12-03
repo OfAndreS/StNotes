@@ -9,6 +9,12 @@ from pathlib import Path
 from typing import Literal, Sequence
 
 from stnotes.assets import AssetKind, export_editorial_assets
+from stnotes.context import (
+    DEFAULT_CONTEXT_DIR,
+    DEFAULT_CONTEXT_FILENAME,
+    render_llm_context,
+    write_llm_context,
+)
 
 ThemePreset = Literal["editorial", "compact", "classic"]
 ProjectLayout = Literal["modular", "simple"]
@@ -28,6 +34,7 @@ class ProjectTemplateConfig:
     layout: ProjectLayout = "modular"
     with_assets: bool = False
     assets_format: AssetKind = "svg_static"
+    include_context: bool = True
     overwrite: bool = False
 
 
@@ -65,6 +72,9 @@ def _render_gitignore() -> str:
         "*.py[cod]\n"
         ".pytest_cache/\n"
         ".DS_Store\n"
+        "\n"
+        "# Contexto local da biblioteca para agentes/LLMs (não versionado)\n"
+        f"{DEFAULT_CONTEXT_DIR}/\n"
     )
 
 
@@ -134,14 +144,14 @@ class OverviewSection(SlideSection):
 
     def render(self, presentation: Presentation) -> None:
         presentation.paragraph(
-            "Separe cada grande tópico em sua própria classe `SlideSection` para manter "
+            "Separe cada grande tópico em sua própria classe <code>SlideSection</code> para manter "
             "a apresentação organizada e fácil de evoluir."
         )
         presentation.bullets(
             [
-                "Tipografia editorial e tema claro padronizados via `PresentationTheme`.",
+                "Tipografia editorial e tema claro padronizados via <code>PresentationTheme</code>.",
                 "Diagramas Mermaid, blocos de código, tabelas e componentes interativos.",
-                "Player de áudio editorial integrado com `deck.audio(...)`.",
+                "Player de áudio editorial integrado com <code>deck.audio(...)</code>.",
             ]
         )
         presentation.mermaid(
@@ -154,9 +164,10 @@ class OverviewSection(SlideSection):
             caption="Fluxo base de uma apresentação modular com StNotes",
         )
         presentation.callout(
-            "Edite `src/sections/overview.py` ou crie novas classes em `src/sections/`.",
+            "Edite <code>src/sections/overview.py</code> ou crie novas classes em <code>src/sections/</code>.",
             title="Próximo passo",
             variant="info",
+            escape_html=False,
         )
 '''
 
@@ -198,9 +209,9 @@ def _render_app_py(cfg: ProjectTemplateConfig) -> str:
         )
         deck.bullets(
             [
-                "Adicione novos tópicos com `deck.topic(...)` e `deck.split_slide(...)`.",
-                "Inclua narrações ou trechos sonoros com `deck.audio(...)`.",
-                "Alterne para o modo paginado ajustando `paginated=True`.",
+                "Adicione novos tópicos com <code>deck.topic(...)</code> e <code>deck.split_slide(...)</code>.",
+                "Inclua narrações ou trechos sonoros com <code>deck.audio(...)</code>.",
+                "Alterne para o modo paginado ajustando <code>paginated=True</code>.",
             ]
         )
         deck.callout(
@@ -210,12 +221,21 @@ def _render_app_py(cfg: ProjectTemplateConfig) -> str:
         )
 '''
     else:
-        body_tail = """
+        overview_media = (
+            "coverage_workspace.svg"
+            if (not cfg.with_assets or cfg.assets_format in ("all", "svg", "svg_static"))
+            else (
+                "coverage_workspace_animated.svg"
+                if cfg.assets_format == "svg_animated"
+                else "coverage_laptop.png"
+            )
+        )
+        body_tail = f"""
         deck.split_slide(
             "Visão Geral",
             "Este projeto já vem configurado com tema claro nativo, sumário lateral "
             "e estrutura modular pronta para crescer.",
-            media="coverage_workspace.svg" if (ASSETS_DIR / "coverage_workspace.svg").exists() else None,
+            media={overview_media!r} if (ASSETS_DIR / {overview_media!r}).exists() else None,
             media_position="right",
             kicker="Introdução",
         )
@@ -274,6 +294,7 @@ def init_project(
     layout: ProjectLayout = "modular",
     with_assets: bool = False,
     assets_format: AssetKind = "svg_static",
+    include_context: bool = True,
     overwrite: bool = False,
 ) -> list[Path]:
     """Cria a estrutura base de uma nova apresentação StNotes no diretório informado."""
@@ -299,6 +320,7 @@ def init_project(
         layout=layout,
         with_assets=with_assets,
         assets_format=assets_format,
+        include_context=include_context,
         overwrite=overwrite,
     )
 
@@ -340,6 +362,24 @@ def init_project(
         gitkeep = assets_dir / ".gitkeep"
         if _write_text_file(gitkeep, "", overwrite=overwrite):
             created.append(gitkeep)
+
+    if include_context:
+        context_path = write_llm_context(
+            target_dir,
+            overwrite=overwrite,
+            project_name=target_dir.name,
+            title=cfg.title,
+            brand_label=cfg.brand_label,
+            author=cfg.author,
+            theme=cfg.theme,
+            paginated=cfg.paginated,
+            auto_number=cfg.auto_number,
+            layout=cfg.layout,
+            with_assets=cfg.with_assets,
+            assets_format=cfg.assets_format,
+        )
+        if context_path is not None:
+            created.append(context_path)
 
     return created
 
@@ -417,6 +457,14 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Formato de assets exportados quando `--with-assets` está ativo (padrão: svg_static).",
     )
     init_parser.add_argument(
+        "--no-context",
+        action="store_true",
+        help=(
+            f"Não gera o arquivo de contexto para LLMs "
+            f"(`{DEFAULT_CONTEXT_DIR}/{DEFAULT_CONTEXT_FILENAME}`)."
+        ),
+    )
+    init_parser.add_argument(
         "--force",
         "--overwrite",
         dest="overwrite",
@@ -447,6 +495,25 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Sobrescreve arquivos existentes no destino.",
     )
 
+    context_parser = subparsers.add_parser(
+        "context",
+        help=(
+            f"Gera ou atualiza o arquivo Markdown de contexto para LLMs "
+            f"(`{DEFAULT_CONTEXT_DIR}/{DEFAULT_CONTEXT_FILENAME}`)."
+        ),
+    )
+    context_parser.add_argument(
+        "destination",
+        nargs="?",
+        default=".",
+        help="Diretório raiz do projeto (padrão: diretório atual).",
+    )
+    context_parser.add_argument(
+        "--stdout",
+        action="store_true",
+        help="Imprime o contexto Markdown na saída padrão em vez de gravar em disco.",
+    )
+
     return parser
 
 
@@ -469,11 +536,17 @@ def main(argv: Sequence[str] | None = None) -> int:
             layout=layout,
             with_assets=args.with_assets,
             assets_format=args.assets_format,
+            include_context=not args.no_context,
             overwrite=args.overwrite,
         )
         entry_file = "app.py" if layout == "simple" else "src/app.py"
         print(f"Projeto StNotes criado em: {target_dir}")
         print(f"Arquivos gerados: {len(created)}")
+        if not args.no_context:
+            print(
+                f"Contexto LLM (ignorado pelo Git): "
+                f"{target_dir / DEFAULT_CONTEXT_DIR / DEFAULT_CONTEXT_FILENAME}"
+            )
         print(f"Execute com: streamlit run {target_dir / entry_file}")
         return 0
 
@@ -487,6 +560,15 @@ def main(argv: Sequence[str] | None = None) -> int:
             f"{len(files)} assets disponíveis em: "
             f"{Path(args.destination).expanduser().resolve()}"
         )
+        return 0
+
+    if args.command == "context":
+        if args.stdout:
+            print(render_llm_context(), end="")
+            return 0
+        target_dir = Path(args.destination).expanduser().resolve()
+        context_path = write_llm_context(target_dir, overwrite=True)
+        print(f"Contexto LLM atualizado em: {context_path}")
         return 0
 
     parser.print_help()

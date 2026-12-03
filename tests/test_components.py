@@ -98,6 +98,12 @@ class TestStyleInjector(unittest.TestCase):
         self.assertIn("table.stnotes-table {\n    width: 100% !important;", none_css)
         self.assertIn("border: none !important;", none_css)
 
+        # Reset evita borda/padding duplicados quando stVerticalBlockBorderWrapper envolve stVerticalBlock
+        self.assertIn(
+            '[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(',
+            default_css,
+        )
+
 
 class TestMediaAndCodeComponents(unittest.TestCase):
     def test_mermaid_strips_existing_fences_and_dedents(self) -> None:
@@ -281,6 +287,11 @@ class TestDataComponent(unittest.TestCase):
         html_table = renderer.styled_table(FakeDataFrame())
         self.assertIn("<td>Valor</td>", html_table)
 
+        # Coluna inicial mais curta não deve truncar colunas maiores
+        uneven_html = renderer.styled_table({"Curta": ["A"], "Longa": ["1", "2", "3"]})
+        self.assertIn("<td>3</td>", uneven_html)
+        self.assertEqual(uneven_html.count("<tr>"), 4)  # 1 header + 3 linhas
+
     def test_metrics_renders_cards_with_accents(self) -> None:
         fake_st = FakeStreamlit()
         renderer = DataRenderer(fake_st, PresentationConfig())
@@ -343,6 +354,28 @@ class TestTypographyComponent(unittest.TestCase):
         self.assertTrue(any('class="stnotes-bullets"' in m and "Primeiro <b>item</b>" in m for m in markdowns))
         self.assertTrue(any('class="stnotes-bullet-dot"' in m for m in markdowns))
         self.assertTrue(any("<code>reveal_card</code>" in m for m in markdowns))
+
+    def test_classic_callout_border_black_and_paginated_toc_nbsp_indentation(self) -> None:
+        fake_st = FakeStreamlit()
+        cfg = PresentationConfig(
+            paginated=True,
+            auto_number=False,
+            theme=PresentationTheme.classic(),
+        )
+        tracker = SectionTracker(auto_number=False)
+        renderer = TypographyRenderer(fake_st, cfg, tracker)
+        renderer.callout("Texto clássico", border="black")
+        renderer.topic("Tópico", slide_index=0)
+        renderer.subtopic("Subtópico", level=2, slide_index=0)
+        renderer.render_toc(location="sidebar")
+
+        callout_md = [c.args[0] for c in fake_st.calls_named("markdown") if "stnotes-callout" in c.args[0]][0]
+        self.assertIn("border: 1.5px solid #000000;", callout_md)
+        self.assertIn("border-left: 4px solid", callout_md)
+
+        sidebar_btns = [c.args[0] for c in fake_st.calls_named("sidebar.button")]
+        self.assertEqual(len(sidebar_btns), 2)
+        self.assertTrue(sidebar_btns[1].startswith("\u00a0\u00a0"))
 
 
 class TestInteractiveComponent(unittest.TestCase):
@@ -442,6 +475,17 @@ class TestInteractiveComponent(unittest.TestCase):
         self.assertEqual((score, total), (1, 2))
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
         self.assertTrue(any("1</strong> de <strong>2</strong> acertos" in m for m in markdowns))
+
+    def test_quiz_summary_respects_quiz_escape_html_flag(self) -> None:
+        fake_st = FakeStreamlit()
+        renderer = InteractiveRenderer(fake_st, PresentationConfig())
+        renderer.quiz("O que faz <code>len([])</code>?", ["0", "1"], key="q_html", escape_html=False)
+        renderer.quiz("Tag <script> literal?", ["Sim", "Não"], key="q_esc", escape_html=True)
+        renderer.quiz_summary()
+
+        summary_md = fake_st.calls_named("markdown")[-1].args[0]
+        self.assertIn("<code>len([])</code>", summary_md)
+        self.assertIn("&lt;script&gt;", summary_md)
 
     def test_step_tabs_compare_toggle_and_checklist(self) -> None:
         fake_st = FakeStreamlit()

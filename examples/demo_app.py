@@ -16,7 +16,7 @@ ASSETS_DIR = get_editorial_assets_dir()
 
 
 def main() -> None:
-    paginated_mode = st.sidebar.toggle("Modo paginado", value=False)
+    paginated_mode = bool(st.session_state.get("stnotes_demo_paginated", False))
     with Presentation(
         title="StNotes — Apresentação de Exemplo",
         assets_dir=ASSETS_DIR,
@@ -25,6 +25,7 @@ def main() -> None:
         paginated=paginated_mode,
         show_toc=True,
     ) as deck:
+        st.sidebar.toggle("Modo paginado", key="stnotes_demo_paginated")
         deck.cover(
             title="StNotes",
             subtitle="Apresentações em código organizadas com POO sobre Streamlit",
@@ -65,9 +66,9 @@ def main() -> None:
         )
         deck.bullets(
             [
-                "Tipografia editorial configurada em um único tema (`PresentationTheme`).",
+                "Tipografia editorial configurada em um único tema (<code>PresentationTheme</code>).",
                 "Sumário lateral com navegação direta mesmo no modo paginado.",
-                "Componentes interativos como cartões de revelação (`reveal_card`).",
+                "Componentes interativos como cartões de revelação (<code>reveal_card</code>).",
             ]
         )
 

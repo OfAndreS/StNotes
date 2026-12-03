@@ -110,11 +110,16 @@ class AudioRenderer(BaseComponent):
         super().__init__(st_module, config)
         self._assets = asset_manager
 
+    def _is_slide_active(self) -> bool:
+        is_active_fn = getattr(self._st, "is_active", None)
+        return is_active_fn() if callable(is_active_fn) else True
+
     def _resolve_audio_source(
         self,
         source: AudioSource,
         *,
         mime_type: str | None = None,
+        read_content: bool = True,
     ) -> tuple[str, Any, str, str]:
         """Resolve a fonte em `(html_src, fallback_src, mime_type, default_title)`."""
         if isinstance(source, str) and source.startswith(("http://", "https://")):
@@ -124,31 +129,48 @@ class AudioRenderer(BaseComponent):
             return source, source, resolved_mime, _default_title_from_name(url_path.name)
 
         if isinstance(source, str) and source.startswith("data:"):
-            header = source.split(",", 1)[0]
+            header, _, payload = source.partition(",")
             detected = mime_type
             if not detected and ";" in header:
                 detected = header[5:].split(";", 1)[0] or None
             resolved_mime = detect_audio_mime(explicit=detected)
-            return source, source, resolved_mime, "Áudio"
+            fallback_src: Any = source
+            if read_content and ";base64" in header and payload:
+                try:
+                    fallback_src = base64.b64decode(payload)
+                except Exception:
+                    fallback_src = source
+            return (source if read_content else ""), fallback_src, resolved_mime, "Áudio"
 
         if isinstance(source, (bytes, bytearray)):
             raw = bytes(source)
             resolved_mime = detect_audio_mime(raw_bytes=raw, explicit=mime_type)
+            if not read_content:
+                return "", raw, resolved_mime, "Áudio"
             b64 = base64.b64encode(raw).decode("ascii")
             return f"data:{resolved_mime};base64,{b64}", raw, resolved_mime, "Áudio"
 
         read_fn = getattr(source, "read", None)
         if callable(read_fn):
-            raw = bytes(read_fn())
             name = getattr(source, "name", "")
             path_hint = Path(name) if isinstance(name, (str, Path)) and str(name) else None
+            title_hint = _default_title_from_name(path_hint.name) if path_hint else "Áudio"
+            if not read_content:
+                resolved_mime = detect_audio_mime(source_path=path_hint, explicit=mime_type)
+                return "", b"", resolved_mime, title_hint
+            raw = bytes(read_fn())
+            if not raw and callable(getattr(source, "seek", None)):
+                try:
+                    source.seek(0)
+                    raw = bytes(read_fn())
+                except Exception:
+                    pass
             resolved_mime = detect_audio_mime(
                 source_path=path_hint,
                 raw_bytes=raw,
                 explicit=mime_type,
             )
             b64 = base64.b64encode(raw).decode("ascii")
-            title_hint = _default_title_from_name(path_hint.name) if path_hint else "Áudio"
             return f"data:{resolved_mime};base64,{b64}", raw, resolved_mime, title_hint
 
         if isinstance(source, (str, Path)):
@@ -163,6 +185,14 @@ class AudioRenderer(BaseComponent):
                         resolved_path=resolved_path,
                         base_dir=candidate.parent.resolve(),
                     )
+            if not read_content:
+                resolved_mime = detect_audio_mime(source_path=resolved_path, explicit=mime_type)
+                return (
+                    "",
+                    str(resolved_path),
+                    resolved_mime,
+                    _default_title_from_name(resolved_path.name),
+                )
             raw = resolved_path.read_bytes()
             resolved_mime = detect_audio_mime(
                 source_path=resolved_path,
@@ -219,15 +249,25 @@ class AudioRenderer(BaseComponent):
         )
         font_stack = f"'{font}', -apple-system, BlinkMacSystemFont, sans-serif"
         is_playlist = len(tracks_payload) > 1
-        asterisk_svg = _build_asterisk_svg(accent_color, size=15)
+        initial_accent = tracks_payload[0].get("accent_color") or accent_color
+        asterisk_svg = _build_asterisk_svg(initial_accent, size=15)
         kicker_badge = (
             f'<span class="stnotes-audio-kicker">{html.escape(kicker)}</span>'
             if kicker
             else ""
         )
         initial_title = playlist_title if (is_playlist and playlist_title) else tracks_payload[0]["title"]
-        initial_subtitle = tracks_payload[0]["subtitle"]
+        if is_playlist and playlist_title:
+            first_sub = tracks_payload[0]["subtitle"]
+            initial_subtitle = (
+                f"{tracks_payload[0]['title']} — {first_sub}"
+                if first_sub
+                else tracks_payload[0]["title"]
+            )
+        else:
+            initial_subtitle = tracks_payload[0]["subtitle"]
         initial_transcript = tracks_payload[0]["transcript"]
+        initial_caption = tracks_payload[0].get("caption", "") if is_playlist else ""
 
         tracks_json = _safe_json(tracks_payload)
         auto_height_js = "true" if auto_height else "false"
@@ -254,6 +294,7 @@ class AudioRenderer(BaseComponent):
     overflow: hidden;
   }}
   .stnotes-audio-shell {{
+    --stnotes-accent: {initial_accent};
     width: 100%;
     padding: 2px 2px 4px 2px;
     background: {t.card_background};
@@ -338,7 +379,7 @@ class AudioRenderer(BaseComponent):
   .stnotes-pill-btn:focus-visible,
   .stnotes-icon-btn:focus-visible,
   .stnotes-play-btn:focus-visible {{
-    outline: 2px solid {accent_color};
+    outline: 2px solid var(--stnotes-accent);
     outline-offset: 2px;
   }}
   .stnotes-controls {{
@@ -362,15 +403,15 @@ class AudioRenderer(BaseComponent):
     transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   }}
   .stnotes-play-btn:hover {{
-    background: {accent_color};
-    border-color: {accent_color};
+    background: var(--stnotes-accent);
+    border-color: var(--stnotes-accent);
   }}
   .stnotes-play-btn:active {{
     transform: scale(0.96);
   }}
   .stnotes-play-btn.is-playing {{
-    background: {accent_color};
-    border-color: {accent_color};
+    background: var(--stnotes-accent);
+    border-color: var(--stnotes-accent);
   }}
   .stnotes-icon-btn {{
     appearance: none;
@@ -433,7 +474,7 @@ class AudioRenderer(BaseComponent):
     top: 0;
     bottom: 0;
     width: 0%;
-    background: {accent_color};
+    background: var(--stnotes-accent);
     border-radius: 999px;
     transition: width 0.05s linear;
   }}
@@ -521,7 +562,7 @@ class AudioRenderer(BaseComponent):
     min-width: 20px;
   }}
   .stnotes-track-row.is-active .stnotes-track-index {{
-    color: {accent_color};
+    color: var(--stnotes-accent);
     font-weight: 700;
   }}
   .stnotes-track-meta {{
@@ -549,8 +590,8 @@ class AudioRenderer(BaseComponent):
   .stnotes-track-badge {{
     font-size: 11px;
     font-weight: 500;
-    color: {accent_color};
-    border: 1px solid {accent_color};
+    color: var(--stnotes-accent);
+    border: 1px solid var(--stnotes-accent);
     border-radius: 999px;
     padding: 2px 8px;
     flex-shrink: 0;
@@ -597,6 +638,15 @@ class AudioRenderer(BaseComponent):
     line-height: 1.6;
     color: {t.card_text_color};
     white-space: pre-wrap;
+  }}
+  .stnotes-audio-caption {{
+    margin: 10px 0 0 0;
+    font-size: 13px;
+    line-height: 1.45;
+    color: {t.muted_text_color};
+  }}
+  .stnotes-audio-caption:empty {{
+    display: none;
   }}
   .stnotes-audio-error {{
     margin-top: 10px;
@@ -653,6 +703,7 @@ class AudioRenderer(BaseComponent):
     </div>
 
     <div id="stnotes-error" class="stnotes-audio-error"></div>
+    <p id="stnotes-track-caption" class="stnotes-audio-caption">{html.escape(initial_caption)}</p>
     <div id="stnotes-playlist" class="stnotes-playlist" style="display:{'flex' if is_playlist else 'none'};"></div>
 
     <details id="stnotes-transcript" class="stnotes-transcript"{'' if initial_transcript else ' hidden'}>
@@ -692,6 +743,8 @@ class AudioRenderer(BaseComponent):
     const playlistEl = document.getElementById('stnotes-playlist');
     const transcriptDetails = document.getElementById('stnotes-transcript');
     const transcriptBody = document.getElementById('stnotes-transcript-body');
+    const trackCaptionEl = document.getElementById('stnotes-track-caption');
+    const iconGroup = root.querySelector('.stnotes-audio-icon g');
     const errorEl = document.getElementById('stnotes-error');
 
     const PLAY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.14v13.72L19 12 8 5.14z"/></svg>';
@@ -793,6 +846,17 @@ class AudioRenderer(BaseComponent):
         subtitleEl.textContent = track.subtitle || '';
       }}
 
+      if (track.accent_color) {{
+        root.style.setProperty('--stnotes-accent', track.accent_color);
+        if (iconGroup) {{
+          iconGroup.setAttribute('stroke', track.accent_color);
+        }}
+      }}
+
+      if (trackCaptionEl) {{
+        trackCaptionEl.textContent = tracks.length > 1 ? (track.caption || '') : '';
+      }}
+
       if (track.transcript) {{
         transcriptBody.textContent = track.transcript;
         transcriptDetails.hidden = false;
@@ -803,10 +867,12 @@ class AudioRenderer(BaseComponent):
       }}
 
       pendingStartTime = Number(track.start_time || 0);
+      const rate = speeds[speedIndex];
       audio.src = track.src;
       audio.loop = loopEnabled && tracks.length === 1;
-      audio.playbackRate = speeds[speedIndex];
+      audio.defaultPlaybackRate = rate;
       audio.load();
+      audio.playbackRate = rate;
       renderPlaylistRows();
       updateProgressUI();
       updatePlayUI();
@@ -846,6 +912,7 @@ class AudioRenderer(BaseComponent):
     speedBtn.addEventListener('click', () => {{
       speedIndex = (speedIndex + 1) % speeds.length;
       const rate = speeds[speedIndex];
+      audio.defaultPlaybackRate = rate;
       audio.playbackRate = rate;
       speedBtn.textContent = rate + 'x';
     }});
@@ -871,6 +938,7 @@ class AudioRenderer(BaseComponent):
     }});
 
     audio.addEventListener('loadedmetadata', () => {{
+      audio.playbackRate = speeds[speedIndex];
       if (pendingStartTime > 0 && Number.isFinite(audio.duration)) {{
         audio.currentTime = Math.min(pendingStartTime, Math.max(0, audio.duration - 0.1));
         pendingStartTime = 0;
@@ -994,8 +1062,10 @@ class AudioRenderer(BaseComponent):
                 "mime_type": resolved_mime,
                 "title": track.title or default_title,
                 "subtitle": track.subtitle or "",
+                "caption": track.caption or "",
                 "transcript": track.transcript or "",
                 "start_time": float(track.start_time or 0.0),
+                "accent_color": track.accent_color or resolved_accent,
             }
             for track, html_src, _, resolved_mime, default_title in tracks
         ]
@@ -1010,8 +1080,7 @@ class AudioRenderer(BaseComponent):
             auto_height=(height is None),
         )
 
-        is_active_fn = getattr(self._st, "is_active", None)
-        is_active = is_active_fn() if callable(is_active_fn) else True
+        is_active = self._is_slide_active()
         base_st = getattr(self._st, "_st", self._st)
         components_html = getattr(
             getattr(getattr(base_st, "components", None), "v1", None),
@@ -1025,7 +1094,10 @@ class AudioRenderer(BaseComponent):
             if callable(components_html):
                 default_height = height or self._estimate_height(
                     has_kicker=bool(kicker),
-                    has_subtitle=any(bool(item["subtitle"]) for item in tracks_payload),
+                    has_subtitle=bool(
+                        (len(tracks_payload) > 1 and playlist_title)
+                        or any(bool(item["subtitle"]) for item in tracks_payload)
+                    ),
                     has_transcript=any(bool(item["transcript"]) for item in tracks_payload),
                     track_count=len(tracks_payload),
                 )
@@ -1045,6 +1117,8 @@ class AudioRenderer(BaseComponent):
                     format=resolved_mime,
                     start_time=int(track.start_time or 0),
                 )
+                if len(tracks) > 1 and track.caption:
+                    self._st.caption(track.caption)
                 if track.transcript:
                     self._st.markdown(track.transcript)
 
@@ -1082,9 +1156,11 @@ class AudioRenderer(BaseComponent):
         height: int | None = None,
     ) -> str:
         """Renderiza um player de áudio editorial estilizado pelo tema ativo."""
+        is_active = self._is_slide_active()
         html_src, fallback_src, resolved_mime, default_title = self._resolve_audio_source(
             source,
             mime_type=mime_type,
+            read_content=is_active,
         )
         track = AudioTrack(
             source=source,
@@ -1127,6 +1203,7 @@ class AudioRenderer(BaseComponent):
         if not tracks:
             raise ValueError("A playlist de áudio deve conter ao menos uma faixa.")
 
+        is_active = self._is_slide_active()
         resolved_tracks: list[tuple[AudioTrack, str, Any, str, str]] = []
         for item in tracks:
             if isinstance(item, AudioTrack):
@@ -1139,6 +1216,7 @@ class AudioRenderer(BaseComponent):
             html_src, fallback_src, resolved_mime, default_title = self._resolve_audio_source(
                 track.source,
                 mime_type=track.mime_type,
+                read_content=is_active,
             )
             resolved_tracks.append((track, html_src, fallback_src, resolved_mime, default_title))
 

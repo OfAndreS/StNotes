@@ -28,7 +28,7 @@ class InteractiveRenderer(BaseComponent):
         self._stepper_counter = 0
         self._compare_counter = 0
         self._checklist_counter = 0
-        self._quiz_entries: list[tuple[str, str]] = []
+        self._quiz_entries: list[tuple[str, str, bool]] = []
 
     @staticmethod
     def _build_header_markup(
@@ -200,8 +200,8 @@ class InteractiveRenderer(BaseComponent):
         chosen_accent = accent_color or self._next_accent_color()
         resolved_border = resolve_border_style(border, theme=self.theme)
 
-        if all(existing_key != state_key for existing_key, _ in self._quiz_entries):
-            self._quiz_entries.append((state_key, question))
+        if all(existing_key != state_key for existing_key, _, _ in self._quiz_entries):
+            self._quiz_entries.append((state_key, question, escape_html))
 
         session_state = getattr(self._st, "session_state", None)
         radio_key = f"{state_key}_choice"
@@ -281,7 +281,7 @@ class InteractiveRenderer(BaseComponent):
         answered_count = 0
         rows_html: list[str] = []
 
-        for idx, (state_key, question) in enumerate(self._quiz_entries, start=1):
+        for idx, (state_key, question, q_escape_html) in enumerate(self._quiz_entries, start=1):
             submitted = bool(session_state.get(f"{state_key}_submitted", False))
             correct = bool(session_state.get(f"{state_key}_correct", False))
             if submitted:
@@ -293,10 +293,11 @@ class InteractiveRenderer(BaseComponent):
                     dot_color, status_label = "#d9534f", "Incorreto"
             else:
                 dot_color, status_label = "#71717a", "Pendente"
+            rendered_question = html.escape(question) if q_escape_html else question
             rows_html.append(
                 '<div class="stnotes-summary-row">'
                 f'<span class="stnotes-summary-q">{_build_asterisk_svg(dot_color, size=13)}'
-                f"<span>{idx:02d}. {html.escape(question)}</span></span>"
+                f"<span>{idx:02d}. {rendered_question}</span></span>"
                 f'<span class="stnotes-summary-badge" style="color: {dot_color};">{status_label}</span>'
                 "</div>"
             )

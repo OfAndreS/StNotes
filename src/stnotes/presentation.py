@@ -123,6 +123,7 @@ class Presentation:
         show_toc: bool = False,
         toc_title: str = "Sumário",
         force_light_theme: bool = True,
+        configure_page: bool = True,
         theme: PresentationTheme | None = None,
         config: PresentationConfig | None = None,
         st_module: Any | None = None,
@@ -142,6 +143,7 @@ class Presentation:
                 show_toc=show_toc,
                 toc_title=toc_title,
                 force_light_theme=force_light_theme,
+                configure_page=configure_page,
                 theme=theme or PresentationTheme(),
             )
 
@@ -175,6 +177,7 @@ class Presentation:
         self._interactive = InteractiveRenderer(self._render_st, self._config)
 
         self._initialized = False
+        self._toc_rendered_sidebar = False
         self._context_stack: ExitStack | None = None
 
     def _is_active_slide(self) -> bool:
@@ -258,11 +261,14 @@ class Presentation:
         except Exception:
             pass
 
-    def setup(self, *, configure_page: bool = True) -> Presentation:
+    def setup(self, *, configure_page: bool | None = None) -> Presentation:
         """Configura a página do Streamlit e injeta o CSS global uma única vez."""
         if not self._initialized:
             self._apply_native_light_theme()
-            if configure_page:
+            should_configure = (
+                self._config.configure_page if configure_page is None else configure_page
+            )
+            if should_configure:
                 self._st.set_page_config(
                     page_title=self._config.title,
                     page_icon=self._config.page_icon,
@@ -275,7 +281,11 @@ class Presentation:
     def __enter__(self) -> Presentation:
         self.setup()
         if self._config.paginated and hasattr(self._st, "session_state"):
-            self._active_slide = int(self._st.session_state.get("stnotes_slide_index", 0))
+            raw_index = int(self._st.session_state.get("stnotes_slide_index", 0))
+            if raw_index < 0:
+                raw_index = 0
+                self._st.session_state["stnotes_slide_index"] = 0
+            self._active_slide = raw_index
         stack = ExitStack()
         _, center_col, _ = self._st.columns(list(self._config.theme.column_ratios))
         stack.enter_context(center_col)
@@ -289,14 +299,26 @@ class Presentation:
         if self._context_stack is not None:
             self._context_stack.close()
             self._context_stack = None
-        if exc_type is None and self._config.show_toc and self._tracker.entries:
+        if (
+            exc_type is None
+            and self._config.show_toc
+            and self._tracker.entries
+            and not self._toc_rendered_sidebar
+        ):
             self.render_toc(location="sidebar")
 
     def _render_pagination_bar(self) -> None:
         total_slides = max(self._slide_index + 1, 1)
+        clamped_slide = min(max(self._active_slide, 0), total_slides - 1)
+        if clamped_slide != self._active_slide:
+            self._active_slide = clamped_slide
+            if hasattr(self._st, "session_state"):
+                self._st.session_state["stnotes_slide_index"] = clamped_slide
+            if hasattr(self._st, "rerun"):
+                self._st.rerun()
+                return
         if total_slides <= 1 or not hasattr(self._st, "button"):
             return
-        self._active_slide = min(max(self._active_slide, 0), total_slides - 1)
         with create_container(self._st, border=False):
             self._st.markdown(
                 '<span class="stnotes-pagination-marker" aria-hidden="true"></span>'
@@ -585,6 +607,8 @@ class Presentation:
         location: TocLocation = "sidebar",
     ) -> str:
         """Renderiza o sumário clicável das seções registradas."""
+        if location == "sidebar":
+            self._toc_rendered_sidebar = True
         return self._typography.render_toc(title=title, location=location)
 
     # ------------------------------------------------------------------

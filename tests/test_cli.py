@@ -9,6 +9,7 @@ from contextlib import redirect_stdout
 from pathlib import Path
 
 from stnotes.cli import init_project, main
+from stnotes.context import DEFAULT_CONTEXT_DIR, DEFAULT_CONTEXT_FILENAME
 
 
 class TestStNotesCli(unittest.TestCase):
@@ -32,10 +33,22 @@ class TestStNotesCli(unittest.TestCase):
                 project_dir / "src" / "sections" / "__init__.py",
                 project_dir / "src" / "sections" / "overview.py",
                 project_dir / "assets" / ".gitkeep",
+                project_dir / DEFAULT_CONTEXT_DIR / DEFAULT_CONTEXT_FILENAME,
             ]
             for path in expected:
                 self.assertTrue(path.exists(), f"Esperava arquivo: {path}")
             self.assertEqual(len(created), len(expected))
+
+            gitignore_content = (project_dir / ".gitignore").read_text(encoding="utf-8")
+            self.assertIn(f"{DEFAULT_CONTEXT_DIR}/", gitignore_content)
+
+            context_content = (
+                project_dir / DEFAULT_CONTEXT_DIR / DEFAULT_CONTEXT_FILENAME
+            ).read_text(encoding="utf-8")
+            self.assertIn("Minha Palestra", context_content)
+            self.assertIn("André", context_content)
+            self.assertIn("PresentationTheme.compact()", context_content)
+            self.assertIn("discovery_analytics.svg", context_content)
 
             app_src = (project_dir / "src" / "app.py").read_text(encoding="utf-8")
             section_src = (project_dir / "src" / "sections" / "overview.py").read_text(
@@ -74,6 +87,7 @@ class TestStNotesCli(unittest.TestCase):
 
             self.assertEqual(code, 0)
             self.assertIn("Projeto StNotes criado em:", out.getvalue())
+            self.assertIn("Contexto LLM (ignorado pelo Git):", out.getvalue())
 
             app_path = project_dir / "app.py"
             self.assertTrue(app_path.exists())
@@ -112,6 +126,51 @@ class TestStNotesCli(unittest.TestCase):
                 init_project(tmp, theme="invalid")  # type: ignore[arg-type]
             with self.assertRaises(ValueError):
                 init_project(tmp, layout="invalid")  # type: ignore[arg-type]
+
+    def test_init_no_context_flag_skips_context_file(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project_dir = Path(tmp) / "sem-contexto"
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = main(["init", str(project_dir), "--no-context"])
+            self.assertEqual(code, 0)
+            context_path = project_dir / DEFAULT_CONTEXT_DIR / DEFAULT_CONTEXT_FILENAME
+            self.assertFalse(context_path.exists())
+            self.assertNotIn("Contexto LLM (ignorado pelo Git):", out.getvalue())
+
+    def test_cli_context_subcommand_writes_and_prints_stdout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            project_dir = Path(tmp) / "existente"
+            project_dir.mkdir()
+            out = io.StringIO()
+            with redirect_stdout(out):
+                code = main(["context", str(project_dir)])
+            self.assertEqual(code, 0)
+            context_path = project_dir / DEFAULT_CONTEXT_DIR / DEFAULT_CONTEXT_FILENAME
+            self.assertTrue(context_path.exists())
+            self.assertIn("Contexto LLM atualizado em:", out.getvalue())
+
+            stdout_buf = io.StringIO()
+            with redirect_stdout(stdout_buf):
+                code_stdout = main(["context", "--stdout"])
+            self.assertEqual(code_stdout, 0)
+            self.assertIn("# StNotes — Contexto Técnico para Agentes / LLMs", stdout_buf.getvalue())
+
+    def test_init_modular_selects_matching_overview_asset_and_uses_html_code_tags(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            png_dir = Path(tmp) / "proj-png"
+            init_project(png_dir, with_assets=True, assets_format="png")
+            app_png = (png_dir / "src" / "app.py").read_text(encoding="utf-8")
+            overview_src = (png_dir / "src" / "sections" / "overview.py").read_text(encoding="utf-8")
+            self.assertIn("'coverage_laptop.png'", app_png)
+            self.assertIn("<code>SlideSection</code>", overview_src)
+            self.assertIn("<code>PresentationTheme</code>", overview_src)
+            self.assertNotIn("`PresentationTheme`", overview_src)
+
+            anim_dir = Path(tmp) / "proj-anim"
+            init_project(anim_dir, with_assets=True, assets_format="svg_animated")
+            app_anim = (anim_dir / "src" / "app.py").read_text(encoding="utf-8")
+            self.assertIn("'coverage_workspace_animated.svg'", app_anim)
 
 
 if __name__ == "__main__":

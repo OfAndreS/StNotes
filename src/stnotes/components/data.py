@@ -140,7 +140,7 @@ def _normalize_table_data(data: Any) -> tuple[list[str], list[list[Any]]]:
         if not columns:
             return [], []
         column_values = [list(data[col]) for col in data.keys()]
-        num_rows = len(column_values[0])
+        num_rows = max((len(col_vals) for col_vals in column_values), default=0)
         rows = [
             [col_vals[row_idx] if row_idx < len(col_vals) else "" for col_vals in column_values]
             for row_idx in range(num_rows)

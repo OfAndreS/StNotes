@@ -288,6 +288,69 @@ class TestPresentationFacade(unittest.TestCase):
             pass
         self.assertEqual(st_disabled.options, {})
 
+    def test_configure_page_false_and_manual_toc_not_duplicated(self) -> None:
+        fake_st = FakeStreamlit()
+        with Presentation(
+            title="Sem Page Config",
+            configure_page=False,
+            show_toc=True,
+            st_module=fake_st,
+        ) as deck:
+            deck.topic("Único")
+            deck.render_toc(location="sidebar")
+
+        self.assertEqual(len(fake_st.calls_named("set_page_config")), 0)
+        self.assertEqual(len(fake_st.calls_named("sidebar.markdown")), 1)
+
+    def test_paginated_out_of_bounds_index_clamps_and_reruns(self) -> None:
+        fake_st = FakeStreamlit()
+        fake_st.session_state["stnotes_slide_index"] = 99
+        with Presentation(
+            title="Fora do Limite",
+            paginated=True,
+            auto_number=False,
+            st_module=fake_st,
+        ) as deck:
+            deck.topic("Slide 1")
+            deck.topic("Slide 2")
+
+        self.assertEqual(fake_st.session_state["stnotes_slide_index"], 1)
+        self.assertEqual(len(fake_st.calls_named("rerun")), 1)
+
+        fake_st_neg = FakeStreamlit()
+        fake_st_neg.session_state["stnotes_slide_index"] = -3
+        with Presentation(
+            title="Negativo",
+            paginated=True,
+            auto_number=False,
+            st_module=fake_st_neg,
+        ) as deck2:
+            deck2.topic("Slide 1")
+            deck2.paragraph("Visível no slide 0.")
+
+        self.assertEqual(fake_st_neg.session_state["stnotes_slide_index"], 0)
+        markdowns = [c.args[0] for c in fake_st_neg.calls_named("markdown")]
+        self.assertTrue(any("Visível no slide 0." in m for m in markdowns))
+
+    def test_cover_brand_kicker_consistent_across_image_positions(self) -> None:
+        fake_st = FakeStreamlit()
+        with Presentation(
+            title="Capa Kicker",
+            brand_label="Minha Marca",
+            auto_number=False,
+            st_module=fake_st,
+        ) as deck:
+            deck.cover(title="Sem Imagem")
+            deck.cover(title="Sem Kicker", kicker="")
+
+        kickers = [
+            c.args[0]
+            for c in fake_st.calls_named("markdown")
+            if 'class="stnotes-kicker"' in c.args[0]
+        ]
+        self.assertEqual(len(kickers), 1)
+        self.assertIn("Minha Marca", kickers[0])
+
 
 if __name__ == "__main__":
     unittest.main()

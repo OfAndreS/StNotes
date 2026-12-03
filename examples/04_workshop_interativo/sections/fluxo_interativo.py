@@ -95,7 +95,7 @@ class InteractiveFlowSection(SlideSection):
             prompt="Como restaurar os valores originais na resposta final da IA?",
             answer=(
                 "O proxy mantém um mapa efêmero em memória por requisição "
-                "(`<PERSON_01>` → nome real) e substitui os tokens antes de devolver à interface interna."
+                "(<code>&lt;PERSON_01&gt;</code> → nome real) e substitui os tokens antes de devolver à interface interna."
             ),
             title="Restauração segura",
             kicker="Flashcard",

@@ -627,6 +627,16 @@ h1.stnotes-topic-title {{
     border: none !important;
 }}
 
+/* Evita borda/padding/margem duplicados quando o Streamlit envolve o bloco com stVerticalBlockBorderWrapper */
+[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker)),
+[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker):is(.stnotes-border-black, .stnotes-border-grey, .stnotes-border-none)) {{
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: transparent !important;
+}}
+
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) [data-testid="stButton"] button,
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) [data-testid="stButton"] button {{
     background-color: #ffffff !important;

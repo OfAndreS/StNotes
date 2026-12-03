@@ -59,7 +59,7 @@
 | <p align="justify"> Componentes Visuais de Dados e Interatividade: <br> <br> - Disponibiliza marcação de trechos em texto (`HighlightSpan` / `highlighted_text`), cartões de KPIs (`metrics`), tabelas HTML arredondadas (`styled_table`), cartões de revelação (`reveal_card`), questionários com placar (`quiz` / `quiz_summary`), etapas (`step_tabs`), comparador (`compare_toggle`) e `checklist`. </p> |
 | <p align="justify"> Modularização com `SlideSection`: <br> <br> - Permite dividir apresentações extensas em classes/módulos independentes herdando de `SlideSection`, mantendo compartilhados o tema, a numeração e os assets. </p> |
 | <p align="justify"> Módulo de Áudio Editorial (`audio` e `audio_playlist`): <br> <br> - Renderiza players de áudio e playlists customizados no mesmo estilo visual do `PresentationTheme` (tipografia DM Sans, bordas `black`/`grey`/`none`, controles de velocidade `1x`–`2x`, volume, salto `±10s` e transcrição colapsável) com suporte a arquivos locais via `AssetManager`, URLs e `bytes`. </p> |
-| <p align="justify"> CLI Unificada (`stnotes init` e `stnotes assets`): <br> <br> - Gera automaticamente a estrutura completa de um novo projeto de apresentação (`src/app.py`, `src/sections/`, `.streamlit/config.toml`, `requirements.txt`, `README.md` e assets opcionais) ou no modo enxuto (`--simple`). </p> |
+| <p align="justify"> CLI Unificada (`stnotes init`, `stnotes assets` e `stnotes context`): <br> <br> - Gera automaticamente a estrutura completa de um novo projeto de apresentação (`src/app.py`, `src/sections/`, `.streamlit/config.toml`, `requirements.txt`, `README.md` e assets opcionais) ou no modo enxuto (`--simple`), além de criar o contexto local `.stnotes/CONTEXT.md` (ignorado pelo Git) com toda a API, comandos e catálogo de assets para agentes/LLMs. </p> |
 
 <br>
 
@@ -97,8 +97,9 @@ StNotes/
 │       ├── __init__.py              # Exporta a API pública e a versão do pacote.
 │       ├── __main__.py              # Entrada para `python -m stnotes`.
 │       ├── assets.py                # AssetManager + exportação/CLI dos assets editoriais.
-│       ├── cli.py                   # CLI unificada (`stnotes init` e `stnotes assets`).
+│       ├── cli.py                   # CLI unificada (`stnotes init`, `stnotes assets` e `stnotes context`).
 │       ├── config.py                # Dataclasses PresentationTheme e PresentationConfig.
+│       ├── context.py               # Gerador de contexto Markdown (`.stnotes/CONTEXT.md`) para LLMs/harnesses.
 │       ├── editorial_assets/        # Pacote de 61 ilustrações (PNG, SVG estáticos e SVG animados).
 │       ├── exceptions.py            # Exceções customizadas do pacote.
 │       ├── numbering.py             # SectionTracker e SectionEntry (numeração + âncoras).
@@ -118,8 +119,9 @@ StNotes/
 │   ├── fakes.py                     # Dublê do Streamlit para testes unitários isolados.
 │   ├── test_assets.py               # Testes do AssetManager e exportação de assets.
 │   ├── test_audio.py                # Testes do módulo de áudio editorial e playlists.
-│   ├── test_cli.py                  # Testes da CLI unificada (`stnotes init` e `stnotes assets`).
+│   ├── test_cli.py                  # Testes da CLI unificada (`stnotes init`, `stnotes assets` e `stnotes context`).
 │   ├── test_components.py           # Testes dos renderizadores de tipografia, mídia, código e dados.
+│   ├── test_context.py              # Testes do gerador de contexto Markdown para LLMs.
 │   ├── test_numbering.py            # Testes da numeração hierárquica e âncoras únicas.
 │   └── test_presentation.py         # Testes integrados da fachada Presentation e SlideSection.
 ├── .gitignore
@@ -222,15 +224,20 @@ Mantenha o `StNotes` isolado no próprio repositório como uma biblioteca reutil
 # Projeto modular padrão (src/app.py, src/sections/, .streamlit/config.toml, requirements.txt)
 stnotes init minha-apresentacao --title "Minha Apresentação" --author "André"
 
-# Opções úteis: modo paginado, tema, estrutura enxuta ou já copiando os assets editoriais
+# Opções úteis: modo paginado, tema, estrutura enxuta, assets ou desabilitar contexto LLM
 stnotes init pitch-produto --theme compact --paginated --with-assets
 stnotes init demo-rapida --simple
+
+# Regenera/atualiza o contexto local para agentes/LLMs (`.stnotes/CONTEXT.md`)
+stnotes context
 ```
 
 Estrutura gerada no modo modular padrão:
 
 ```bash
 MinhaApresentacao/
+├── .stnotes/
+│   └── CONTEXT.md              # Contexto completo da API e assets para LLMs (ignorado pelo Git).
 ├── .streamlit/
 │   └── config.toml             # Tema claro nativo do StNotes.
 ├── assets/                     # Imagens, áudios e mídia da apresentação.
@@ -239,6 +246,7 @@ MinhaApresentacao/
 │   └── sections/               # Tópicos modularizados usando SlideSection.
 │       ├── __init__.py
 │       └── overview.py
+├── .gitignore                  # Já ignora `.stnotes/`, `.venv/`, `__pycache__/`, etc.
 ├── requirements.txt            # Lista o StNotes e demais dependências.
 └── README.md
 ```

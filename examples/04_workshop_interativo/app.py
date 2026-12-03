@@ -19,7 +19,7 @@ ASSETS_DIR = Path(__file__).resolve().parent / "assets"
 
 
 def main() -> None:
-    paginated_mode = st.sidebar.toggle("Modo paginado", value=False)
+    paginated_mode = bool(st.session_state.get("stnotes_workshop_paginated", False))
     with Presentation(
         title="Workshop Interativo — Engenharia & IA Segura",
         assets_dir=ASSETS_DIR,
@@ -29,6 +29,7 @@ def main() -> None:
         show_toc=True,
         toc_title="Roteiro Interativo",
     ) as deck:
+        st.sidebar.toggle("Modo paginado", key="stnotes_workshop_paginated")
         deck.cover(
             title="Engenharia & IA Segura na Prática",
             subtitle="Slides vivos com quizzes, fluxos por etapa, comparadores e checklists",

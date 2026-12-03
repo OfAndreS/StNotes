@@ -99,15 +99,7 @@ class TypographyRenderer(BaseComponent):
         kicker: str | None = None,
     ) -> None:
         """Renderiza um cabeçalho de capa editorial com título, subtítulo e metadados."""
-        effective_kicker = (
-            kicker
-            if kicker is not None
-            else (
-                self._config.brand_label
-                if (self._config.repeat_brand_kicker or self._config.paginated)
-                else None
-            )
-        )
+        effective_kicker = kicker if kicker is not None else self._config.brand_label
         if effective_kicker:
             self.kicker(effective_kicker)
 
@@ -140,15 +132,7 @@ class TypographyRenderer(BaseComponent):
         entry = self._tracker.register_topic(title, numbered=numbered, slide_index=slide_index)
         self._st.markdown(f'<div id="{entry.anchor}"></div>', unsafe_allow_html=True)
 
-        effective_kicker = (
-            kicker
-            if kicker is not None
-            else (
-                self._config.brand_label
-                if (self._config.repeat_brand_kicker or self._config.paginated)
-                else None
-            )
-        )
+        effective_kicker = kicker if kicker is not None else self._config.brand_label
         if effective_kicker:
             self.kicker(effective_kicker)
 
@@ -304,6 +288,11 @@ class TypographyRenderer(BaseComponent):
                     f"border: {self.theme.grey_border_width} solid {self.theme.grey_border_color}; "
                     f"border-left: 4px solid {accent_color};"
                 )
+            elif border is not None and resolved_border == "black":
+                inline_border = (
+                    f"border: {self.theme.card_border_width} solid {self.theme.card_border_color}; "
+                    f"border-left: 4px solid {accent_color};"
+                )
             else:
                 inline_border = f"border: none; border-left: 4px solid {accent_color};"
             markup = (
@@ -348,7 +337,7 @@ class TypographyRenderer(BaseComponent):
             for idx, entry in enumerate(entries):
                 if entry.slide_index is None:
                     continue
-                prefix = "  " * max(entry.level - 1, 0)
+                prefix = "\u00a0\u00a0" * max(entry.level - 1, 0)
                 is_current = entry.slide_index == active_slide and entry.level == 1
                 label = f"{prefix}{'• ' if is_current else ''}{entry.formatted_title}"
                 if self._st.sidebar.button(

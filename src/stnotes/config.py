@@ -118,4 +118,5 @@ class PresentationConfig:
     show_toc: bool = False
     toc_title: str = "Sumário"
     force_light_theme: bool = True
+    configure_page: bool = True
     theme: PresentationTheme = field(default_factory=PresentationTheme)
