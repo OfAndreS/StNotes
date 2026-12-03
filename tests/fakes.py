@@ -68,6 +68,9 @@ class FakeStreamlit:
     def image(self, image: Any, **kwargs: Any) -> None:
         self.calls.append(RecordedCall("image", (image,), kwargs))
 
+    def audio(self, data: Any, **kwargs: Any) -> None:
+        self.calls.append(RecordedCall("audio", (data,), kwargs))
+
     def code(self, body: str, **kwargs: Any) -> None:
         self.calls.append(RecordedCall("code", (body,), kwargs))
 

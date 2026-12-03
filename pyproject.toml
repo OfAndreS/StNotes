@@ -35,6 +35,7 @@ dev = [
 ]
 
 [project.scripts]
+stnotes = "stnotes.cli:main"
 stnotes-assets = "stnotes.assets:cli_export_assets"
 
 [project.urls]

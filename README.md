@@ -58,6 +58,8 @@
 | <p align="justify"> Diagramas Mermaid e Demonstrações de Código: <br> <br> - Renderiza diagramas Mermaid em SVG diretamente no Streamlit, remove indentação automática em blocos de código, encapsula saídas estilizadas e fornece suporte a `st.echo` (`live_code`). </p> |
 | <p align="justify"> Componentes Visuais de Dados e Interatividade: <br> <br> - Disponibiliza marcação de trechos em texto (`HighlightSpan` / `highlighted_text`), cartões de KPIs (`metrics`), tabelas HTML arredondadas (`styled_table`), cartões de revelação (`reveal_card`), questionários com placar (`quiz` / `quiz_summary`), etapas (`step_tabs`), comparador (`compare_toggle`) e `checklist`. </p> |
 | <p align="justify"> Modularização com `SlideSection`: <br> <br> - Permite dividir apresentações extensas em classes/módulos independentes herdando de `SlideSection`, mantendo compartilhados o tema, a numeração e os assets. </p> |
+| <p align="justify"> Módulo de Áudio Editorial (`audio` e `audio_playlist`): <br> <br> - Renderiza players de áudio e playlists customizados no mesmo estilo visual do `PresentationTheme` (tipografia DM Sans, bordas `black`/`grey`/`none`, controles de velocidade `1x`–`2x`, volume, salto `±10s` e transcrição colapsável) com suporte a arquivos locais via `AssetManager`, URLs e `bytes`. </p> |
+| <p align="justify"> CLI Unificada (`stnotes init` e `stnotes assets`): <br> <br> - Gera automaticamente a estrutura completa de um novo projeto de apresentação (`src/app.py`, `src/sections/`, `.streamlit/config.toml`, `requirements.txt`, `README.md` e assets opcionais) ou no modo enxuto (`--simple`). </p> |
 
 <br>
 
@@ -93,7 +95,9 @@ StNotes/
 ├── src/
 │   └── stnotes/
 │       ├── __init__.py              # Exporta a API pública e a versão do pacote.
+│       ├── __main__.py              # Entrada para `python -m stnotes`.
 │       ├── assets.py                # AssetManager + exportação/CLI dos assets editoriais.
+│       ├── cli.py                   # CLI unificada (`stnotes init` e `stnotes assets`).
 │       ├── config.py                # Dataclasses PresentationTheme e PresentationConfig.
 │       ├── editorial_assets/        # Pacote de 61 ilustrações (PNG, SVG estáticos e SVG animados).
 │       ├── exceptions.py            # Exceções customizadas do pacote.
@@ -103,6 +107,7 @@ StNotes/
 │       ├── styles.py                # StyleInjector: geração e injeção única de CSS global.
 │       └── components/
 │           ├── __init__.py
+│           ├── audio.py             # AudioRenderer e AudioTrack: player editorial e playlists.
 │           ├── base.py              # BaseComponent e utilitários de container/colunas.
 │           ├── code.py              # CodeRenderer: blocos de código, output_box e live_code.
 │           ├── data.py              # DataRenderer, HighlightSpan, metrics e tabelas HTML.
@@ -112,6 +117,8 @@ StNotes/
 ├── tests/
 │   ├── fakes.py                     # Dublê do Streamlit para testes unitários isolados.
 │   ├── test_assets.py               # Testes do AssetManager e exportação de assets.
+│   ├── test_audio.py                # Testes do módulo de áudio editorial e playlists.
+│   ├── test_cli.py                  # Testes da CLI unificada (`stnotes init` e `stnotes assets`).
 │   ├── test_components.py           # Testes dos renderizadores de tipografia, mídia, código e dados.
 │   ├── test_numbering.py            # Testes da numeração hierárquica e âncoras únicas.
 │   └── test_presentation.py         # Testes integrados da fachada Presentation e SlideSection.
@@ -209,16 +216,29 @@ streamlit run examples/04_workshop_interativo/app.py
 
 Mantenha o `StNotes` isolado no próprio repositório como uma biblioteca reutilizável e crie cada apresentação em uma pasta/repositório separado.
 
-1 ) **Estrutura recomendada para uma apresentação que consome o pacote:**
+1 ) **Crie um projeto novo automaticamente com a CLI `stnotes init`:**
+
+```bash
+# Projeto modular padrão (src/app.py, src/sections/, .streamlit/config.toml, requirements.txt)
+stnotes init minha-apresentacao --title "Minha Apresentação" --author "André"
+
+# Opções úteis: modo paginado, tema, estrutura enxuta ou já copiando os assets editoriais
+stnotes init pitch-produto --theme compact --paginated --with-assets
+stnotes init demo-rapida --simple
+```
+
+Estrutura gerada no modo modular padrão:
 
 ```bash
 MinhaApresentacao/
-├── data/                       # Imagens, CSVs e arquivos de mídia da apresentação.
+├── .streamlit/
+│   └── config.toml             # Tema claro nativo do StNotes.
+├── assets/                     # Imagens, áudios e mídia da apresentação.
 ├── src/
 │   ├── app.py                  # Arquivo principal que instancia Presentation.
 │   └── sections/               # Tópicos modularizados usando SlideSection.
 │       ├── __init__.py
-│       └── introducao.py
+│       └── overview.py
 ├── requirements.txt            # Lista o StNotes e demais dependências.
 └── README.md
 ```
@@ -327,10 +347,11 @@ O pacote já inclui **61 ilustrações editoriais** (`11 PNG`, `25 SVG` estátic
 
 ```bash
 # Copia todos os PNGs e SVGs (estáticos e animados) para ./assets
-stnotes-assets ./assets
+stnotes assets ./assets
 
-# Ou usando o módulo Python diretamente (all, png, svg, svg_static ou svg_animated)
-python -m stnotes.assets ./assets --format svg_animated
+# Compatível também com o atalho direto e via módulo Python
+stnotes-assets ./assets
+python -m stnotes assets ./assets --format svg_animated
 ```
 
 2 ) **Usar direto em código Python sem copiar arquivos manualmente:**

@@ -22,6 +22,16 @@ DEFAULT_IMAGE_EXTENSIONS: tuple[str, ...] = (
     ".svg",
 )
 
+DEFAULT_AUDIO_EXTENSIONS: tuple[str, ...] = (
+    ".mp3",
+    ".wav",
+    ".ogg",
+    ".m4a",
+    ".flac",
+    ".aac",
+    ".webm",
+)
+
 
 class AssetManager:
     """Resolve, valida e lista arquivos estáticos a partir de um diretório base."""
@@ -78,6 +88,14 @@ class AssetManager:
             if path.is_file() and path.suffix.lower() in normalized_exts
         ]
         return sorted(images, key=lambda p: p.name.lower())
+
+    def list_audio(
+        self,
+        subdir: str | Path | None = None,
+        extensions: Iterable[str] = DEFAULT_AUDIO_EXTENSIONS,
+    ) -> list[Path]:
+        """Lista arquivos de áudio ordenados por nome dentro do diretório base ou subdiretório."""
+        return self.list_images(subdir=subdir, extensions=extensions)
 
 
 def get_editorial_assets_dir() -> Path:

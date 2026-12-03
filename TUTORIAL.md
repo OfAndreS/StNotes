@@ -53,11 +53,15 @@ pip install -e .
 # pip install git+https://github.com/OfAndreS/StNotes.git
 ```
 
-2 ) **Organize uma pasta de projeto e baixe os assets editoriais do pacote:**
+2 ) **Crie a pasta de projeto automaticamente via CLI (ou baixe apenas os assets):**
 
 ```bash
+# Opção rápida: gera estrutura base completa (.streamlit/config.toml, src/app.py, sections/, assets/)
+stnotes init MinhaApresentacao --title "Data Discovery" --with-assets
+
+# Ou manualmente em uma pasta enxuta:
 mkdir -p MinhaApresentacao && cd MinhaApresentacao
-stnotes-assets ./assets
+stnotes assets ./assets
 ```
 
 Estrutura gerada:
@@ -338,7 +342,7 @@ deck.reveal_card(
 <br>
 
 <details open>
-  <summary><strong>Quizzes, Placar, Stepper, Comparador, Checklist e Widgets do Streamlit</strong></summary>
+  <summary><strong>Quizzes, Placar, Stepper, Comparador, Checklist, Áudio Editorial e Widgets do Streamlit</strong></summary>
 
 <br>
 
@@ -428,6 +432,55 @@ with Presentation(title="Demo Interativa", paginated=paginado, show_toc=True) as
 
 <div align="center">
   <img width="880" alt="Comparador, checklist interativa e placar no StNotes" src="./assets/tutorial/step_06_compare_checklist.png" />
+</div>
+
+5 ) **Player de áudio editorial e playlist (`audio` e `audio_playlist`):**
+
+Reproduza narrações, entrevistas ou demonstrações sonoras no mesmo sistema visual dos cards interativos — com asterisco colorido, barra de progresso interativa, saltos de `-10s`/`+10s`, controle de volume, seletor de velocidade (`1x`–`2x`), transcrição colapsável e suporte a arquivos locais via `AssetManager`, `bytes` ou URLs:
+
+```python
+from stnotes import AudioTrack, Presentation
+
+with Presentation(title="Áudio Editorial — StNotes", assets_dir="assets") as deck:
+    deck.audio(
+        "narracao_eventos.mp3",
+        title="Narração — Arquitetura Orientada a Eventos",
+        subtitle="Resumo em áudio dos principais trade-offs de desacoplamento",
+        kicker="Áudio",
+        transcript=(
+            "Neste trecho revisamos por que filas assíncronas reduzem o acoplamento "
+            "temporal entre microsserviços e aumentam a resiliência a picos de tráfego."
+        ),
+        border="black",
+    )
+
+    deck.audio_playlist(
+        [
+            AudioTrack(
+                source="01_descoberta.mp3",
+                title="Descoberta de Dados Sensíveis",
+                subtitle="Mapeamento automático em bancos e buckets",
+                transcript="Etapa inicial de descoberta e catalogação de fontes de dados.",
+            ),
+            AudioTrack(
+                source="02_classificacao.mp3",
+                title="Classificação com Modelos e Regras",
+                subtitle="Detecção de PII por nível de confiança",
+            ),
+            AudioTrack(
+                source="03_mascaramento.mp3",
+                title="Mascaramento Antes de LLMs",
+                subtitle="Tokenização efêmera e restauração segura",
+            ),
+        ],
+        title="Trilha do Workshop — Privacidade de Dados",
+        kicker="Playlist",
+        border="black",
+    )
+```
+
+<div align="center">
+  <img width="880" alt="Player de áudio editorial e playlist no StNotes" src="./assets/tutorial/step_06_audio.png" />
 </div>
 
 </details>

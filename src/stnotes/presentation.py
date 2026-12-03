@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Iterator, Literal, Mapping, Sequence
 
 from stnotes.assets import AssetManager
+from stnotes.components.audio import AudioRenderer, AudioSource, AudioTrack
 from stnotes.components.base import create_columns, create_container
 from stnotes.components.code import CodeRenderer
 from stnotes.components.data import DataRenderer, HighlightSpan
@@ -168,6 +169,7 @@ class Presentation:
 
         self._typography = TypographyRenderer(self._render_st, self._config, self._tracker)
         self._media = MediaRenderer(self._render_st, self._config, self._assets)
+        self._audio = AudioRenderer(self._render_st, self._config, self._assets)
         self._code = CodeRenderer(self._render_st, self._config)
         self._data = DataRenderer(self._render_st, self._config)
         self._interactive = InteractiveRenderer(self._render_st, self._config)
@@ -642,6 +644,70 @@ class Presentation:
             caption=caption,
             height=height,
             border=border,
+        )
+
+    def audio(
+        self,
+        source: AudioSource,
+        *,
+        title: str | None = None,
+        subtitle: str | None = None,
+        kicker: str | None = "Áudio",
+        caption: str | None = None,
+        transcript: str | None = None,
+        mime_type: str | None = None,
+        start_time: float = 0.0,
+        loop: bool = False,
+        autoplay: bool = False,
+        accent_color: str | None = None,
+        bordered: bool = True,
+        border: BorderStyle | None = None,
+        height: int | None = None,
+    ) -> str:
+        """Renderiza um player de áudio no estilo editorial da apresentação."""
+        return self._audio.audio(
+            source,
+            title=title,
+            subtitle=subtitle,
+            kicker=kicker,
+            caption=caption,
+            transcript=transcript,
+            mime_type=mime_type,
+            start_time=start_time,
+            loop=loop,
+            autoplay=autoplay,
+            accent_color=accent_color,
+            bordered=bordered,
+            border=border,
+            height=height,
+        )
+
+    def audio_playlist(
+        self,
+        tracks: Sequence[AudioTrack | AudioSource | tuple[AudioSource, str]],
+        *,
+        title: str | None = None,
+        kicker: str | None = "Playlist de Áudio",
+        caption: str | None = None,
+        loop: bool = False,
+        autoplay: bool = False,
+        accent_color: str | None = None,
+        bordered: bool = True,
+        border: BorderStyle | None = None,
+        height: int | None = None,
+    ) -> str:
+        """Renderiza um player editorial com múltiplas faixas de áudio."""
+        return self._audio.audio_playlist(
+            tracks,
+            title=title,
+            kicker=kicker,
+            caption=caption,
+            loop=loop,
+            autoplay=autoplay,
+            accent_color=accent_color,
+            bordered=bordered,
+            border=border,
+            height=height,
         )
 
     # ------------------------------------------------------------------

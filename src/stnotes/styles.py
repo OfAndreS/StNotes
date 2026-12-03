@@ -578,13 +578,14 @@ h1.stnotes-topic-title {{
 .stnotes-stepper-marker,
 .stnotes-compare-marker,
 .stnotes-checklist-marker,
+.stnotes-audio-marker,
 .stnotes-code-marker,
 .stnotes-container-marker {{
     display: none;
 }}
 
-[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker)),
-[data-testid="stElementContainer"]:has(> .stMarkdown :is(.stnotes-code-marker, .stnotes-container-marker)) {{
+[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)),
+[data-testid="stElementContainer"]:has(> .stMarkdown :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)) {{
     display: none !important;
 }}
 
@@ -600,8 +601,8 @@ h1.stnotes-topic-title {{
     border-radius: {grey_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker)),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker)) {{
     background-color: {t.card_background} !important;
     border: {default_border_val} !important;
     border-radius: {default_radius_val} !important;
@@ -609,20 +610,20 @@ h1.stnotes-topic-title {{
     margin: 20px 0 24px 0 !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-black),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-black) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-black),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-black) {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-grey),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-grey) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-grey),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-grey) {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-none),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker).stnotes-border-none) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-none),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-none) {{
     border: none !important;
 }}
 

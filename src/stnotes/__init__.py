@@ -1,12 +1,16 @@
 """StNotes: pacote orientado a objetos sobre Streamlit para apresentações em código."""
 
 from stnotes.assets import (
+    DEFAULT_AUDIO_EXTENSIONS,
+    DEFAULT_IMAGE_EXTENSIONS,
     AssetManager,
     export_editorial_assets,
     get_editorial_assets_dir,
     is_animated_svg,
     list_editorial_assets,
 )
+from stnotes.cli import ProjectTemplateConfig, init_project
+from stnotes.components.audio import AudioRenderer, AudioTrack, detect_audio_mime
 from stnotes.components.data import HighlightLevel, HighlightSpan, apply_highlights
 from stnotes.config import BorderStyle, PresentationConfig, PresentationTheme
 from stnotes.exceptions import AssetNotFoundError, InvalidSectionLevelError, StNotesError
@@ -20,13 +24,18 @@ __version__ = "2.0.0"
 __all__ = [
     "AssetManager",
     "AssetNotFoundError",
+    "AudioRenderer",
+    "AudioTrack",
     "BorderStyle",
+    "DEFAULT_AUDIO_EXTENSIONS",
+    "DEFAULT_IMAGE_EXTENSIONS",
     "HighlightLevel",
     "HighlightSpan",
     "InvalidSectionLevelError",
     "Presentation",
     "PresentationConfig",
     "PresentationTheme",
+    "ProjectTemplateConfig",
     "StNotesError",
     "SectionEntry",
     "SectionTracker",
@@ -34,8 +43,10 @@ __all__ = [
     "StyleInjector",
     "__version__",
     "apply_highlights",
+    "detect_audio_mime",
     "export_editorial_assets",
     "get_editorial_assets_dir",
+    "init_project",
     "is_animated_svg",
     "list_editorial_assets",
 ]
