@@ -342,7 +342,7 @@ deck.reveal_card(
 <br>
 
 <details open>
-  <summary><strong>Quizzes, Placar, Stepper, Comparador, Checklist, Áudio Editorial e Widgets do Streamlit</strong></summary>
+  <summary><strong>Quizzes, Placar, Stepper, Comparador, Checklist, Áudio Editorial, LaTeX e Widgets</strong></summary>
 
 <br>
 
@@ -481,6 +481,39 @@ with Presentation(title="Áudio Editorial — StNotes", assets_dir="assets") as 
 
 <div align="center">
   <img width="880" alt="Player de áudio editorial e playlist no StNotes" src="./assets/tutorial/step_06_audio.png" />
+</div>
+
+6 ) **Equações LaTeX em card editorial (`latex`):**
+
+Exiba equações matemáticas via KaTeX nativo do Streamlit dentro de cards padronizados com borda configurável (`"black"`, `"grey"` ou `"none"`), título, kicker com asterisco colorido e legenda opcional — removendo automaticamente delimitadores externos `$$...$$` ou `\[...\]`:
+
+```python
+from stnotes import Presentation
+
+with Presentation(title="Equações LaTeX — StNotes") as deck:
+    deck.latex(
+        r"\hat{s}(t) = \text{iSTFT}\left(M \odot |Y| \cdot e^{j\phi_Y}\right)",
+        title="Reconstrução no Domínio Tempo-Frequência",
+        kicker="Equação Principal",
+        caption="A máscara suave M filtra a magnitude mantendo a fase original do sinal.",
+        border="black",
+    )
+
+    deck.latex(
+        r"""
+        \mathcal{L}(\hat{s}, s) =
+        10\,\mathcal{L}_{\text{Wav-L1}}(\hat{s}, s)
+        + \mathcal{L}_{\text{MR-STFT}}(\hat{s}, s)
+        - 0{,}05\,\text{SI-SDR}(\hat{s}, s)
+        """,
+        title="Função de Perda Composta",
+        kicker="Treinamento",
+        border="grey",
+    )
+```
+
+<div align="center">
+  <img width="880" alt="Equações LaTeX em cards editoriais no StNotes" src="./assets/tutorial/step_06_latex.png" />
 </div>
 
 </details>

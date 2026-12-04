@@ -1010,12 +1010,14 @@ class AudioRenderer(BaseComponent):
           const {{ wrappers, container }} = findContainerWrappers(frame);
           for (const w of wrappers) {{
             if (w.style) {{
+              w.style.setProperty('flex', '0 0 auto', 'important');
               w.style.setProperty('height', 'auto', 'important');
               w.style.setProperty('min-height', '0px', 'important');
               w.style.setProperty('max-height', 'none', 'important');
             }}
           }}
           if (container && container.style) {{
+            container.style.setProperty('flex', '0 0 auto', 'important');
             container.style.setProperty('height', 'auto', 'important');
             container.style.setProperty('min-height', '0px', 'important');
             container.style.setProperty('max-height', 'none', 'important');

@@ -375,12 +375,14 @@ class MediaRenderer(BaseComponent):
           const {{ wrappers, container }} = findInnerWrappersAndContainer(frame);
           for (const wrapper of wrappers) {{
             if (wrapper.style) {{
+              wrapper.style.setProperty('flex', '0 0 auto', 'important');
               wrapper.style.setProperty('height', 'auto', 'important');
               wrapper.style.setProperty('min-height', '0px', 'important');
               wrapper.style.setProperty('max-height', 'none', 'important');
             }}
           }}
           if (container && container.style) {{
+            container.style.setProperty('flex', '0 0 auto', 'important');
             container.style.setProperty('height', 'auto', 'important');
             container.style.setProperty('min-height', '0px', 'important');
             container.style.setProperty('max-height', 'none', 'important');

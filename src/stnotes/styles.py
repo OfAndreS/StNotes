@@ -277,7 +277,7 @@ table.stnotes-table tr:hover td {{
     color: {t.text_color} !important;
 }}
 {chrome_css}
-html, body, [class*="st-"], h1, h2, h3, h4, p, li {{
+html, body, [class^="st-"], [class*=" st-"], h1, h2, h3, h4, p, li {{
     font-family: {font_stack} !important;
 }}
 
@@ -602,6 +602,8 @@ h1.stnotes-topic-title {{
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) [data-testid="stElementContainer"]:has(iframe) div:has(iframe),
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) [data-testid="stElementContainer"]:has(iframe),
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) [data-testid="stElementContainer"]:has(iframe) div:has(iframe) {{
+    flex: 0 0 auto !important;
+    flex-basis: auto !important;
     height: auto !important;
     min-height: 0 !important;
     max-height: none !important;
@@ -661,14 +663,14 @@ h1.stnotes-topic-title {{
     background-color: transparent !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-latex-marker) [data-testid="stLatex"],
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-latex-marker) [data-testid="stLatex"] {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-latex-marker) :is([data-testid="stLatex"], [data-testid="stMarkdownContainer"]:has(.katex-display)),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-latex-marker) :is([data-testid="stLatex"], [data-testid="stMarkdownContainer"]:has(.katex-display)) {{
     margin: 0 !important;
     padding: 4px 0 !important;
     overflow-x: auto !important;
 }}
 
-[data-testid="stLatex"] .katex-display {{
+:is([data-testid="stLatex"], [data-testid="stMarkdownContainer"]) .katex-display {{
     margin: 0.25em 0 !important;
     color: {t.text_color} !important;
     font-size: 1.18em !important;

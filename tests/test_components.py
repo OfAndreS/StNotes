@@ -105,6 +105,7 @@ class TestStyleInjector(unittest.TestCase):
         )
         self.assertIn("display: block !important;", default_css)
         self.assertIn('[data-testid="stElementContainer"]:has(iframe)', default_css)
+        self.assertIn("flex: 0 0 auto !important;", default_css)
         self.assertIn("overflow: hidden !important;", default_css)
         self.assertIn(".stnotes-latex-marker", default_css)
         self.assertIn('[data-testid="stLatex"]', default_css)
