@@ -20,8 +20,17 @@ from stnotes.config import BorderStyle, PresentationConfig
 
 ImageItem = str | Path | tuple[str | Path | Any, str] | Any
 _VERTICAL_MERMAID_RE = re.compile(
+    r"(?:^|\n)\s*(?:graph|flowchart)\s+(?:TD|TB|BT)\b"
+    r"|\bdirection\s+(?:TD|TB|BT)\b"
+    r"|(?:^|\n)\s*(?:sequenceDiagram|stateDiagram(?:-v2)?|classDiagram|erDiagram|gantt|timeline|journey|mindmap)\b",
+    re.IGNORECASE,
+)
+_FLOWCHART_VERTICAL_RE = re.compile(
     r"(?:^|\n)\s*(?:graph|flowchart)\s+(?:TD|TB|BT)\b|\bdirection\s+(?:TD|TB|BT)\b",
     re.IGNORECASE,
+)
+_EDGE_SOURCE_RE = re.compile(
+    r"^\s*([A-Za-z0-9_.-]+)(?:\s*[\[\(\{\<].*?[\]\)\}\>])?\s*(?:--+>?|==+>?|-\.+->|~~~|<--+>)",
 )
 
 
@@ -131,28 +140,68 @@ class MediaRenderer(BaseComponent):
 
     @classmethod
     def _estimate_mermaid_height(cls, source: str) -> int:
-        """Estima a altura inicial do iframe conforme orientação e linhas lógicas."""
+        """Estima a altura inicial do iframe conforme tipo, orientação e ramificação."""
         logic_lines = [
             ln
             for ln in source.splitlines()
             if ln.strip()
             and not ln.lstrip().startswith(("%%", "style ", "classDef ", "linkStyle "))
         ]
-        if cls._is_vertical_mermaid(source):
+        non_comment = "\n".join(logic_lines)
+        if _FLOWCHART_VERTICAL_RE.search(non_comment):
             return max(240, min(1400, len(logic_lines) * 108 + 44))
-        extra_rows = max(len(logic_lines) - 3, 0)
-        return max(160, min(520, 140 + extra_rows * 24))
+        if cls._is_vertical_mermaid(source):
+            return max(240, min(1400, len(logic_lines) * 56 + 110))
+
+        # Diagramas horizontais (LR/RL): estima número de faixas paralelas e subgraphs
+        source_counts: dict[str, int] = {}
+        subgraph_count = 0
+        for ln in logic_lines:
+            stripped = ln.strip()
+            if stripped.lower().startswith("subgraph "):
+                subgraph_count += 1
+                continue
+            match = _EDGE_SOURCE_RE.match(stripped)
+            if match:
+                node_id = match.group(1)
+                source_counts[node_id] = source_counts.get(node_id, 0) + 1
+
+        max_fanout = max(source_counts.values(), default=1)
+        extra_lanes = max(max_fanout - 1, 0)
+        estimated = 108 + extra_lanes * 68 + subgraph_count * 52
+        return max(104, min(520, estimated))
 
     def _build_mermaid_html(self, source: str, *, auto_height: bool = True) -> str:
-        bg = self.theme.background_color
-        font = self.theme.font_family
+        t = self.theme
+        bg = t.background_color
+        font = t.font_family
+        font_stack = f"'{font}', -apple-system, BlinkMacSystemFont, sans-serif"
         font_link = (
-            f'<link rel="stylesheet" href="{html.escape(self.theme.google_font_url)}">'
-            if self.theme.google_font_url
+            f'<link rel="stylesheet" href="{html.escape(t.google_font_url)}">'
+            if t.google_font_url
             else ""
         )
         escaped_src = html.escape(source)
         src_json = json.dumps(source)
+        theme_vars_json = json.dumps(
+            {
+                "background": bg,
+                "primaryColor": "#fafafa",
+                "primaryTextColor": t.text_color,
+                "primaryBorderColor": t.card_border_color,
+                "lineColor": t.text_color,
+                "secondaryColor": "#f4f7fe",
+                "secondaryTextColor": t.text_color,
+                "secondaryBorderColor": t.primary_color,
+                "tertiaryColor": "#f3f9f5",
+                "tertiaryTextColor": t.text_color,
+                "edgeLabelBackground": bg,
+                "clusterBkg": "#fafafa",
+                "clusterBorder": t.grey_border_color,
+                "fontFamily": font_stack,
+                "fontSize": "15px",
+            }
+        )
         auto_height_js = "true" if auto_height else "false"
         fixed_svg_css = (
             ""
@@ -168,12 +217,20 @@ class MediaRenderer(BaseComponent):
   html, body {{
     margin: 0;
     padding: 0;
+    width: 100%;
+    min-height: 100vh;
     background: {bg};
-    font-family: '{font}', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: {font_stack};
     overflow: hidden;
+  }}
+  body {{
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }}
   #stnotes-mermaid-wrap {{
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     padding: 12px 8px;
@@ -182,8 +239,21 @@ class MediaRenderer(BaseComponent):
   }}
   #stnotes-mermaid-wrap svg {{
     display: block;
+    margin: 0 auto;
     max-width: 100%;
     height: auto !important;{fixed_svg_css}
+  }}
+  .stnotes-mermaid-error {{
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 8px 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #fdf3f2;
+    color: #872421;
+    border-left: 3px solid #d9534f;
+    font-size: 13px;
+    line-height: 1.4;
   }}
   pre.fallback {{
     margin: 0;
@@ -194,6 +264,7 @@ class MediaRenderer(BaseComponent):
     color: #18181b;
     overflow-x: auto;
     width: 100%;
+    box-sizing: border-box;
   }}
 </style>
 </head>
@@ -201,6 +272,7 @@ class MediaRenderer(BaseComponent):
   <div id="stnotes-mermaid-wrap"><pre class="fallback">{escaped_src}</pre></div>
   <script type="module">
     const source = {src_json};
+    const themeVariables = {theme_vars_json};
     const autoHeight = {auto_height_js};
     const wrap = document.getElementById('stnotes-mermaid-wrap');
     let applyingResize = false;
@@ -213,9 +285,9 @@ class MediaRenderer(BaseComponent):
         const rectH = svg.getBoundingClientRect().height;
         const vb = svg.viewBox && svg.viewBox.baseVal ? svg.viewBox.baseVal.height : 0;
         const svgH = Math.max(rectH, vb > 0 && rectH === 0 ? vb : 0);
-        return Math.max(Math.ceil(Math.max(wrap.getBoundingClientRect().height, svgH + 26)), 80);
+        return Math.max(Math.ceil(svgH + 28), 72);
       }}
-      return Math.max(Math.ceil(wrap.getBoundingClientRect().height), 80);
+      return Math.max(Math.ceil(wrap.getBoundingClientRect().height), 72);
     }}
 
     function scaleSvgToViewportIfClipped() {{
@@ -338,14 +410,41 @@ class MediaRenderer(BaseComponent):
       }}
     }}
 
+    async function loadMermaid() {{
+      const cdns = [
+        'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs',
+        'https://unpkg.com/mermaid@11/dist/mermaid.esm.min.mjs'
+      ];
+      let lastErr = null;
+      for (const url of cdns) {{
+        try {{
+          const mod = await import(url);
+          if (mod && mod.default) return mod.default;
+        }} catch (err) {{
+          lastErr = err;
+        }}
+      }}
+      throw lastErr || new Error('Não foi possível carregar o Mermaid.');
+    }}
+
+    function showErrorFallback(err) {{
+      const notice = document.createElement('div');
+      notice.className = 'stnotes-mermaid-error';
+      const detail = err && err.message ? ' (' + err.message + ')' : '';
+      notice.textContent = 'Não foi possível renderizar o diagrama Mermaid' + detail;
+      wrap.prepend(notice);
+      fitFrame();
+    }}
+
     try {{
-      const {{ default: mermaid }} = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      const mermaid = await loadMermaid();
       mermaid.initialize({{
         startOnLoad: false,
-        theme: 'default',
+        theme: 'base',
+        themeVariables,
         securityLevel: 'loose',
         flowchart: {{ useMaxWidth: true }},
-        fontFamily: '{font}, -apple-system, BlinkMacSystemFont, sans-serif'
+        fontFamily: {json.dumps(font_stack)}
       }});
       const id = 'stnotes_m_' + Math.random().toString(36).slice(2, 10);
       const {{ svg }} = await mermaid.render(id, source);
@@ -370,8 +469,8 @@ class MediaRenderer(BaseComponent):
         setTimeout(fitFrame, 80);
         setTimeout(fitFrame, 250);
       }});
-    }} catch (_) {{
-      fitFrame();
+    }} catch (err) {{
+      showErrorFallback(err);
     }}
   </script>
 </body>

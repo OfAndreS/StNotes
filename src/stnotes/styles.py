@@ -584,9 +584,16 @@ h1.stnotes-topic-title {{
     display: none;
 }}
 
-[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)),
-[data-testid="stElementContainer"]:has(> .stMarkdown :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)) {{
+[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)),
+[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> div > [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)),
+[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> .stMarkdown :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)) {{
     display: none !important;
+}}
+
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) iframe,
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) iframe {{
+    display: block !important;
+    width: 100% !important;
 }}
 
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-black),

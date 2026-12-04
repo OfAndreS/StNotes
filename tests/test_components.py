@@ -103,6 +103,7 @@ class TestStyleInjector(unittest.TestCase):
             '[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(',
             default_css,
         )
+        self.assertIn("display: block !important;", default_css)
 
 
 class TestMediaAndCodeComponents(unittest.TestCase):
@@ -189,6 +190,57 @@ class TestMediaAndCodeComponents(unittest.TestCase):
         markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
         self.assertTrue(any("stnotes-container-marker stnotes-border-grey" in m for m in markdowns))
         self.assertFalse(any("stnotes-border-none" in m for m in markdowns))
+
+    def test_mermaid_centering_editorial_theme_vertical_types_and_compact_lr(self) -> None:
+        class FakeComponentsV1:
+            def __init__(self) -> None:
+                self.calls: list[tuple[str, dict[str, object]]] = []
+
+            def html(self, doc: str, **kwargs: object) -> None:
+                self.calls.append((doc, kwargs))
+
+        class FakeComponents:
+            def __init__(self) -> None:
+                self.v1 = FakeComponentsV1()
+
+        fake_st = FakeStreamlit()
+        fake_st.components = FakeComponents()  # type: ignore[attr-defined]
+        renderer = MediaRenderer(fake_st, PresentationConfig())
+
+        # Tipos verticais adicionais detectados corretamente
+        for diag in (
+            "sequenceDiagram\n    A->>B: Olá\n    B-->>A: Oi",
+            "stateDiagram-v2\n    [*] --> Ativo",
+            "classDiagram\n    A <|-- B",
+            "erDiagram\n    USER ||--o{ ORDER : places",
+        ):
+            self.assertTrue(renderer._is_vertical_mermaid(diag))
+
+        # Cadeia linear LR recebe altura compacta (evita espaço vazio excessivo no fundo)
+        linear_lr = "graph LR\n    A[app.py] --> B[Presentation]\n    B --> C[SlideSection]\n    C --> D[Slides]"
+        branched_lr = (
+            "graph LR\n    GW --> A[Orders]\n    GW --> B[Catalog]\n    GW --> C[Billing]"
+        )
+        renderer.mermaid(linear_lr)
+        renderer.mermaid(branched_lr)
+        renderer.mermaid("sequenceDiagram\n    A->>B: Ping\n    B-->>A: Pong\n    A->>C: Log")
+
+        calls = fake_st.components.v1.calls  # type: ignore[attr-defined]
+        linear_doc, linear_kw = calls[0]
+        _, branched_kw = calls[1]
+        _, seq_kw = calls[2]
+
+        self.assertLessEqual(int(linear_kw["height"]), 120)  # type: ignore[arg-type]
+        self.assertGreater(int(branched_kw["height"]), int(linear_kw["height"]))  # type: ignore[arg-type]
+        self.assertGreaterEqual(int(seq_kw["height"]), 240)  # type: ignore[arg-type]
+
+        # Centralização vertical no body, tema editorial e fallback de CDN/erro
+        self.assertIn("min-height: 100vh;", linear_doc)
+        self.assertIn("align-items: center;", linear_doc)
+        self.assertIn("theme: 'base'", linear_doc)
+        self.assertIn("themeVariables", linear_doc)
+        self.assertIn("unpkg.com/mermaid@11", linear_doc)
+        self.assertIn("stnotes-mermaid-error", linear_doc)
 
     def test_code_block_dedents_and_renders_output(self) -> None:
         fake_st = FakeStreamlit()
