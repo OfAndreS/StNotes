@@ -579,14 +579,15 @@ h1.stnotes-topic-title {{
 .stnotes-compare-marker,
 .stnotes-checklist-marker,
 .stnotes-audio-marker,
+.stnotes-latex-marker,
 .stnotes-code-marker,
 .stnotes-container-marker {{
     display: none;
 }}
 
-[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)),
-[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> div > [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)),
-[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> .stMarkdown :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker)) {{
+[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker, .stnotes-latex-marker)),
+[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> div > [data-testid="stMarkdown"] :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker, .stnotes-latex-marker)),
+[data-testid="stElementContainer"]:not(:has([data-testid="stVerticalBlock"])):has(> .stMarkdown :is(.stnotes-code-marker, .stnotes-container-marker, .stnotes-audio-marker, .stnotes-latex-marker)) {{
     display: none !important;
 }}
 
@@ -594,54 +595,83 @@ h1.stnotes-topic-title {{
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) iframe {{
     display: block !important;
     width: 100% !important;
+    margin: 0 !important;
+}}
+
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) [data-testid="stElementContainer"]:has(iframe),
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) [data-testid="stElementContainer"]:has(iframe) div:has(iframe),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) [data-testid="stElementContainer"]:has(iframe),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-audio-marker)) [data-testid="stElementContainer"]:has(iframe) div:has(iframe) {{
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
 }}
 
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-black),
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-black) {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
+    height: auto !important;
+    overflow: hidden !important;
 }}
 
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-grey),
 [data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-container-marker.stnotes-border-grey) {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
+    height: auto !important;
+    overflow: hidden !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker)),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker)) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker)),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker)) {{
     background-color: {t.card_background} !important;
     border: {default_border_val} !important;
     border-radius: {default_radius_val} !important;
     padding: 22px 24px !important;
     margin: 20px 0 24px 0 !important;
+    height: auto !important;
+    overflow: hidden !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-black),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-black) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker).stnotes-border-black),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker).stnotes-border-black) {{
     border: {black_border_val} !important;
     border-radius: {black_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-grey),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-grey) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker).stnotes-border-grey),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker).stnotes-border-grey) {{
     border: {grey_border_val} !important;
     border-radius: {grey_radius_val} !important;
 }}
 
-[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-none),
-[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker).stnotes-border-none) {{
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker).stnotes-border-none),
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker).stnotes-border-none) {{
     border: none !important;
 }}
 
 /* Evita borda/padding/margem duplicados quando o Streamlit envolve o bloco com stVerticalBlockBorderWrapper */
-[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker)),
-[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker):is(.stnotes-border-black, .stnotes-border-grey, .stnotes-border-none)) {{
+[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker)),
+[data-testid="stVerticalBlockBorderWrapper"] > div > [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-container-marker, .stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker, .stnotes-audio-marker, .stnotes-latex-marker):is(.stnotes-border-black, .stnotes-border-grey, .stnotes-border-none)) {{
     border: none !important;
     border-radius: 0 !important;
     padding: 0 !important;
     margin: 0 !important;
     background-color: transparent !important;
+}}
+
+[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .stnotes-latex-marker) [data-testid="stLatex"],
+[data-testid="stVerticalBlockBorderWrapper"]:has(> div > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] .stnotes-latex-marker) [data-testid="stLatex"] {{
+    margin: 0 !important;
+    padding: 4px 0 !important;
+    overflow-x: auto !important;
+}}
+
+[data-testid="stLatex"] .katex-display {{
+    margin: 0.25em 0 !important;
+    color: {t.text_color} !important;
+    font-size: 1.18em !important;
 }}
 
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] :is(.stnotes-reveal-marker, .stnotes-quiz-marker, .stnotes-stepper-marker, .stnotes-compare-marker, .stnotes-checklist-marker)) [data-testid="stButton"] button,

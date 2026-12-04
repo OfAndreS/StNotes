@@ -349,6 +349,8 @@ Principais campos customizáveis em `PresentationTheme(...)`:
   - Lista editorial com marcadores `"asterisk"`, `"dot"` ou `"dash"`. Aceita HTML inline por padrão.
 - **`deck.callout(message, *, title=None, variant="info", escape_html=True, border=None) -> None`**
   - Caixa de destaque (`variant`: `"info"`, `"success"`, `"warning"`, `"danger"`, `"neutral"`). **Atenção**: `escape_html=True` por padrão! Passe `escape_html=False` se usar `<strong>`/`<code>` no texto.
+- **`deck.latex(body, *, title=None, kicker=None, caption=None, help=None, bordered=True, border=None, accent_color=None) -> str`**
+  - Card editorial de fórmula LaTeX (via KaTeX nativo do Streamlit). Dedenta e remove cercas externas `$$...$$` / `\\[...\\]` automaticamente; retorna a expressão limpa.
 - **`deck.divider(*, color=None, thickness=None) -> None`**
   - Linha divisória horizontal.
 - **`deck.spacer(height_px=40) -> None`**

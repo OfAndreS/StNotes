@@ -104,6 +104,10 @@ class TestStyleInjector(unittest.TestCase):
             default_css,
         )
         self.assertIn("display: block !important;", default_css)
+        self.assertIn('[data-testid="stElementContainer"]:has(iframe)', default_css)
+        self.assertIn("overflow: hidden !important;", default_css)
+        self.assertIn(".stnotes-latex-marker", default_css)
+        self.assertIn('[data-testid="stLatex"]', default_css)
 
 
 class TestMediaAndCodeComponents(unittest.TestCase):
@@ -241,6 +245,9 @@ class TestMediaAndCodeComponents(unittest.TestCase):
         self.assertIn("themeVariables", linear_doc)
         self.assertIn("unpkg.com/mermaid@11", linear_doc)
         self.assertIn("stnotes-mermaid-error", linear_doc)
+        self.assertIn("wrapper.style.setProperty('height', 'auto', 'important')", linear_doc)
+        labeled_lr = 'graph LR\n    B --> C\n    B -. "Fase" .-> G'
+        self.assertGreater(renderer._estimate_mermaid_height(labeled_lr), 120)
 
     def test_code_block_dedents_and_renders_output(self) -> None:
         fake_st = FakeStreamlit()
@@ -406,6 +413,38 @@ class TestTypographyComponent(unittest.TestCase):
         self.assertTrue(any('class="stnotes-bullets"' in m and "Primeiro <b>item</b>" in m for m in markdowns))
         self.assertTrue(any('class="stnotes-bullet-dot"' in m for m in markdowns))
         self.assertTrue(any("<code>reveal_card</code>" in m for m in markdowns))
+
+    def test_latex_cleans_delimiters_and_renders_editorial_card(self) -> None:
+        fake_st = FakeStreamlit()
+        renderer = TypographyRenderer(fake_st, PresentationConfig(), SectionTracker())
+
+        cleaned = renderer.latex(
+            """
+            $$
+            y(t) = s(t) + n(t)
+            $$
+            """,
+            title="Sinal Capturado",
+            kicker="Modelo Físico",
+            caption="Soma linear no tempo",
+            help="Fórmula base",
+            border="grey",
+        )
+        self.assertEqual(cleaned, "y(t) = s(t) + n(t)")
+
+        cleaned_bracket = renderer.latex(r"\[ \hat{s}(t) = f_\theta(y(t)) \]", bordered=False)
+        self.assertEqual(cleaned_bracket, r"\hat{s}(t) = f_\theta(y(t))")
+
+        latex_calls = fake_st.calls_named("latex")
+        self.assertEqual(len(latex_calls), 2)
+        self.assertEqual(latex_calls[0].args[0], "y(t) = s(t) + n(t)")
+        self.assertEqual(latex_calls[0].kwargs, {"help": "Fórmula base"})
+        self.assertEqual(latex_calls[1].args[0], r"\hat{s}(t) = f_\theta(y(t))")
+
+        markdowns = [call.args[0] for call in fake_st.calls_named("markdown")]
+        self.assertTrue(any("stnotes-latex-marker stnotes-border-grey" in m for m in markdowns))
+        self.assertTrue(any("Sinal Capturado" in m and "Modelo Físico" in m for m in markdowns))
+        self.assertEqual(fake_st.calls_named("caption")[0].args[0], "Soma linear no tempo")
 
     def test_classic_callout_border_black_and_paginated_toc_nbsp_indentation(self) -> None:
         fake_st = FakeStreamlit()

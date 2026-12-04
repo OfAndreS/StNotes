@@ -30,7 +30,7 @@ _FLOWCHART_VERTICAL_RE = re.compile(
     re.IGNORECASE,
 )
 _EDGE_SOURCE_RE = re.compile(
-    r"^\s*([A-Za-z0-9_.-]+)(?:\s*[\[\(\{\<].*?[\]\)\}\>])?\s*(?:--+>?|==+>?|-\.+->|~~~|<--+>)",
+    r"^\s*([A-Za-z0-9_.-]+)(?:\s*[\[\(\{\<].*?[\]\)\}\>])?\s*(?:--+>?|-\.|==+>?|~~~|<--+>)",
 )
 
 
@@ -287,7 +287,7 @@ class MediaRenderer(BaseComponent):
         const svgH = Math.max(rectH, vb > 0 && rectH === 0 ? vb : 0);
         return Math.max(Math.ceil(svgH + 28), 72);
       }}
-      return Math.max(Math.ceil(wrap.getBoundingClientRect().height), 72);
+      return Math.max(Math.ceil(wrap.getBoundingClientRect().height) + 2, 72);
     }}
 
     function scaleSvgToViewportIfClipped() {{
@@ -372,26 +372,29 @@ class MediaRenderer(BaseComponent):
         let resized = false;
         const frame = window.frameElement;
         if (frame) {{
+          const {{ wrappers, container }} = findInnerWrappersAndContainer(frame);
+          for (const wrapper of wrappers) {{
+            if (wrapper.style) {{
+              wrapper.style.setProperty('height', 'auto', 'important');
+              wrapper.style.setProperty('min-height', '0px', 'important');
+              wrapper.style.setProperty('max-height', 'none', 'important');
+            }}
+          }}
+          if (container && container.style) {{
+            container.style.setProperty('height', 'auto', 'important');
+            container.style.setProperty('min-height', '0px', 'important');
+            container.style.setProperty('max-height', 'none', 'important');
+          }}
           if (
             frame.style.height !== targetPx ||
             frame.style.minHeight !== '0px' ||
             frame.getAttribute('height') !== targetAttr ||
             lastAppliedHeight !== h
           ) {{
-            frame.style.height = targetPx;
-            frame.style.minHeight = '0px';
+            frame.style.setProperty('height', targetPx, 'important');
+            frame.style.setProperty('min-height', '0px', 'important');
+            frame.style.setProperty('max-height', 'none', 'important');
             frame.height = targetAttr;
-            const {{ wrappers, container }} = findInnerWrappersAndContainer(frame);
-            for (const wrapper of wrappers) {{
-              if (wrapper.style) {{
-                wrapper.style.height = targetPx;
-                wrapper.style.minHeight = '0px';
-              }}
-            }}
-            if (container && container.style) {{
-              container.style.height = 'auto';
-              container.style.minHeight = '0px';
-            }}
             lastAppliedHeight = h;
           }}
           resized = true;

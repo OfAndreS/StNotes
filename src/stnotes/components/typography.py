@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import html
+import textwrap
 from typing import Any, Literal, Sequence
 
-from stnotes.components.base import BaseComponent, resolve_border_style
+from stnotes.components.base import (
+    BaseComponent,
+    create_bordered_container,
+    resolve_border_style,
+)
 from stnotes.config import BorderStyle, PresentationConfig, TextAlign
 from stnotes.numbering import SectionEntry, SectionTracker
 
@@ -63,6 +68,77 @@ class TypographyRenderer(BaseComponent):
         )
         self._st.markdown(markup, unsafe_allow_html=True)
 
+    @staticmethod
+    def _clean_latex(body: str) -> str:
+        """Remove indentação comum e delimitadores externos (`$$...$$` ou `\\[...\\]`)."""
+        cleaned = textwrap.dedent(body).strip("\n").strip()
+        if cleaned.startswith("$$") and cleaned.endswith("$$") and len(cleaned) >= 4:
+            cleaned = cleaned[2:-2].strip()
+        elif cleaned.startswith(r"\[") and cleaned.endswith(r"\]") and len(cleaned) >= 4:
+            cleaned = cleaned[2:-2].strip()
+        return cleaned
+
+    def latex(
+        self,
+        body: str,
+        *,
+        title: str | None = None,
+        kicker: str | None = None,
+        caption: str | None = None,
+        help: str | None = None,
+        bordered: bool = True,
+        border: BorderStyle | None = None,
+        accent_color: str | None = None,
+    ) -> str:
+        """Renderiza uma expressão LaTeX em bloco editorial com borda e cabeçalho opcionais."""
+        cleaned = self._clean_latex(body)
+        resolved_border = resolve_border_style(border, theme=self.theme, bordered=bordered)
+        chosen_accent = accent_color or self._next_accent_color()
+
+        def _render_inner() -> None:
+            header_text = title or kicker
+            if header_text:
+                icon_svg = _build_asterisk_svg(chosen_accent, size=15)
+                kicker_badge = (
+                    f'<span class="stnotes-reveal-kicker">{html.escape(kicker)}</span>'
+                    if (kicker and title)
+                    else ""
+                )
+                self._st.markdown(
+                    f'<div class="stnotes-reveal-header">'
+                    f'<span class="stnotes-callout-icon">{icon_svg}</span>'
+                    f"<span>{html.escape(header_text)}</span>"
+                    f"{kicker_badge}</div>",
+                    unsafe_allow_html=True,
+                )
+
+            latex_fn = getattr(self._st, "latex", None)
+            if callable(latex_fn):
+                if help is not None:
+                    try:
+                        latex_fn(cleaned, help=help)
+                    except TypeError:
+                        latex_fn(cleaned)
+                else:
+                    latex_fn(cleaned)
+            else:
+                self._st.markdown(f"$$\n{cleaned}\n$$")
+
+        if resolved_border != "none":
+            with create_bordered_container(
+                self._st,
+                border_style=resolved_border,
+                marker_class="stnotes-latex-marker",
+            ):
+                _render_inner()
+        else:
+            _render_inner()
+
+        if caption:
+            self._st.caption(caption)
+
+        return cleaned
+
     def divider(
         self,
         *,
@@ -80,6 +156,77 @@ class TypographyRenderer(BaseComponent):
                 f'style="border-top: {final_thickness} solid {final_color};">'
             )
         self._st.markdown(markup, unsafe_allow_html=True)
+
+    @staticmethod
+    def _clean_latex(body: str) -> str:
+        """Remove indentação comum e delimitadores externos (`$$...$$` ou `\\[...\\]`)."""
+        cleaned = textwrap.dedent(body).strip("\n").strip()
+        if cleaned.startswith("$$") and cleaned.endswith("$$") and len(cleaned) >= 4:
+            cleaned = cleaned[2:-2].strip()
+        elif cleaned.startswith(r"\[") and cleaned.endswith(r"\]") and len(cleaned) >= 4:
+            cleaned = cleaned[2:-2].strip()
+        return cleaned
+
+    def latex(
+        self,
+        body: str,
+        *,
+        title: str | None = None,
+        kicker: str | None = None,
+        caption: str | None = None,
+        help: str | None = None,
+        bordered: bool = True,
+        border: BorderStyle | None = None,
+        accent_color: str | None = None,
+    ) -> str:
+        """Renderiza uma expressão LaTeX em bloco editorial com borda e cabeçalho opcionais."""
+        cleaned = self._clean_latex(body)
+        resolved_border = resolve_border_style(border, theme=self.theme, bordered=bordered)
+        chosen_accent = accent_color or self._next_accent_color()
+
+        def _render_inner() -> None:
+            header_text = title or kicker
+            if header_text:
+                icon_svg = _build_asterisk_svg(chosen_accent, size=15)
+                kicker_badge = (
+                    f'<span class="stnotes-reveal-kicker">{html.escape(kicker)}</span>'
+                    if (kicker and title)
+                    else ""
+                )
+                self._st.markdown(
+                    f'<div class="stnotes-reveal-header">'
+                    f'<span class="stnotes-callout-icon">{icon_svg}</span>'
+                    f"<span>{html.escape(header_text)}</span>"
+                    f"{kicker_badge}</div>",
+                    unsafe_allow_html=True,
+                )
+
+            latex_fn = getattr(self._st, "latex", None)
+            if callable(latex_fn):
+                if help is not None:
+                    try:
+                        latex_fn(cleaned, help=help)
+                    except TypeError:
+                        latex_fn(cleaned)
+                else:
+                    latex_fn(cleaned)
+            else:
+                self._st.markdown(f"$$\n{cleaned}\n$$")
+
+        if resolved_border != "none":
+            with create_bordered_container(
+                self._st,
+                border_style=resolved_border,
+                marker_class="stnotes-latex-marker",
+            ):
+                _render_inner()
+        else:
+            _render_inner()
+
+        if caption:
+            self._st.caption(caption)
+
+        return cleaned
 
     def spacer(self, height_px: int = 40) -> None:
         """Insere espaçamento vertical limpo em pixels sem chamadas repetidas a `st.write`."""
@@ -303,6 +450,77 @@ class TypographyRenderer(BaseComponent):
                 f"{title_html}<div>{body_text}</div></div>"
             )
         self._st.markdown(markup, unsafe_allow_html=True)
+
+    @staticmethod
+    def _clean_latex(body: str) -> str:
+        """Remove indentação comum e delimitadores externos (`$$...$$` ou `\\[...\\]`)."""
+        cleaned = textwrap.dedent(body).strip("\n").strip()
+        if cleaned.startswith("$$") and cleaned.endswith("$$") and len(cleaned) >= 4:
+            cleaned = cleaned[2:-2].strip()
+        elif cleaned.startswith(r"\[") and cleaned.endswith(r"\]") and len(cleaned) >= 4:
+            cleaned = cleaned[2:-2].strip()
+        return cleaned
+
+    def latex(
+        self,
+        body: str,
+        *,
+        title: str | None = None,
+        kicker: str | None = None,
+        caption: str | None = None,
+        help: str | None = None,
+        bordered: bool = True,
+        border: BorderStyle | None = None,
+        accent_color: str | None = None,
+    ) -> str:
+        """Renderiza uma expressão LaTeX em bloco editorial com borda e cabeçalho opcionais."""
+        cleaned = self._clean_latex(body)
+        resolved_border = resolve_border_style(border, theme=self.theme, bordered=bordered)
+        chosen_accent = accent_color or self._next_accent_color()
+
+        def _render_inner() -> None:
+            header_text = title or kicker
+            if header_text:
+                icon_svg = _build_asterisk_svg(chosen_accent, size=15)
+                kicker_badge = (
+                    f'<span class="stnotes-reveal-kicker">{html.escape(kicker)}</span>'
+                    if (kicker and title)
+                    else ""
+                )
+                self._st.markdown(
+                    f'<div class="stnotes-reveal-header">'
+                    f'<span class="stnotes-callout-icon">{icon_svg}</span>'
+                    f"<span>{html.escape(header_text)}</span>"
+                    f"{kicker_badge}</div>",
+                    unsafe_allow_html=True,
+                )
+
+            latex_fn = getattr(self._st, "latex", None)
+            if callable(latex_fn):
+                if help is not None:
+                    try:
+                        latex_fn(cleaned, help=help)
+                    except TypeError:
+                        latex_fn(cleaned)
+                else:
+                    latex_fn(cleaned)
+            else:
+                self._st.markdown(f"$$\n{cleaned}\n$$")
+
+        if resolved_border != "none":
+            with create_bordered_container(
+                self._st,
+                border_style=resolved_border,
+                marker_class="stnotes-latex-marker",
+            ):
+                _render_inner()
+        else:
+            _render_inner()
+
+        if caption:
+            self._st.caption(caption)
+
+        return cleaned
 
     def render_toc(
         self,

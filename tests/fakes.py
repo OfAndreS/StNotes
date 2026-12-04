@@ -74,6 +74,9 @@ class FakeStreamlit:
     def code(self, body: str, **kwargs: Any) -> None:
         self.calls.append(RecordedCall("code", (body,), kwargs))
 
+    def latex(self, body: str, **kwargs: Any) -> None:
+        self.calls.append(RecordedCall("latex", (body,), kwargs))
+
     def caption(self, body: str, **kwargs: Any) -> None:
         self.calls.append(RecordedCall("caption", (body,), kwargs))
 

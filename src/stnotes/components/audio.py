@@ -220,13 +220,13 @@ class AudioRenderer(BaseComponent):
         track_count: int,
     ) -> int:
         _ = has_kicker
-        base = 104
+        base = 122
         if has_subtitle:
             base += 28
         if has_transcript:
             base += 40
         if track_count > 1:
-            base += min(track_count, 6) * 58 + 26
+            base += min(track_count, 6) * 62 + 26
         return base
 
     def _build_player_html(
@@ -757,6 +757,11 @@ class AudioRenderer(BaseComponent):
     let pendingStartTime = 0;
     let applyingResize = false;
     let lastAppliedHeight = 0;
+    const mo = typeof MutationObserver !== 'undefined'
+      ? new MutationObserver(() => {{
+          if (!applyingResize) fitFrame();
+        }})
+      : null;
 
     function formatTime(sec) {{
       if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -986,35 +991,59 @@ class AudioRenderer(BaseComponent):
       return container ? {{ wrappers, container }} : {{ wrappers: [], container: null }};
     }}
 
+    function observeFrame() {{
+      if (mo && window.frameElement) {{
+        mo.observe(window.frameElement, {{ attributes: true, attributeFilter: ['height', 'style'] }});
+      }}
+    }}
+
     function fitFrame() {{
       if (!autoHeight || applyingResize) return;
       applyingResize = true;
+      if (mo) mo.disconnect();
       try {{
         const h = Math.max(Math.ceil(root.getBoundingClientRect().height) + 6, 88);
         const frame = window.frameElement;
-        if (frame && lastAppliedHeight !== h) {{
+        if (frame) {{
           const px = h + 'px';
-          frame.style.height = px;
-          frame.style.minHeight = '0px';
-          frame.height = String(h);
+          const attr = String(h);
           const {{ wrappers, container }} = findContainerWrappers(frame);
           for (const w of wrappers) {{
             if (w.style) {{
-              w.style.height = px;
-              w.style.minHeight = '0px';
+              w.style.setProperty('height', 'auto', 'important');
+              w.style.setProperty('min-height', '0px', 'important');
+              w.style.setProperty('max-height', 'none', 'important');
             }}
           }}
           if (container && container.style) {{
-            container.style.height = 'auto';
-            container.style.minHeight = '0px';
+            container.style.setProperty('height', 'auto', 'important');
+            container.style.setProperty('min-height', '0px', 'important');
+            container.style.setProperty('max-height', 'none', 'important');
           }}
-          lastAppliedHeight = h;
+          if (
+            frame.style.height !== px ||
+            frame.style.minHeight !== '0px' ||
+            frame.getAttribute('height') !== attr ||
+            lastAppliedHeight !== h
+          ) {{
+            frame.style.setProperty('height', px, 'important');
+            frame.style.setProperty('min-height', '0px', 'important');
+            frame.style.setProperty('max-height', 'none', 'important');
+            frame.height = attr;
+            lastAppliedHeight = h;
+          }}
         }}
       }} catch (_) {{
       }} finally {{
+        if (mo) {{
+          mo.takeRecords();
+          observeFrame();
+        }}
         applyingResize = false;
       }}
     }}
+
+    observeFrame();
 
     transcriptDetails.addEventListener('toggle', () => {{
       requestAnimationFrame(fitFrame);

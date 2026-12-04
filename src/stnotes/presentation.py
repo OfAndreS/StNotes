@@ -592,6 +592,30 @@ class Presentation:
             border=border,
         )
 
+    def latex(
+        self,
+        body: str,
+        *,
+        title: str | None = None,
+        kicker: str | None = None,
+        caption: str | None = None,
+        help: str | None = None,
+        bordered: bool = True,
+        border: BorderStyle | None = None,
+        accent_color: str | None = None,
+    ) -> str:
+        """Renderiza uma expressão LaTeX em card editorial estilizado pelo tema."""
+        return self._typography.latex(
+            body,
+            title=title,
+            kicker=kicker,
+            caption=caption,
+            help=help,
+            bordered=bordered,
+            border=border,
+            accent_color=accent_color,
+        )
+
     def divider(self, *, color: str | None = None, thickness: str | None = None) -> None:
         """Renderiza uma linha divisória estilizada."""
         self._typography.divider(color=color, thickness=thickness)

@@ -351,6 +351,24 @@ class TestPresentationFacade(unittest.TestCase):
         self.assertEqual(len(kickers), 1)
         self.assertIn("Minha Marca", kickers[0])
 
+    def test_latex_facade_and_paginated_gating(self) -> None:
+        fake_st = FakeStreamlit()
+        with Presentation(
+            title="Equações",
+            paginated=True,
+            auto_number=False,
+            st_module=fake_st,
+        ) as deck:
+            deck.topic("Slide 1")
+            res1 = deck.latex(r"E = mc^2", title="Energia")
+            deck.topic("Slide 2")
+            deck.latex(r"a^2 + b^2 = c^2", title="Pitágoras")
+
+        self.assertEqual(res1, r"E = mc^2")
+        latex_calls = fake_st.calls_named("latex")
+        self.assertEqual(len(latex_calls), 1)
+        self.assertEqual(latex_calls[0].args[0], r"E = mc^2")
+
 
 if __name__ == "__main__":
     unittest.main()

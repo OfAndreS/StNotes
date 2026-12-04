@@ -133,6 +133,8 @@ class TestAudioModule(unittest.TestCase):
         self.assertEqual(iframe_calls[0][0], html_doc)
         self.assertFalse(iframe_calls[0][1]["scrolling"])
         self.assertEqual(len(st.calls_named("audio")), 0)
+        self.assertIn("MutationObserver", html_doc)
+        self.assertIn("w.style.setProperty('height', 'auto', 'important')", html_doc)
 
     def test_audio_playlist_and_presentation_facade_paginated_mode(self) -> None:
         st = FakeStreamlit()
